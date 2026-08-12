@@ -1,0 +1,46 @@
+# data/stories.yml
+# Example conversation flows the bot learns from
+
+version: "3.1"
+
+stories:
+  - story: full booking flow
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - intent: book_appointment
+      - action: utter_ask_symptoms
+      - intent: describe_symptoms
+      - action: action_recommend_doctor      # custom Python action runs here
+      - intent: select_doctor
+      - action: action_show_slots            # shows available times
+      - intent: select_time
+      - action: utter_confirm_booking
+      - intent: confirm
+      - action: action_confirm_booking       # finalizes booking
+      - intent: goodbye
+      - action: utter_goodbye
+
+  - story: user cancels booking
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - intent: book_appointment
+      - action: utter_ask_symptoms
+      - intent: describe_symptoms
+      - action: action_recommend_doctor
+      - intent: select_doctor
+      - action: action_show_slots
+      - intent: select_time
+      - action: utter_confirm_booking
+      - intent: deny
+      - action: utter_booking_cancelled
+
+  - story: user asks for available doctors directly
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - intent: ask_available_doctors
+      - action: action_recommend_doctor
+      - intent: select_doctor
+      - action: action_show_slots

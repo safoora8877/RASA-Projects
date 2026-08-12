@@ -1,0 +1,14 @@
+# Python virtual environment (regenerate with: pip install -r requirements.txt)
+rasa_env/
+venv/
+.venv/
+
+# Rasa's local training cache (regenerated automatically)
+.rasa/
+
+# Python bytecode cache
+__pycache__/
+*.pyc
+
+# Local tool/editor settings
+.claude/

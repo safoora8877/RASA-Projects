@@ -1,0 +1,149 @@
+# domain.yml
+# Master file — everything must be declared here
+
+version: "3.1"
+
+# All intents your bot must recognize
+intents:
+  - greet
+  - goodbye
+  - book_appointment
+  - describe_symptoms
+  - select_doctor
+  - select_time
+  - select_option
+  - confirm
+  - deny
+  - ask_available_doctors
+  - ask_available_slots
+  - thank_you
+  - ask_bot_capabilities
+  - bot_challenge
+  - out_of_scope
+
+# All entities — specific pieces of info extracted from user messages
+entities:
+  - symptom
+  - doctor_name
+  - specialization
+  - appointment_date
+  - appointment_time
+
+# Slots — variables that store info across the conversation
+slots:
+  symptom:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: symptom
+
+  doctor_name:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: doctor_name
+
+  appointment_date:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: appointment_date
+
+  appointment_time:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: appointment_time
+
+  recommended_specialization:
+    type: text
+    mappings:
+      - type: custom  # filled by our custom action, not directly from user
+
+  # Remembers the numbered list we last showed the user, so replies like
+  # "2" or "the first one" can be resolved back to an actual doctor/time
+  doctor_options:
+    type: list
+    mappings:
+      - type: custom
+
+  time_options:
+    type: list
+    mappings:
+      - type: custom
+
+  # Tracks whether a bare number/ordinal reply should be resolved against
+  # doctor_options or time_options
+  awaiting_selection:
+    type: text
+    mappings:
+      - type: custom
+
+# All responses the bot can give
+# Several variants are listed per response — Rasa picks one at random each
+# time, so the bot doesn't sound like it's reading from a script.
+responses:
+  utter_greet:
+    - text: "Assalam o Alaikum! Welcome to City Hospital. How can I help you today?"
+    - text: "Hello! Welcome to City Hospital. What can I do for you today?"
+    - text: "Hi there! I'm City Hospital's assistant - I can help you find a doctor or book an appointment. What's going on?"
+
+  utter_goodbye:
+    - text: "Thank you for using City Hospital's booking system. Get well soon!"
+    - text: "Take care, and don't hesitate to come back if you need anything else!"
+    - text: "Goodbye! Wishing you a speedy recovery."
+
+  utter_ask_symptoms:
+    - text: "What brings you in today? Please describe your symptoms or condition."
+    - text: "Sure, I can help with that. What symptoms are you experiencing?"
+    - text: "No problem - tell me what's bothering you and I'll find the right doctor for you."
+
+  utter_ask_doctor_preference:
+    - text: "Based on your condition, I've found some available doctors. Which one would you prefer?"
+
+  utter_ask_time_preference:
+    - text: "Which available time slot works best for you?"
+
+  utter_confirm_booking:
+    - text: "Please confirm - shall I go ahead and book this appointment?"
+    - text: "Great! Shall I lock that in for you?"
+
+  utter_booking_cancelled:
+    - text: "No problem! Your booking has been cancelled. Is there anything else I can help with?"
+    - text: "All good, I've cancelled that. Let me know if you'd like to start over."
+
+  utter_default:
+    - text: "I'm sorry, I didn't quite catch that. Could you tell me your symptoms, or say something like 'book an appointment'?"
+    - text: "Hmm, I'm not sure I understood. You can try things like 'I have a fever' or 'which doctors are available'."
+
+  utter_youre_welcome:
+    - text: "You're very welcome!"
+    - text: "Anytime! Take care of yourself."
+    - text: "Happy to help!"
+
+  utter_help:
+    - text: |
+        I can help you with:
+        - Booking a doctor's appointment
+        - Recommending a specialist based on your symptoms
+        - Showing available doctors and time slots
+        - Cancelling or confirming a booking
+
+        Just tell me what's going on - e.g. "I have a fever" or "book an appointment" - and I'll take it from there. You can also just type the number when I show you a list.
+
+  utter_out_of_scope:
+    - text: "I'm City Hospital's assistant, so I can only help with appointments and doctors right now. Want to tell me your symptoms or book a visit?"
+
+  utter_bot_challenge:
+    - text: "I'm City Hospital's virtual assistant - here to help you book appointments quickly!"
+
+# All custom actions (Python functions in actions.py)
+actions:
+  - action_recommend_doctor
+  - action_show_slots
+  - action_confirm_booking
+  - action_handle_selection
+
+session_config:
+  session_expiration_time: 60  # minutes before conversation resets
+  carry_over_slots_to_new_session: true

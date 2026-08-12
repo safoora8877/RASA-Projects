@@ -1,0 +1,92 @@
+# data/rules.yml
+# Hard rules — these ALWAYS fire, no exceptions
+
+version: "3.1"
+
+rules:
+  # Always greet back when user says hi
+  - rule: Reply to greet
+    steps:
+      - intent: greet
+      - action: utter_greet
+
+  # Always say goodbye when user says bye
+  - rule: Reply to goodbye
+    steps:
+      - intent: goodbye
+      - action: utter_goodbye
+
+  # Always handle unknown messages with default response
+  - rule: Fallback on confusion
+    steps:
+      - intent: nlu_fallback
+      - action: utter_default
+
+  # Booking flow — each intent maps to one action, independent of
+  # what came before, so users can enter the flow at any point
+  - rule: Ask for symptoms when booking
+    steps:
+      - intent: book_appointment
+      - action: utter_ask_symptoms
+
+  - rule: Recommend doctor after symptoms described
+    steps:
+      - intent: describe_symptoms
+      - action: action_recommend_doctor
+
+  - rule: Recommend doctor list on direct request
+    steps:
+      - intent: ask_available_doctors
+      - action: action_recommend_doctor
+
+  - rule: Show slots after doctor selected
+    steps:
+      - intent: select_doctor
+      - action: action_show_slots
+
+  - rule: Show slots on direct availability request
+    steps:
+      - intent: ask_available_slots
+      - action: action_show_slots
+
+  - rule: Ask to confirm after time selected
+    steps:
+      - intent: select_time
+      - action: utter_confirm_booking
+
+  - rule: Finalize booking on confirm
+    steps:
+      - intent: confirm
+      - action: action_confirm_booking
+
+  - rule: Cancel booking on deny
+    steps:
+      - intent: deny
+      - action: utter_booking_cancelled
+
+  # Handle a bare number/ordinal reply to whichever list we last showed
+  - rule: Handle numbered selection
+    steps:
+      - intent: select_option
+      - action: action_handle_selection
+
+  # Small talk — keeps the bot from feeling like a rigid form
+  - rule: Say you're welcome
+    steps:
+      - intent: thank_you
+      - action: utter_youre_welcome
+
+  - rule: Explain what the bot can do
+    steps:
+      - intent: ask_bot_capabilities
+      - action: utter_help
+
+  - rule: Respond to bot challenge
+    steps:
+      - intent: bot_challenge
+      - action: utter_bot_challenge
+
+  - rule: Redirect out-of-scope questions
+    steps:
+      - intent: out_of_scope
+      - action: utter_out_of_scope

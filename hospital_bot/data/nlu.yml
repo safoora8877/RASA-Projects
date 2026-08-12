@@ -1,0 +1,271 @@
+# data/nlu.yml
+# Training data — teach RASA what users might say
+
+version: "3.1"
+
+nlu:
+  - intent: greet
+    examples: |
+      - hi
+      - hello
+      - hey
+      - good morning
+      - good afternoon
+      - good evening
+      - assalam o alaikum
+      - assalam alaikum
+      - aoa
+      - salam
+      - salaam
+      - howdy
+      - hi there
+      - hello there
+      - hey there
+      - yo
+      - hiya
+      - what's up
+
+  - intent: goodbye
+    examples: |
+      - bye
+      - goodbye
+      - see you
+      - thanks bye
+      - that's all
+      - I'm done
+      - thank you goodbye
+      - khuda hafiz
+      - take care
+      - gotta go
+      - bye bye
+      - alright, bye
+      - have a good day
+      - see you later
+
+  - intent: book_appointment
+    examples: |
+      - I want to book an appointment
+      - I need to see a doctor
+      - can I schedule a visit
+      - book me an appointment
+      - I want to make an appointment
+      - I need a doctor
+      - help me book a consultation
+      - I want to visit the hospital
+      - schedule an appointment for me
+      - I need medical help
+      - I wanna see a doctor
+      - can you book me in
+      - get me an appointment
+      - I need to consult a doctor
+      - I'd like to set up a visit
+      - can you get me a doctor's appointment
+
+  # Notice how symptoms are wrapped in [symptom](entity_name)
+  # This teaches RASA that these words are "symptom" entities
+  - intent: describe_symptoms
+    examples: |
+      - I have [chest pain](symptom)
+      - I'm suffering from [fever](symptom)
+      - I have a [headache](symptom)
+      - my [back is hurting](symptom)
+      - I have [skin rash](symptom)
+      - I feel [anxious](symptom)
+      - I have [joint pain](symptom)
+      - my [stomach hurts](symptom)
+      - I have [high blood pressure](symptom)
+      - I've been having [heart palpitations](symptom)
+      - I have [acne](symptom)
+      - I'm feeling very [stressed](symptom)
+      - I have a [broken bone](symptom)
+      - my [knee hurts](symptom)
+      - I have [depression](symptom)
+      - I keep getting [migraines](symptom)
+      - I have [shortness of breath](symptom)
+      - I have [diabetes](symptom)
+      - I have a [cough](symptom)
+      - I've had a [cough](symptom) for days
+      - I'm feeling [dizzy](symptom)
+      - I feel [dizzy](symptom) all the time
+      - I [can't see properly](symptom)
+      - my [vision is blurry](symptom)
+      - I have [blurred vision](symptom)
+      - I have a [sore throat](symptom)
+      - I have [knee pain](symptom)
+      - my [knee pain](symptom) won't go away
+      - I keep [vomiting](symptom)
+      - I have [nausea](symptom)
+      - I have [diarrhea](symptom)
+      - I have a [runny nose](symptom)
+      - I feel [tired all the time](symptom)
+      - I'm sick
+      - I feel sick
+      - I don't feel well
+      - I don't feel good
+      - I'm not feeling well
+      - I feel unwell
+      - I feel ill
+      - I'm not okay
+      - something's wrong with me
+      - I feel awful
+      - I feel terrible
+      - I'm feeling off today
+
+  - intent: select_doctor
+    examples: |
+      - I want [Dr. Ahmed](doctor_name)
+      - go with [Dr. Sara](doctor_name)
+      - book [Dr. Hassan](doctor_name)
+      - I prefer [Dr. Aisha](doctor_name)
+      - choose [Dr. Bilal](doctor_name)
+      - [Dr. Kamran](doctor_name) please
+      - I'll go with [Dr. Nida](doctor_name)
+      - select [Dr. Zara](doctor_name)
+      - let's go with [Dr. Ahmed](doctor_name)
+      - [Dr. Sara](doctor_name) sounds good
+      - can I see [Dr. Hassan](doctor_name)
+
+  - intent: select_time
+    examples: |
+      - [Monday](appointment_date) at [10am](appointment_time)
+      - [Wednesday](appointment_date) [2pm](appointment_time)
+      - [Friday](appointment_date) morning
+      - the [morning](appointment_time) slot
+      - [tomorrow](appointment_date) afternoon
+      - [Monday 10am](appointment_date) works for me
+      - I prefer [2pm](appointment_time)
+      - how about [Wednesday](appointment_date)
+      - [Friday](appointment_date) at [11am](appointment_time)
+      - let's do [Monday](appointment_date) at [10am](appointment_time)
+      - [Thursday](appointment_date) [3pm](appointment_time) works for me
+
+  - intent: select_option
+    examples: |
+      - 1
+      - 2
+      - 3
+      - 4
+      - one
+      - two
+      - three
+      - the first one
+      - the second one
+      - the third one
+      - first please
+      - second please
+      - number 1
+      - number one
+      - number 2
+      - number two
+      - option 1
+      - option 2
+      - the 1st one
+      - the 2nd one
+      - the 3rd one
+      - I'll take the first one
+      - I'll go with the second one
+      - let's go with number 3
+      - I pick the second one
+
+  - intent: confirm
+    examples: |
+      - yes
+      - sure
+      - confirm
+      - go ahead
+      - that's correct
+      - sounds good
+      - yes please
+      - absolutely
+      - ok
+      - okay
+      - haan
+      - yeah
+      - yep
+      - definitely
+      - book it
+      - please proceed
+      - go for it
+      - that works for me
+
+  - intent: deny
+    examples: |
+      - no
+      - cancel
+      - nope
+      - don't book it
+      - stop
+      - nahi
+      - I changed my mind
+      - not that one
+      - no thanks
+      - nah
+      - not now
+      - maybe later
+      - hold on
+
+  - intent: ask_available_doctors
+    examples: |
+      - which doctors are available
+      - who can I see
+      - list the doctors
+      - what doctors do you have
+      - show me available doctors
+      - who is available today
+      - what specialists are there
+      - what are my options
+      - who's on call
+      - show me the doctors list
+      - can I get a list of doctors
+
+  - intent: ask_available_slots
+    examples: |
+      - when is [Dr. Ahmed](doctor_name) available
+      - what are the slots for [Dr. Sara](doctor_name)
+      - show me [Dr. Hassan](doctor_name)'s availability
+      - what times are free
+      - when can I book
+      - what times does [Dr. Ahmed](doctor_name) have
+      - free slots for [Dr. Sara](doctor_name)
+
+  - intent: thank_you
+    examples: |
+      - thanks
+      - thank you
+      - thanks a lot
+      - thank you so much
+      - appreciate it
+      - shukriya
+      - thanks for your help
+      - great, thanks
+
+  - intent: ask_bot_capabilities
+    examples: |
+      - what can you do
+      - how does this work
+      - help
+      - what can you help with
+      - what do you do
+      - can you help me
+      - how do I book an appointment
+      - what is this
+
+  - intent: bot_challenge
+    examples: |
+      - are you a bot
+      - are you human
+      - am I talking to a robot
+      - is this a real person
+      - are you real
+      - are you an AI
+
+  - intent: out_of_scope
+    examples: |
+      - what's the weather today
+      - tell me a joke
+      - who is the president
+      - what's the meaning of life
+      - can you order me pizza
+      - play some music
+      - what time is it
+      - who won the match
