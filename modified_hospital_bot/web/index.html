@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>City Hospital - Book an Appointment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --mint: #4ECDC4;
+    --mint-dark: #38b0a7;
+    --blue: #45B7D1;
+    --pink: #FF6B9D;
+    --white: #ffffff;
+    --text-dark: #2d3436;
+    --text-gray: #8a9196;
+    --bg-light: #f4faf9;
+    --shadow: 0 8px 24px rgba(0,0,0,0.08);
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-pill: 999px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-light);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  button, input { font-family: inherit; }
+
+  /* ===== Page shell / transition ===== */
+  .landing-page, .chat-page {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--white);
+    transition: transform 0.6s cubic-bezier(.65,0,.35,1), opacity 0.6s ease;
+  }
+
+  .landing-page {
+    display: flex;
+    overflow-y: auto;
+    z-index: 2;
+  }
+
+  .chat-page {
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    z-index: 1;
+  }
+
+  .landing-page.slide-out { transform: translateX(-100%); opacity: 0; pointer-events: none; }
+  .chat-page.active { transform: translateX(0); z-index: 3; }
+
+  /* ===== Landing page ===== */
+  .landing-content {
+    /* auto margins (not align-items/justify-content on the parent) center
+       this when it fits, and safely fall back to start-aligned + scrollable
+       when it's taller than the viewport - align-items:center would instead
+       clip the top of the content with no way to scroll to it */
+    margin: auto;
+    text-align: center;
+    max-width: 900px;
+    padding: 40px 24px;
+    opacity: 0;
+    animation: fadeInUp 0.9s ease forwards;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .logo svg { width: 92px; height: 92px; filter: drop-shadow(0 8px 16px rgba(78,205,196,0.35)); }
+
+  .hospital-name {
+    font-size: 2.6rem;
+    font-weight: 800;
+    margin: 18px 0 6px;
+    color: var(--text-dark);
+  }
+
+  .tagline {
+    font-size: 1.1rem;
+    color: var(--text-gray);
+    margin: 0 0 44px;
+    font-weight: 400;
+  }
+
+  .feature-cards {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 48px;
+  }
+
+  .feature-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 28px 22px;
+    width: 220px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(0,0,0,0.04);
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(0,0,0,0.12);
+  }
+
+  .feature-icon { font-size: 2.2rem; margin-bottom: 12px; }
+  .feature-card h3 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 600; }
+  .feature-card p { margin: 0; font-size: .88rem; color: var(--text-gray); line-height: 1.4; }
+
+  .cta-btn {
+    background: linear-gradient(135deg, var(--mint), var(--mint-dark));
+    color: #fff;
+    border: none;
+    padding: 17px 38px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(78,205,196,0.4);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+
+  .cta-btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 14px 30px rgba(78,205,196,0.5); }
+  .cta-btn:active { transform: translateY(0) scale(0.98); }
+
+  /* ===== Chat page ===== */
+  .chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    z-index: 5;
+    flex-shrink: 0;
+  }
+
+  .header-left { display: flex; align-items: center; gap: 10px; }
+  .logo-small svg { width: 36px; height: 36px; display: block; }
+  .header-title { font-weight: 700; font-size: 1.15rem; }
+
+  .status-indicator { display: flex; align-items: center; gap: 6px; font-size: .85rem; color: var(--text-gray); }
+  .status-dot {
+    width: 9px; height: 9px; border-radius: 50%; background: #2ecc71;
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(46,204,113,.5); }
+    70% { box-shadow: 0 0 0 6px rgba(46,204,113,0); }
+    100% { box-shadow: 0 0 0 0 rgba(46,204,113,0); }
+  }
+
+  .chat-window {
+    flex: 1;
+    overflow-y: auto;
+    padding: 22px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: var(--bg-light);
+  }
+
+  .msg-row { display: flex; align-items: flex-end; gap: 8px; max-width: 80%; animation: slideIn .35s ease; }
+  .bot-row { align-self: flex-start; }
+  .user-row { align-self: flex-end; flex-direction: row-reverse; }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 1.05rem; box-shadow: 0 2px 6px rgba(0,0,0,0.08); flex-shrink: 0;
+  }
+
+  .bubble { padding: 12px 16px; border-radius: 18px; font-size: .92rem; line-height: 1.5; word-wrap: break-word; }
+  .bot-bubble { background: var(--mint); color: #fff; border-bottom-left-radius: 4px; }
+  .user-bubble { background: var(--blue); color: #fff; border-bottom-right-radius: 4px; }
+
+  .typing-bubble { display: flex; gap: 4px; padding: 15px 16px; align-items: center; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #fff; opacity: .85; animation: bounce 1.2s infinite ease-in-out; }
+  .dot:nth-child(2) { animation-delay: .15s; }
+  .dot:nth-child(3) { animation-delay: .3s; }
+  @keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-6px); }
+  }
+
+  .options-row {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    align-self: flex-start; max-width: 85%; margin-left: 40px;
+    animation: slideIn .35s ease;
+  }
+  .option-btn {
+    background: #fff; border: 1.5px solid var(--mint); color: var(--mint-dark);
+    padding: 9px 16px; border-radius: var(--radius-pill); font-size: .85rem; font-weight: 500;
+    cursor: pointer; transition: all .2s ease;
+  }
+  .option-btn:hover { background: var(--mint); color: #fff; transform: translateY(-2px); }
+  .options-row.disabled .option-btn { opacity: .5; pointer-events: none; }
+
+  .summary-card {
+    align-self: flex-start; margin-left: 40px; max-width: 85%;
+    background: #fff; border-radius: var(--radius-md); padding: 16px 18px;
+    box-shadow: var(--shadow); border-left: 4px solid var(--pink);
+    animation: slideIn .35s ease;
+  }
+  .summary-row { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; font-size: .88rem; border-bottom: 1px dashed #eee; }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-label { color: var(--text-gray); }
+  .summary-value { font-weight: 600; text-align: right; }
+
+  .action-btn-row { align-self: flex-start; margin-left: 40px; animation: slideIn .35s ease; }
+  .action-btn {
+    background: linear-gradient(135deg, var(--mint), var(--mint-dark));
+    color: #fff; border: none; padding: 12px 26px; border-radius: var(--radius-pill);
+    font-size: .9rem; font-weight: 600; cursor: pointer;
+    box-shadow: 0 8px 18px rgba(78,205,196,.35); transition: transform .2s ease;
+  }
+  .action-btn:hover { transform: translateY(-2px); }
+  .action-btn.secondary { background: linear-gradient(135deg, var(--blue), #3595ab); box-shadow: 0 8px 18px rgba(69,183,209,.35); }
+
+  .input-bar-wrap { padding: 12px 16px 4px; background: #fff; flex-shrink: 0; }
+  .input-bar {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--bg-light); border-radius: var(--radius-pill); padding: 6px 6px 6px 20px;
+  }
+  #chatInput {
+    flex: 1; border: none; background: transparent; outline: none;
+    font-size: 16px; padding: 10px 0; color: var(--text-dark);
+  }
+  #chatInput::placeholder { color: #a9b0b4; }
+  .send-btn {
+    width: 42px; height: 42px; border-radius: 50%; border: none; background: var(--mint);
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    flex-shrink: 0; transition: transform .2s ease, background .2s ease;
+  }
+  .send-btn:hover { background: var(--mint-dark); transform: scale(1.06); }
+  .send-btn:disabled { opacity: .6; cursor: default; transform: none; }
+  .send-btn svg { width: 17px; height: 17px; }
+
+  .chat-footer { text-align: center; font-size: .75rem; color: var(--text-gray); padding: 6px 0 14px; background: #fff; flex-shrink: 0; }
+
+  @media (max-width: 600px) {
+    .feature-cards { flex-direction: column; align-items: center; }
+    .hospital-name { font-size: 2rem; }
+    .tagline { margin-bottom: 32px; }
+    .msg-row, .options-row, .summary-card, .action-btn-row { max-width: 92%; }
+    .chat-header { padding: 12px 16px; }
+    .header-title { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ===== Page 1: Landing ===== -->
+  <div id="landingPage" class="landing-page">
+    <div class="landing-content">
+      <div class="logo">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 90 C22 66, 5 46, 5 27 C5 12, 17 2, 31 2 C42 2, 50 9, 50 9 C50 9, 58 2, 69 2 C83 2, 95 12, 95 27 C95 46, 78 66, 50 90 Z" fill="#4ECDC4"/>
+          <rect x="41" y="20" width="18" height="46" rx="4" fill="#ffffff"/>
+          <rect x="27" y="34" width="46" height="18" rx="4" fill="#ffffff"/>
+        </svg>
+      </div>
+      <h1 class="hospital-name">City Hospital</h1>
+      <p class="tagline">Your health, our priority</p>
+
+      <div class="feature-cards">
+        <div class="feature-card">
+          <div class="feature-icon">🩺</div>
+          <h3>Expert Doctors</h3>
+          <p>Specialists across all medical fields</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📅</div>
+          <h3>Easy Booking</h3>
+          <p>Book appointments in minutes</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🏥</div>
+          <h3>Quality Care</h3>
+          <p>World class medical facilities</p>
+        </div>
+      </div>
+
+      <button id="startBtn" class="cta-btn">Book an Appointment →</button>
+    </div>
+  </div>
+
+  <!-- ===== Page 2: Chat ===== -->
+  <div id="chatPage" class="chat-page">
+    <header class="chat-header">
+      <div class="header-left">
+        <div class="logo-small">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 90 C22 66, 5 46, 5 27 C5 12, 17 2, 31 2 C42 2, 50 9, 50 9 C50 9, 58 2, 69 2 C83 2, 95 12, 95 27 C95 46, 78 66, 50 90 Z" fill="#4ECDC4"/>
+            <rect x="41" y="20" width="18" height="46" rx="4" fill="#ffffff"/>
+            <rect x="27" y="34" width="46" height="18" rx="4" fill="#ffffff"/>
+          </svg>
+        </div>
+        <span class="header-title">City Hospital</span>
+      </div>
+      <div class="status-indicator"><span class="status-dot"></span>Online</div>
+    </header>
+
+    <div id="chatWindow" class="chat-window"></div>
+
+    <div class="input-bar-wrap">
+      <div class="input-bar">
+        <input id="chatInput" type="text" placeholder="Type your message..." autocomplete="off">
+        <button id="sendBtn" class="send-btn" aria-label="Send message">
+          <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="chat-footer">Developed by Safoora</div>
+  </div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ===== Rasa connection =====
+  // Points at the real trained bot (`rasa run --enable-api --cors "*"`), not
+  // a local simulation - every reply below is the actual Core/NLU pipeline's
+  // output, routed through whatever rules/stories/actions are currently
+  // trained (including the mock-API-backed booking/cancel/check flow).
+  // Change this if Rasa is running somewhere other than localhost:5005.
+  var RASA_SERVER_URL = "http://localhost:5005";
+  var RASA_WEBHOOK = RASA_SERVER_URL + "/webhooks/rest/webhook";
+
+  // One sender id per browser tab session, so a page refresh continues the
+  // same Rasa conversation (tracker) instead of starting a new one - mirrors
+  // how `rasa shell`/a real deployed widget would behave.
+  function getSenderId() {
+    try {
+      var existing = sessionStorage.getItem("rasa_sender_id");
+      if (existing) return existing;
+      var fresh = "web-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+      sessionStorage.setItem("rasa_sender_id", fresh);
+      return fresh;
+    } catch (e) {
+      // sessionStorage unavailable (e.g. privacy mode) - fall back to a
+      // per-page-load id; the conversation just won't survive a refresh.
+      return "web-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+    }
+  }
+  var SENDER_ID = getSenderId();
+
+  var CONNECTION_ERROR_MSG =
+    "I couldn't reach the hospital system just now. Make sure the bot is " +
+    "running (<code>rasa run --enable-api --cors \"*\"</code> and " +
+    "<code>rasa run actions</code>), then try again.";
+
+  // ===== State =====
+  var state = {
+    started: false,
+    locked: false
+  };
+
+  // ===== DOM refs =====
+  var landingPage = document.getElementById("landingPage");
+  var chatPage = document.getElementById("chatPage");
+  var startBtn = document.getElementById("startBtn");
+  var chatWindow = document.getElementById("chatWindow");
+  var chatInput = document.getElementById("chatInput");
+  var sendBtn = document.getElementById("sendBtn");
+
+  // ===== Helpers =====
+  function sleep(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+
+  function scrollToBottom() {
+    requestAnimationFrame(function () { chatWindow.scrollTop = chatWindow.scrollHeight; });
+  }
+
+  // Bot replies now come from the real tracker (actions.py echoes back
+  // user-supplied slots like patient_name into utter_appointment_confirmed/
+  // utter_greet), so they're untrusted and must be escaped before going
+  // into innerHTML - plain hardcoded strings elsewhere in this file don't
+  // need this, only text sourced from callRasa() below.
+  function escapeHtml(text) {
+    var div = document.createElement("div");
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  function formatBotText(text) {
+    return escapeHtml(text).replace(/\n/g, "<br>");
+  }
+
+  // ===== Rendering =====
+  function appendBotMessage(html) {
+    var row = document.createElement("div");
+    row.className = "msg-row bot-row";
+
+    var avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = "🤖";
+
+    var bubble = document.createElement("div");
+    bubble.className = "bubble bot-bubble";
+    bubble.innerHTML = html;
+
+    row.appendChild(avatar);
+    row.appendChild(bubble);
+    chatWindow.appendChild(row);
+    scrollToBottom();
+  }
+
+  function appendUserMessage(text) {
+    var row = document.createElement("div");
+    row.className = "msg-row user-row";
+
+    var bubble = document.createElement("div");
+    bubble.className = "bubble user-bubble";
+    bubble.textContent = text;
+
+    row.appendChild(bubble);
+    chatWindow.appendChild(row);
+    scrollToBottom();
+  }
+
+  var typingRow = null;
+  function showTyping() {
+    typingRow = document.createElement("div");
+    typingRow.className = "msg-row bot-row";
+
+    var avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = "🤖";
+
+    var bubble = document.createElement("div");
+    bubble.className = "bubble bot-bubble typing-bubble";
+    bubble.innerHTML = '<span class="dot"></span><span class="dot"></span><span class="dot"></span>';
+
+    typingRow.appendChild(avatar);
+    typingRow.appendChild(bubble);
+    chatWindow.appendChild(typingRow);
+    scrollToBottom();
+  }
+
+  function hideTyping() {
+    if (typingRow && typingRow.parentNode) typingRow.parentNode.removeChild(typingRow);
+    typingRow = null;
+  }
+
+  function showOptionButtons(items, onSelect) {
+    var wrap = document.createElement("div");
+    wrap.className = "options-row";
+
+    items.forEach(function (item, idx) {
+      var btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.type = "button";
+      btn.textContent = item;
+      btn.addEventListener("click", function () {
+        if (wrap.classList.contains("disabled") || state.locked) return;
+        wrap.classList.add("disabled");
+        appendUserMessage(item);
+        if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+        withLock(function () { return onSelect(item, idx); });
+      });
+      wrap.appendChild(btn);
+    });
+
+    chatWindow.appendChild(wrap);
+    scrollToBottom();
+    return wrap;
+  }
+
+  function showActionButton(label, onClick, extraClass) {
+    var wrap = document.createElement("div");
+    wrap.className = "action-btn-row";
+
+    var btn = document.createElement("button");
+    btn.className = "action-btn" + (extraClass ? " " + extraClass : "");
+    btn.type = "button";
+    btn.textContent = label;
+    btn.addEventListener("click", function () {
+      if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
+      onClick();
+    });
+
+    wrap.appendChild(btn);
+    chatWindow.appendChild(wrap);
+    scrollToBottom();
+  }
+
+  // Generic label/value card - used for both the appointment confirmation
+  // card and each row of an appointment list. `rows` is [{label, value}, ...].
+  function appendCard(rows) {
+    var card = document.createElement("div");
+    card.className = "summary-card";
+    card.innerHTML = rows.map(function (r) {
+      return '<div class="summary-row"><span class="summary-label">' + escapeHtml(r.label) +
+        '</span><span class="summary-value">' + escapeHtml(r.value || "-") + '</span></div>';
+    }).join("");
+    chatWindow.appendChild(card);
+    scrollToBottom();
+    return card;
+  }
+
+  // ===== Lock (prevents overlapping bot turns while typing indicator / async flow runs) =====
+  async function withLock(fn) {
+    state.locked = true;
+    chatInput.disabled = true;
+    sendBtn.disabled = true;
+    try {
+      await fn();
+    } finally {
+      state.locked = false;
+      chatInput.disabled = false;
+      sendBtn.disabled = false;
+      chatInput.focus();
+    }
+  }
+
+  // ===== Appointment card (built from real backend data, not a local guess) =====
+  function buildAppointmentCardHTML(custom) {
+    var rows = [
+      ["Appointment ID", custom.appointment_id],
+      ["Patient", custom.patient_name],
+      ["Doctor", custom.doctor_name],
+      ["Date", custom.appointment_date],
+      ["Time", custom.appointment_time],
+      ["Hospital", "City Hospital"],
+      ["Status", "Confirmed"]
+    ];
+    var rowsHtml = rows.map(function (r) {
+      return '<tr><td class="label">' + escapeHtml(r[0]) + '</td><td class="value">' + escapeHtml(r[1] || "-") + '</td></tr>';
+    }).join("");
+
+    return "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\">" +
+      "<title>Appointment Card" + (custom.appointment_id ? " - " + custom.appointment_id : "") + "</title>" +
+      "<link href=\"https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap\" rel=\"stylesheet\">" +
+      "<style>" +
+      "*{box-sizing:border-box;}" +
+      "body{font-family:'Poppins',Arial,sans-serif;background:#f4faf9;margin:0;padding:40px 16px;color:#2d3436;}" +
+      ".receipt{max-width:480px;margin:0 auto;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.1);}" +
+      ".receipt-header{background:linear-gradient(135deg,#4ECDC4,#45B7D1);padding:26px;text-align:center;color:#fff;}" +
+      ".receipt-header h2{margin:8px 0 0;font-weight:700;letter-spacing:.3px;}" +
+      ".check{font-size:46px;text-align:center;margin:26px 0 6px;}" +
+      ".receipt h1{font-size:1.3rem;text-align:center;margin:0 0 22px;}" +
+      "table{width:100%;border-collapse:collapse;padding:0 28px;margin:0 0 8px;}" +
+      "table td{padding:10px 28px;border-bottom:1px solid #f0f0f0;font-size:.92rem;}" +
+      "td.label{color:#8a9196;width:44%;}" +
+      "td.value{font-weight:600;text-align:right;}" +
+      ".footer-note{padding:18px 28px 28px;color:#8a9196;font-size:.78rem;text-align:center;line-height:1.5;}" +
+      ".print-row{text-align:center;padding-bottom:30px;}" +
+      ".print-btn{background:linear-gradient(135deg,#4ECDC4,#38b0a7);color:#fff;border:none;padding:12px 28px;border-radius:999px;font-size:.9rem;font-weight:600;cursor:pointer;font-family:'Poppins',Arial,sans-serif;}" +
+      "@media print{.print-row{display:none;}body{background:#fff;padding:0;}.receipt{box-shadow:none;}}" +
+      "</style></head><body>" +
+      "<div class=\"receipt\">" +
+      "<div class=\"receipt-header\">" +
+      "<svg width=\"48\" height=\"48\" viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\">" +
+      "<path d=\"M50 90 C22 66, 5 46, 5 27 C5 12, 17 2, 31 2 C42 2, 50 9, 50 9 C50 9, 58 2, 69 2 C83 2, 95 12, 95 27 C95 46, 78 66, 50 90 Z\" fill=\"#ffffff\"/>" +
+      "<rect x=\"41\" y=\"20\" width=\"18\" height=\"46\" rx=\"4\" fill=\"#45B7D1\"/>" +
+      "<rect x=\"27\" y=\"34\" width=\"46\" height=\"18\" rx=\"4\" fill=\"#45B7D1\"/>" +
+      "</svg>" +
+      "<h2>City Hospital</h2>" +
+      "</div>" +
+      "<div class=\"check\">✅</div>" +
+      "<h1>Appointment Confirmed</h1>" +
+      "<table>" + rowsHtml + "</table>" +
+      "<p class=\"footer-note\">Please arrive 10 minutes before your appointment. Bring this card and a valid ID.</p>" +
+      "<div class=\"print-row\"><button class=\"print-btn\" onclick=\"window.print()\">🖨️ Print</button></div>" +
+      "</div>" +
+      "</body></html>";
+  }
+
+  function downloadAppointmentCard(custom) {
+    var html = buildAppointmentCardHTML(custom);
+    var blob = new Blob([html], { type: "text/html" });
+    var url = URL.createObjectURL(blob);
+
+    window.open(url, "_blank");
+
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "City-Hospital-Appointment-" + (custom.appointment_id || "card") + ".html";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+
+  function showAppointmentCard(custom) {
+    appendCard([
+      { label: "Appointment ID", value: custom.appointment_id },
+      { label: "Patient", value: custom.patient_name },
+      { label: "Doctor", value: custom.doctor_name },
+      { label: "Date", value: custom.appointment_date },
+      { label: "Time", value: custom.appointment_time }
+    ]);
+    showActionButton("⬇ Download Appointment Card", function () { downloadAppointmentCard(custom); });
+  }
+
+  // ===== Talking to the real bot =====
+  // POSTs to Rasa's REST channel and returns the array of response objects
+  // it sends back, e.g. [{ text: "..." }, { text: "...", buttons: [...] }].
+  // Throws on any network/HTTP failure so callers can show a connection
+  // error instead of silently going nowhere.
+  async function callRasa(message) {
+    var response = await fetch(RASA_WEBHOOK, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sender: SENDER_ID, message: message })
+    });
+    if (!response.ok) {
+      throw new Error("Rasa server responded with " + response.status);
+    }
+    return response.json();
+  }
+
+  // Renders one Rasa response object: its text (if any) as a bot bubble,
+  // its buttons (if any) as clickable options that send their payload back
+  // as the next message, and any structured `custom` payload from
+  // actions.py (appointment_confirmed / appointment_list - see
+  // ActionBookAppointment/ActionCheckAppointment) as a card. Returns the
+  // custom payload, if any, so sendToBot can decide what to do after the
+  // whole turn has rendered (e.g. offer to generate a card).
+  async function renderBotReply(item) {
+    if (item.text) {
+      appendBotMessage(formatBotText(item.text));
+    }
+    if (item.image) {
+      appendBotMessage('<img src="' + encodeURI(item.image) + '" alt="" style="max-width:100%;border-radius:12px;">');
+    }
+    if (item.buttons && item.buttons.length) {
+      showOptionButtons(
+        item.buttons.map(function (b) { return b.title; }),
+        function (title) {
+          // showOptionButtons already rendered the user's bubble with the
+          // button's title, so pass null here to avoid appending it twice.
+          var clicked = item.buttons.filter(function (b) { return b.title === title; })[0];
+          return sendToBot(clicked ? clicked.payload : title, null);
+        }
+      );
+    }
+    if (item.custom && item.custom.type === "appointment_list") {
+      var appts = item.custom.appointments || [];
+      appts.forEach(function (appt) {
+        appendCard([
+          { label: "Appointment ID", value: appt.appointment_id },
+          { label: "Doctor", value: appt.doctor_name },
+          { label: "Date", value: appt.appointment_date },
+          { label: "Time", value: appt.appointment_time },
+          { label: "Status", value: appt.status }
+        ]);
+      });
+    }
+    return item.custom || null;
+  }
+
+  // Sends `message` to the bot and renders whatever comes back. `displayText`
+  // (defaults to `message`) is what appears in the user's own chat bubble -
+  // button payloads are often slash-prefixed intents, not something to show
+  // literally.
+  async function sendToBot(message, displayText) {
+    if (typeof displayText === "undefined") displayText = message;
+    if (displayText) appendUserMessage(displayText);
+
+    showTyping();
+    try {
+      var replies = await callRasa(message);
+      hideTyping();
+      if (!replies || !replies.length) return;
+      var bookingCustom = null;
+      for (var i = 0; i < replies.length; i++) {
+        if (i > 0) await sleep(400);
+        var custom = await renderBotReply(replies[i]);
+        if (custom && custom.type === "appointment_confirmed") bookingCustom = custom;
+      }
+      // Ask only after the whole turn (including the plain-text
+      // utter_appointment_confirmed that follows it in the same rule - see
+      // "Submit appointment form" in data/rules.yml) has rendered.
+      if (bookingCustom) {
+        await sleep(400);
+        appendBotMessage(formatBotText("Would you like me to generate your appointment card?"));
+        showOptionButtons(["Yes, generate it", "No thanks"], function (choice) {
+          if (choice.indexOf("Yes") === 0) showAppointmentCard(bookingCustom);
+        });
+      }
+    } catch (err) {
+      hideTyping();
+      appendBotMessage(CONNECTION_ERROR_MSG);
+    }
+  }
+
+  // ===== Conversation flow =====
+  // The bot itself (via utter_greet's rule) decides what to say first - we
+  // just silently open the session with "hi" rather than hardcoding a
+  // greeting client-side, so this is a real greet from the trained model.
+  async function startChat() {
+    if (state.started) return;
+    state.started = true;
+    await sendToBot("hi", null);
+  }
+
+  // ===== Input handling =====
+  async function handleSend() {
+    if (state.locked) return;
+    var text = chatInput.value.trim();
+    if (!text) return;
+
+    chatInput.value = "";
+    await withLock(function () { return sendToBot(text); });
+  }
+
+  sendBtn.addEventListener("click", handleSend);
+  chatInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      handleSend();
+    }
+  });
+
+  // ===== Landing -> Chat transition =====
+  startBtn.addEventListener("click", function () {
+    landingPage.classList.add("slide-out");
+    chatPage.classList.add("active");
+    landingPage.addEventListener("transitionend", function handler() {
+      landingPage.style.display = "none";
+      landingPage.removeEventListener("transitionend", handler);
+    });
+    // Locked so a fast user can't send a message (racing the shared typing
+    // indicator / message order) before the auto-greeting finishes.
+    withLock(startChat);
+  });
+
+})();
+</script>
+</body>
+</html>

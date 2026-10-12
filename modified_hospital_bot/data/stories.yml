@@ -1,0 +1,94 @@
+# data/stories.yml
+# Example conversation flows the bot learns from
+
+version: "3.1"
+
+stories:
+  - story: full booking flow
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - intent: book_appointment
+      - action: utter_ask_symptoms
+      - intent: describe_symptoms
+      - action: action_recommend_doctor      # custom Python action runs here
+      - action: action_check_symptoms        # always runs right after, per the rule in rules.yml
+      - intent: select_doctor
+      - action: action_show_slots            # shows available times
+      - intent: select_time
+      - action: utter_confirm_booking
+      - intent: confirm
+      - action: action_confirm_booking       # finalizes booking
+      - intent: goodbye
+      - action: utter_goodbye
+
+  - story: user cancels booking
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - intent: book_appointment
+      - action: utter_ask_symptoms
+      - intent: describe_symptoms
+      - action: action_recommend_doctor
+      - action: action_check_symptoms        # always runs right after, per the rule in rules.yml
+      - intent: select_doctor
+      - action: action_show_slots
+      - intent: select_time
+      - action: utter_confirm_booking
+      - intent: deny
+      - action: utter_booking_cancelled
+
+  - story: user asks for available doctors directly
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - intent: ask_available_doctors
+      - action: action_recommend_doctor
+      - intent: select_doctor
+      - action: action_show_slots
+
+  # ── New: happy path through the structured appointment_form ──
+  # User greets, then books a specific, named doctor in one message — this
+  # is the entity-tagged book_appointment case that activates appointment_form
+  # (see "Activate appointment form for a named doctor" in rules.yml) rather
+  # than the vague symptom-first path above.
+  - story: happy path - book appointment via form
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - intent: book_appointment
+        entities:
+          - doctor_name: "Dr. Ahmed"
+      - action: appointment_form
+      - active_loop: appointment_form
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: action_book_appointment
+      - action: utter_appointment_confirmed
+      - intent: goodbye
+      - action: utter_goodbye
+
+  # ── New: symptom check path with severity-based triage ──
+  # describe_symptoms now also runs action_check_symptoms (see the extended
+  # "Recommend doctor after symptoms described" rule), which sets
+  # symptom_severity and utters the matching utter_triage_* response ITSELF
+  # (dispatcher.utter_message(...) inside the action) - that utterance is
+  # not a separate action the policy predicts, so it must not appear as its
+  # own step here (doing so contradicted the rule, since the rule's steps
+  # end at action_check_symptoms).
+  - story: symptom check path with urgent triage
+    steps:
+      - intent: describe_symptoms
+      - action: action_recommend_doctor
+      - action: action_check_symptoms
+      - slot_was_set:
+          - symptom_severity: high
+
+  - story: symptom check path with home care triage
+    steps:
+      - intent: describe_symptoms
+      - action: action_recommend_doctor
+      - action: action_check_symptoms
+      - slot_was_set:
+          - symptom_severity: low

@@ -1,0 +1,22 @@
+# Python virtual environment (regenerate with: pip install -r requirements.txt)
+rasa_env/
+venv/
+.venv/
+
+# Rasa's local training cache (regenerated automatically)
+.rasa/
+
+# Trained models (regenerate with: rasa train) - large binaries, not meant
+# to be committed
+models/
+
+# Python bytecode cache
+__pycache__/
+*.pyc
+
+# Local mock hospital API database (regenerated on first run of
+# mock_api/server.py — see README's "Local mock hospital API" section)
+mock_api/hospital.db
+
+# Local tool/editor settings
+.claude/
