@@ -1,0 +1,48 @@
+# config.yml
+# This tells RASA how to process language and make decisions
+
+recipe: default.v1
+
+language: en  # we're working in English
+
+pipeline:
+  # Tokenizer: breaks sentences into individual words
+- name: WhitespaceTokenizer
+
+  # Featurizer: converts words into numbers the ML model understands
+- name: RegexFeaturizer
+- name: LexicalSyntacticFeaturizer
+- name: CountVectorsFeaturizer
+- name: CountVectorsFeaturizer
+  analyzer: char_wb
+  min_ngram: 1
+  max_ngram: 4
+
+  # Intent classifier: figures out WHAT the user wants
+- name: DIETClassifier
+  epochs: 100    # how many times to train over your data
+
+  # Catches low-confidence or ambiguous predictions and routes them to
+  # nlu_fallback instead of confidently guessing the wrong intent
+  # (e.g. a vague "im sick" getting misread as "confirm")
+- name: FallbackClassifier
+  threshold: 0.4
+  ambiguity_threshold: 0.1
+
+  # Entity extractor: pulls out key info (doctor names, symptoms, times)
+- name: EntitySynonymMapper
+- name: ResponseSelector
+  epochs: 100
+
+policies:
+  # Memorizes exact conversation paths from your stories
+- name: MemoizationPolicy
+
+  # Handles your hard-coded rules from rules.yml
+- name: RulePolicy
+
+  # Main ML policy — learns from stories to handle new conversations
+- name: TEDPolicy
+  max_history: 5    # how many previous messages to consider
+  epochs: 100
+assistant_id: 20260812-155004-creamy-wireless
