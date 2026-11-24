@@ -1,0 +1,21 @@
+# speech_service requirements - install into the separate venv speech_env
+# (never into rasa_env: Rasa's numpy 1.23.5 / tensorflow 2.12 / protobuf 4.23
+# pins must not move; this stack needs numpy 2 and protobuf 7).
+#
+#   python -m venv speech_env            (Python 3.10)
+#   speech_env\Scripts\activate
+#   pip install -r speech_service/requirements.txt
+#   python speech_service/download_voice.py
+#
+# Versions verified on Windows 10 / Python 3.10.1 on 2026-11-14 (pip check clean).
+faster-whisper==1.2.1      # STT; pulls in ctranslate2, av (PyAV), onnxruntime, tokenizers, huggingface-hub
+ctranslate2==4.9.0
+av==17.1.0                 # audio decode + OGG/Opus, MP3 encode (ffmpeg libs bundled)
+onnxruntime==1.23.2
+numpy==2.2.6
+Flask==3.1.3
+piper-tts==1.8.0           # offline neural TTS (win_amd64 wheel). Voice files: download_voice.py
+pyttsx3==2.99              # fallback TTS: Windows SAPI voices
+# Optional, ONLINE, off by default (Urdu voices): pip install edge-tts ; TTS_ENGINE=edge
+
+# Tests (speech_service/tests): pip install pytest

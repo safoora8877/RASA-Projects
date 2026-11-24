@@ -1,0 +1,140 @@
+# End-to-end test stories for `rasa test` (voice phase).
+#
+# Run from the project root with the isolated action server and mock API up
+# (see tests/README.md): the custom actions really run, so bookings land in
+# the scratch database, never in mock_api/hospital.db.
+#
+#   rasa test --stories tests/test_stories.yml --endpoints <scratch endpoints> --out <scratch results>
+# Entities are annotated exactly as the trained model extracts them ("Dr. Nida"
+# comes out as two pieces, Dr + Nida, a known cosmetic quirk the actions handle).
+version: "3.1"
+
+stories:
+
+  - story: symptom-first booking with buttons and a typed name
+    steps:
+      - user: |
+          I want to book an appointment
+        intent: book_appointment
+      - action: utter_ask_symptoms
+      - user: |
+          I have a [fever](symptom) and a [sore throat](symptom)
+        intent: describe_symptoms
+      - action: action_recommend_doctor
+      - action: action_check_symptoms
+      - user: |
+          [Dr](doctor_name). [Nida](doctor_name)
+        intent: select_doctor
+      - action: action_show_slots
+      - user: |
+          1
+        intent: select_option
+      - action: action_handle_selection
+      - user: |
+          yes
+        intent: confirm
+      - action: action_confirm_booking
+      # action_confirm_booking starts confirm_booking_form itself
+      # (FollowupAction), which `rasa test` does not count as a prediction.
+
+  - story: spoken-style choices (voice phase)
+    steps:
+      - user: |
+          I have a [headache](symptom)
+        intent: describe_symptoms
+      - action: action_recommend_doctor
+      - action: action_check_symptoms
+      - user: |
+          the second one
+        intent: select_option
+      - action: action_handle_selection
+      - user: |
+          [Thursday](appointment_date) at [ten](appointment_time)
+        intent: select_time
+      - action: action_handle_selection
+      - user: |
+          yeah go ahead
+        intent: confirm
+      - action: action_confirm_booking
+      # action_confirm_booking starts confirm_booking_form itself
+      # (FollowupAction), which `rasa test` does not count as a prediction.
+
+  - story: typed slot sets the time (carried-over bug fixed)
+    steps:
+      - user: |
+          I have a [fever](symptom)
+        intent: describe_symptoms
+      - action: action_recommend_doctor
+      - action: action_check_symptoms
+      - user: |
+          doctor [nida]{"entity": "doctor_name", "value": "Nida"}
+        intent: select_doctor
+      - action: action_show_slots
+      - user: |
+          [Thursday](appointment_date) [10:00am](appointment_time)
+        intent: select_time
+      - action: action_handle_selection
+      - user: |
+          no not that one
+        intent: deny
+      - action: utter_booking_cancelled
+
+  - story: direct booking with a named doctor starts the form
+    steps:
+      - user: |
+          I'd like to book an appointment with doctor [Ahmed](doctor_name)
+        intent: book_appointment
+      - action: appointment_form
+      - active_loop: appointment_form
+
+  - story: check appointments asks for the name first
+    steps:
+      - user: |
+          check my appointments
+        intent: check_appointment
+      - action: action_check_appointment
+      # check_appointment_form is started by the action (FollowupAction).
+
+  - story: cancel by booking id
+    steps:
+      - user: |
+          cancel appointment [APT-999](appointment_id)
+        intent: cancel_appointment
+      - action: action_cancel_appointment
+
+  - story: find a doctor without and with a specialty
+    steps:
+      - user: |
+          find me a doctor
+        intent: find_doctor
+      - action: action_find_doctor
+      - user: |
+          find me a [Cardiologist](specialty)
+        intent: find_doctor
+      - action: action_find_doctor
+
+  - story: fallback goes through the voice-aware action
+    steps:
+      - user: |
+          mmm
+        intent: nlu_fallback
+      - action: action_fallback_reply
+
+  - story: greet, help, thanks, goodbye
+    steps:
+      - user: |
+          hello
+        intent: greet
+      - action: utter_greet
+      - user: |
+          what can you do
+        intent: ask_bot_capabilities
+      - action: utter_help
+      - user: |
+          thanks
+        intent: thank_you
+      - action: utter_youre_welcome
+      - user: |
+          bye
+        intent: goodbye
+      - action: utter_goodbye
