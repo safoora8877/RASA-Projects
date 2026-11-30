@@ -1,0 +1,207 @@
+# data/rules.yml
+# Hard rules — these ALWAYS fire, no exceptions
+
+version: "3.1"
+
+rules:
+  # Telegram sends "/start" when a user opens the bot (and after /restart).
+  - rule: Welcome on start
+    steps:
+      - intent: start
+      - action: utter_start
+
+  # Always greet back when user says hi
+  - rule: Reply to greet
+    steps:
+      - intent: greet
+      - action: utter_greet
+
+  # Always say goodbye when user says bye
+  - rule: Reply to goodbye
+    steps:
+      - intent: goodbye
+      - action: utter_goodbye
+
+  # Always handle unknown messages with the default response. Since the voice
+  # phase this goes through action_fallback_reply, which utters utter_default
+  # for typed input (unchanged) and utter_voice_fallback for voice input.
+  - rule: Fallback on confusion
+    steps:
+      - intent: nlu_fallback
+      - action: action_fallback_reply
+
+  # Booking flow — each intent maps to one action, independent of
+  # what came before, so users can enter the flow at any point
+  - rule: Ask for symptoms when booking
+    steps:
+      - intent: book_appointment
+      - action: utter_ask_symptoms
+
+  - rule: Recommend doctor after symptoms described
+    steps:
+      - intent: describe_symptoms
+      - action: action_recommend_doctor
+      # Extended (not replaced) with the new triage step: after the existing
+      # doctor recommendation, action_check_symptoms reads the same
+      # `symptoms` text and utters a severity-based response
+      # (utter_triage_urgent/schedule/homecare). Kept in the SAME rule
+      # rather than a second rule on describe_symptoms, since two rules
+      # triggered by the same bare intent would be a hard Rasa rule conflict.
+      - action: action_check_symptoms
+
+  - rule: Recommend doctor list on direct request
+    steps:
+      - intent: ask_available_doctors
+      - action: action_recommend_doctor
+
+  - rule: Show slots after doctor selected
+    steps:
+      - intent: select_doctor
+      - action: action_show_slots
+
+  - rule: Show slots on direct availability request
+    steps:
+      - intent: ask_available_slots
+      - action: action_show_slots
+
+  # A typed or spoken slot ("Monday 10:00am", "Thursday at ten") goes through
+  # action_handle_selection, which matches it against time_options and sets
+  # appointment_date/appointment_time exactly like a button or a number does.
+  # Before the voice phase this only ran utter_confirm_booking, so "yes" then
+  # failed with "I still need a date and time" (carried-over bug, fixed
+  # 2026-11-14). Restricted to "no form active" so appointment_form keeps
+  # filling its own date/time slots from the same intent.
+  - rule: Ask to confirm after time selected
+    condition:
+      - active_loop: null
+    steps:
+      - intent: select_time
+      - action: action_handle_selection
+
+  # Restricted to "no form active", same reasoning as "Handle numbered
+  # selection" below - without this, a "yes"/"confirm"-ish reply typed while
+  # confirm_booking_form is waiting on patient_name could get classified as
+  # confirm again and hijack the turn away from the form.
+  - rule: Finalize booking on confirm
+    condition:
+      - active_loop: null
+    steps:
+      - intent: confirm
+      - action: action_confirm_booking
+
+  # action_confirm_booking hands off here itself (via FollowupAction) when
+  # patient_name isn't already known - this rule picks the conversation back
+  # up once the form has collected it, and re-runs action_confirm_booking to
+  # do the actual (now real, API-backed) booking.
+  - rule: Submit confirm_booking_form
+    condition:
+      - active_loop: confirm_booking_form
+    steps:
+      - action: confirm_booking_form
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: action_confirm_booking
+
+  - rule: Cancel booking on deny
+    steps:
+      - intent: deny
+      - action: utter_booking_cancelled
+
+  # Handle a bare number/ordinal reply to whichever list we last showed.
+  # Restricted to "no form active" - without this, a numeric-looking reply
+  # typed while appointment_form is asking for appointment_date/time (e.g.
+  # "25/12/2026", which DIET can misclassify as select_option the same way
+  # it would classify "2") hijacks the turn away from the form instead of
+  # filling the slot it's actually waiting on.
+  - rule: Handle numbered selection
+    condition:
+      - active_loop: null
+    steps:
+      - intent: select_option
+      - action: action_handle_selection
+
+  # Small talk — keeps the bot from feeling like a rigid form
+  - rule: Say you're welcome
+    steps:
+      - intent: thank_you
+      - action: utter_youre_welcome
+
+  - rule: Explain what the bot can do
+    steps:
+      - intent: ask_bot_capabilities
+      - action: utter_help
+
+  - rule: Respond to bot challenge
+    steps:
+      - intent: bot_challenge
+      - action: utter_bot_challenge
+
+  - rule: Redirect out-of-scope questions
+    steps:
+      - intent: out_of_scope
+      - action: utter_out_of_scope
+
+  # ── Structured appointment_form flow (new) ──────────────────────
+  # Triggered only when book_appointment carries a doctor_name entity
+  # (e.g. "book me an appointment with Dr. Ahmed"), i.e. the user already
+  # named a specific doctor. This is deliberately NOT the same trigger as
+  # the "Ask for symptoms when booking" rule above (bare book_appointment,
+  # no entity) — the two would otherwise be a hard Rasa rule conflict since
+  # both key off the same intent. A vague "I want to book an appointment"
+  # still goes through the existing symptom-first flow unchanged; a request
+  # that already names a doctor jumps straight to the structured form.
+  - rule: Activate appointment form for a named doctor
+    steps:
+      - intent: book_appointment
+        entities:
+          - doctor_name
+      - action: appointment_form
+      - active_loop: appointment_form
+
+  - rule: Submit appointment form
+    condition:
+      - active_loop: appointment_form
+    steps:
+      - action: appointment_form
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: action_book_appointment
+      - action: utter_appointment_confirmed
+
+  - rule: Cancel an appointment
+    steps:
+      - intent: cancel_appointment
+      - action: action_cancel_appointment
+
+  # Restricted to "no form active", same reasoning as "Handle numbered
+  # selection" above - without this, a reply typed while
+  # check_appointment_form is waiting on patient_name could get classified
+  # as check_appointment again and hijack the turn away from the form
+  # instead of letting it capture the name as free text.
+  - rule: Check an existing appointment
+    condition:
+      - active_loop: null
+    steps:
+      - intent: check_appointment
+      - action: action_check_appointment
+
+  # action_check_appointment hands off here itself (via FollowupAction) when
+  # neither patient_id nor patient_name is already known - this rule picks
+  # the conversation back up once the form has collected patient_name, and
+  # re-runs action_check_appointment to do the actual lookup.
+  - rule: Submit check_appointment_form
+    condition:
+      - active_loop: check_appointment_form
+    steps:
+      - action: check_appointment_form
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: action_check_appointment
+
+  - rule: Find a doctor by specialty via API
+    steps:
+      - intent: find_doctor
+      - action: action_find_doctor

@@ -1,0 +1,53 @@
+# Tests
+
+Two kinds: fast unit tests (pytest, no servers) and end-to-end Rasa test stories (`rasa test`, needs the isolated action server and mock API). Nothing here touches `mock_api/hospital.db` or the real ports (5005, 5055, 8000).
+
+## Unit tests (rasa_env)
+
+From the project folder, PowerShell:
+
+```powershell
+rasa_env\Scripts\activate
+python -m pytest tests -q
+```
+
+| File | What it covers |
+|---|---|
+| `tests/test_dates.py` | `resolve_appointment_date` (weekday to next future date, today/tomorrow, explicit dates), `appointment_datetime`, `describe_date`, `_same_slot`, `format_date`, `_parse_time`, `normalize_appointment_id` |
+| `tests/test_selection.py` | spoken choices: `parse_choice_number` ("the second one", "number two", "the last one"), `match_options` / `choose_option` (doctor names with or without "Dr.", "Thursday at ten", "ten a m", ambiguity), `clean_transcript` |
+| `tests/test_speech_text.py` | `to_speech_text`: buttons to spoken lists, Dr. to Doctor, 10:00am to 10 a.m., dates, "A P T 3", echo and emoji removal |
+| `tests/test_telegram_voice.py` | Telegram voice notes in (mocked download + a stub speech service: success, no speech, service down, too long, duplicate update ids), voice replies out (text first, then one voice note; TTS failure/timeout skipped), old buttons removed after a tap |
+| `tests/test_alexa_connector.py` | Alexa request mapping, certificate-URL rules, timestamp window, request signature verification with a self-made certificate chain, full fake turns (launch, catch-all, stop, session end, errors, slow Rasa) |
+
+`tests/conftest.py` puts the project root on `sys.path`, so `addons` and `actions` import without `PYTHONPATH`.
+
+## Speech service tests (speech_env)
+
+```powershell
+speech_env\Scripts\activate
+python -m pytest speech_service/tests -q
+```
+
+`speech_service/tests/test_server.py` imports the Flask app directly (the Whisper model loads once, a few seconds): `/health`, 413 for a 70 s clip and an 11 MB body, 422 for silence, 400 for bad input, `/tts` formats, a TTS to STT round trip, `/speech_text`, CORS headers.
+
+## End-to-end test stories (rasa test)
+
+`tests/test_stories.yml` runs the trained model with the real custom actions. Start the isolated servers first (three PowerShell windows, rasa_env active, from the project folder), then run `rasa test`:
+
+```powershell
+# 1. scratch mock API on 8001 (any writable path for the database)
+$env:HOSPITAL_DB_PATH = "$env:TEMP\test_hospital.db"; $env:MOCK_API_PORT = "8001"; python mock_api/server.py
+
+# 2. action server on 5056 pointing at it
+$env:HOSPITAL_API_BASE_URL = "http://127.0.0.1:8001"; rasa run actions -p 5056
+
+# 3. endpoints file for the test, then the test itself
+Set-Content -Encoding utf8 $env:TEMP\endpoints_test.yml "action_endpoint:`n  url: `"http://127.0.0.1:5056/webhook`""
+rasa test --stories tests/test_stories.yml --endpoints $env:TEMP\endpoints_test.yml --out $env:TEMP\rasa_test_results
+```
+
+Results land in the `--out` folder (`failed_test_stories.yml` must stay empty; `story_report.json` and `intent_report.json` give the numbers). The free-text answers inside forms (names, dates) are deliberately not part of the stories: the story stops when the form activates, because a typed name is not an intent.
+
+## Isolated flow scripts used during development
+
+The step-by-step flow checks (REST, cmdline, fake Telegram updates, fake Alexa requests) were run from throwaway scripts outside the repo against the same isolated servers (ports 8001 / 5056 / 5007-5009); their outcomes are recorded in STATE.md and ERRORS.md.

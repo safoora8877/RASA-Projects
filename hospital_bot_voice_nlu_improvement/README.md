@@ -13,7 +13,13 @@ scikit-learn, faster-whisper, etc.). No Rasa X / Rasa Pro and no paid APIs.
 
 The baseline bot is the voice-phase project in [`../hospital_bot_voice`](../hospital_bot_voice)
 (basic bot → Telegram → voice input with speech recognition and Alexa).
-Its `config.yml` and `data/` folder are the baseline described below.
+This folder starts as a copy of that project, and all NLU work happens here;
+`../hospital_bot_voice` itself is left unchanged. The `config.yml` and `data/`
+folder as first copied here are the baseline described below.
+
+- The voice project's own README is kept in
+  [`docs/VOICE_BOT_README.md`](docs/VOICE_BOT_README.md).
+- The commands that work in this folder are in [`docs/RUNNING.md`](docs/RUNNING.md).
 
 ---
 

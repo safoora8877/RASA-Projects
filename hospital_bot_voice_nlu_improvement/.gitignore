@@ -1,0 +1,57 @@
+# Python virtual environment (regenerate with: pip install -r requirements.txt)
+rasa_env/
+venv/
+.venv/
+
+# Rasa's local training cache (regenerated automatically)
+.rasa/
+
+# Trained models (regenerate with: rasa train) - large binaries, not meant
+# to be committed
+models/
+
+# Python bytecode cache
+__pycache__/
+*.pyc
+
+# Local mock hospital API database (regenerated on first run of
+# mock_api/server.py — see README's "Local mock hospital API" section)
+mock_api/hospital.db
+
+# Local tool/editor settings
+.claude/
+
+# Channel credentials (Telegram bot token) - never commit
+credentials.yml
+
+# Environment files and logs - may contain secrets
+.env
+*.log
+
+# Old notes from the web phase - kept locally, not published (owner decision 2026-10-29)
+archive/
+
+# Working rules for the AI assistant - kept locally, not published
+CLAUDE.md
+
+# Voice phase: speech service venv, downloaded voices and model caches - never commit
+speech_env/
+speech_service/voices/
+speech_service/models/
+.cache/
+
+# Voice phase: owner notes and test caches - not published
+PROMPTS.md
+.pytest_cache/
+
+# NLU-improvement phase: databases, reviewed user messages, train/test splits
+# and model archives saved with results - never commit
+*.db
+review/
+train_test_split/
+results/**/*.tar.gz
+
+# Voice-phase notes copied from hospital_bot_voice - kept locally, not published here
+STATE.md
+ERRORS.md
+PREVIOUS_PROJECT_SUMMARY.md
