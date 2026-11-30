@@ -3,7 +3,8 @@
 Copied by hand from DOCTORS in actions/actions.py so this service imports
 nothing from Rasa or the action server (they live in a different venv).
 KEEP IN SYNC: when a doctor or specialty is added or renamed in
-actions/actions.py, update the lists below too (see STATE.md Config Notes).
+actions/actions.py, update the lists below too, SEED_DOCTORS in
+mock_api/server.py, and the CATCH_ALL slot values in alexa/interaction_model.json.
 """
 
 DOCTOR_NAMES = [

@@ -2,9 +2,12 @@
 
 A Rasa 3.6 assistant for **City Hospital** that you can talk to. Patients describe their symptoms, get a specialist recommendation, pick a doctor and a time, and book a real appointment. They can also check or cancel appointments and find doctors by specialty. Everything still works by text, and now also by voice: Telegram voice notes, a microphone in the web widget, and an Amazon Alexa skill. Speech recognition and the synthetic voice run locally and free (faster-whisper and Piper); no paid API is involved.
 
-> This is the README of the voice-phase project (`hospital_bot_voice`), kept here as reference for the NLU-improvement task (only its relative links were updated after the move). File paths below are relative to the project folder (`hospital_bot_voice_nlu_improvement/`), not to `docs/`. For the commands that work in this folder, see [`RUNNING.md`](RUNNING.md).
+> This is the README of the voice-phase project (`hospital_bot_voice`), kept here as reference for the NLU-improvement task. After the move, its relative links were updated, and its references to the voice phase's working notes (state file, error log, summary of earlier phases), which are not part of this folder's repo, were replaced with short summaries of what they said. File paths below are relative to the project folder (`hospital_bot_voice_nlu_improvement/`), not to `docs/`. For the commands that work in this folder, see [`RUNNING.md`](RUNNING.md).
 
 This folder is the voice phase of the project. It starts from the finished Telegram version in [`hospital_bot_telegram`](../../hospital_bot_telegram), which started from the web version in [`modified_hospital_bot`](../../modified_hospital_bot).
+
+- **Web phase** (`modified_hospital_bot`): built the bot itself (symptom-first booking, triage, check/cancel by booking ID, find a doctor), the local mock hospital API (Flask + SQLite) that holds all appointment data, and the web chat widget with appointment cards.
+- **Telegram phase** (`hospital_bot_telegram`): added a custom Telegram connector that replaces Rasa 3.6's stock one (which failed every message with `RuntimeError: Event loop is closed`), with retries on network errors and buttons for every choice. It also made weekday slots resolve to the next real future date, refused past slots, and listed only future appointments.
 
 ## What it does
 
@@ -28,8 +31,9 @@ Appointments are stored in a local mock hospital API backed by SQLite, so every 
 - **Shared spoken wording** (`addons/speech_text.py`, `to_speech_text`): buttons become "You can say: Doctor Hassan, or Doctor Nida." or "Say one for Thursday 10 a.m., two for ...", "Dr." becomes "Doctor", "10:00am" becomes "10 a.m.", "05/11/2026" becomes "Thursday the 5th of November", and "APT-3" is spelled "A P T 3". Telegram, the widget and Alexa all use it.
 - **Web widget voice** (`web/index.html`): mic button (click to start, click to stop, 60 s limit), speaker toggle, plain-word errors. Served over http://localhost:8080 because browsers refuse the microphone on `file://` pages.
 - **Alexa custom skill connector** (`addons/alexa_connector.py`, `alexa/interaction_model.json`): HTTPS endpoint on the same ngrok domain, full Amazon request verification, every step doable by voice.
-- **Carried-over bugs fixed:** typing a full slot ("Thursday 10:00am") now sets the date and time; a patient name containing a doctor's name ("Sara Khan") no longer replaces the chosen doctor; cancelling an already-cancelled booking says "was already cancelled"; old Telegram buttons disappear after a tap; "find me a doctor" without a specialty shows the specialty buttons. Full history in [`ERRORS.md`](../ERRORS.md); the earlier phases are summarised in [`PREVIOUS_PROJECT_SUMMARY.md`](../PREVIOUS_PROJECT_SUMMARY.md).
-- **Tests:** 217 unit tests in `rasa_env`, 9 speech-service tests in `speech_env`, and 9 end-to-end test stories for `rasa test` (see [`tests/README.md`](../tests/README.md)).
+- **Carried-over bugs fixed:** typing a full slot ("Thursday 10:00am") now sets the date and time; a patient name containing a doctor's name (for example a patient whose first name is also a doctor's name) no longer replaces the chosen doctor; cancelling an already-cancelled booking says "was already cancelled"; old Telegram buttons disappear after a tap; "find me a doctor" without a specialty shows the specialty buttons. How they were fixed: a global slot validation action (`action_validate_slot_mappings`) keeps the chosen doctor unless the user is really choosing a doctor; the mock API answers `409 already_cancelled` for a cancelled booking; the Telegram connector removes the keyboard right after a tap; and `find_doctor` got examples without a specialty.
+- **Fixes from live Telegram voice testing:** a spoken confirmation meant for the previous question was once stored as the patient name, so name answers that sound like yes/no are now rejected and asked again (`looks_like_yes_no`, `validate_name_answer`, `validate_confirm_booking_form`). Voice replies used to arrive after the user had already answered; text-to-speech now starts while the texts are being sent, and a voice reply that is still being prepared is dropped when the user sends something new.
+- **Tests:** unit tests in `rasa_env`, speech-service tests in `speech_env`, and end-to-end test stories for `rasa test` (see [`tests/README.md`](../tests/README.md) for how to run them).
 
 ## Architecture
 
@@ -70,9 +74,8 @@ Appointments are stored in a local mock hospital API backed by SQLite, so every 
 | `web/index.html` | Web chat widget with mic and speaker, talking to Rasa's REST channel |
 | `tests/` | Unit tests and `rasa test` stories, with their own README |
 | `credentials.example.yml` | Template for `credentials.yml` (Telegram token, Alexa skill id), which is never committed |
-| `STATE.md`, `ERRORS.md`, `PREVIOUS_PROJECT_SUMMARY.md` | Project state, error log, summary of the earlier phases |
 
-Not in the repo: `credentials.yml`, both virtual environments, trained models, the Whisper model cache, the Piper voice files and the SQLite database.
+Not in the repo: `credentials.yml`, both virtual environments, trained models, the Whisper model cache, the Piper voice files, the SQLite database and the local working notes (state file, error log, summary of earlier phases).
 
 ## Setup
 
@@ -186,6 +189,8 @@ On Alexa the same conversation is spoken end to end: "Alexa, open city hospital 
 | `No module named 'addons'` | Start Rasa from this folder. |
 | `Address already in use` | An old server still holds the port. Close it first. |
 | The bot says the hospital system isn't responding | Window 1 isn't running, or `HOSPITAL_API_BASE_URL` wasn't set before starting window 2. |
+| ngrok: `Only paid plans may create endpoints with custom hostnames ... ERR_NGROK_314` | The placeholder `<your-ngrok-domain>` was typed literally. Use your account's free static `*.ngrok-free.dev` domain, the same one as in `credentials.yml` `webhook_url`; the Alexa endpoint must use it too. |
+| `rasa --version` shows a `Python Path` in another project folder | The venv was copied from another folder: its `.exe` launchers and `activate` scripts keep the old absolute path. Call `rasa_env\Scripts\python.exe -m rasa ...` directly (see [`RUNNING.md`](RUNNING.md)) or recreate the venv. |
 | `rasa test` or the action server fails with `Cannot connect to host localhost:... getaddrinfo failed` | Use `127.0.0.1` instead of `localhost` in `endpoints.yml` and `HOSPITAL_API_BASE_URL`; some Windows machines resolve `localhost` slowly or not at all. |
 
 To reset all appointments, stop the mock API, delete `mock_api/hospital.db`, and start it again.

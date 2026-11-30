@@ -50,4 +50,10 @@ Results land in the `--out` folder (`failed_test_stories.yml` must stay empty; `
 
 ## Isolated flow scripts used during development
 
-The step-by-step flow checks (REST, cmdline, fake Telegram updates, fake Alexa requests) were run from throwaway scripts outside the repo against the same isolated servers (ports 8001 / 5056 / 5007-5009); their outcomes are recorded in STATE.md and ERRORS.md.
+The step-by-step flow checks (REST, cmdline, fake Telegram updates, fake Alexa requests) were run from throwaway scripts outside the repo against the same isolated servers (ports 8001 / 5056 / 5007-5009). The scripts and their logs are not part of the repo. They covered:
+
+- **REST and cmdline:** a full booking by symptoms and by "book with Dr. X", check, cancel, cancelling twice, unknown booking IDs, find a doctor with and without a specialty, spoken-style answers ("the second one", "Thursday at ten", "doctor nida"), and a patient name that contains a doctor's name.
+- **Fake Telegram updates:** text, button taps and voice notes (failed download, too-long note, duplicate updates). Replies to the fake chat are rejected by Telegram, which is expected; what matters is that the bot handled each update.
+- **Fake Alexa requests:** launch, a full booking by voice, check, cancel, help, fallback, stop and session end, plus rejection of a wrong skill id or an old timestamp.
+
+Lessons from those runs: forms started by an action's `FollowupAction` are not policy predictions, so test stories end at the action that starts the form; and local clients should use `127.0.0.1` rather than `localhost` on this Windows machine.

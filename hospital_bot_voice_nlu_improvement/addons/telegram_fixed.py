@@ -72,7 +72,7 @@ SEND_RETRIES = 2           # extra attempts after the first one, per reply
 SEND_RETRY_DELAY = 1.0     # seconds between reply attempts
 
 # Voice notes. 127.0.0.1 rather than localhost: on Windows, localhost is tried
-# over IPv6 first and costs about 2 s per request (measured, see STATE.md).
+# over IPv6 first and costs about 2 s per request (measured on the development machine).
 SPEECH_SERVICE_URL = os.environ.get("SPEECH_SERVICE_URL", "http://127.0.0.1:5070")
 STT_TIMEOUT = 20.0          # seconds for the speech service to answer
 VOICE_DOWNLOAD_TIMEOUT = 20  # seconds to fetch the voice file from Telegram
