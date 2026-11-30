@@ -1,0 +1,226 @@
+# baseline before NLU improvement
+
+This folder tracks the final internship task for the hospital chatbot:
+
+> Continuously evaluate and improve the NLU model. Collect user feedback and
+> iterate on intent recognition and entity extraction. Utilize machine
+> learning techniques for model enhancement.
+
+This README records the **starting point** (baseline) of the bot before any
+NLU changes are made, so every later improvement can be measured against it.
+Only free and open-source tools are used for this task (Rasa Open Source,
+scikit-learn, faster-whisper, etc.). No Rasa X / Rasa Pro and no paid APIs.
+
+The baseline bot is the voice-phase project in [`../hospital_bot_voice`](../hospital_bot_voice)
+(basic bot → Telegram → voice input with speech recognition and Alexa).
+Its `config.yml` and `data/` folder are the baseline described below.
+
+---
+
+## 1. Versions
+
+| Component | Version |
+|---|---|
+| Python | 3.10.1 (both `rasa_env` and `speech_env`) |
+| Rasa Open Source | 3.6.21 |
+| Rasa SDK (action server) | 3.6.2 |
+| TensorFlow | 2.12.0 |
+| scikit-learn | 1.1.3 |
+| Training data format | `version: "3.1"` |
+| Speech-to-text | faster-whisper 1.2.1 (model `base.en`, offline) |
+| Text-to-speech | piper-tts 1.8.0 (offline), pyttsx3 2.99 fallback |
+| Telegram client lib | aiogram 2.15 |
+
+Rasa and the speech service run in two separate virtual environments because
+Rasa pins numpy 1.23.5 / TensorFlow 2.12 while faster-whisper needs numpy 2.
+
+## 2. Baseline `config.yml`
+
+```yaml
+recipe: default.v1
+language: en
+
+pipeline:
+- name: WhitespaceTokenizer
+- name: RegexFeaturizer
+- name: LexicalSyntacticFeaturizer
+- name: CountVectorsFeaturizer
+- name: CountVectorsFeaturizer
+  analyzer: char_wb
+  min_ngram: 1
+  max_ngram: 4
+- name: DIETClassifier
+  epochs: 100
+- name: FallbackClassifier
+  threshold: 0.4
+  ambiguity_threshold: 0.1
+- name: EntitySynonymMapper
+- name: ResponseSelector
+  epochs: 100
+
+policies:
+- name: MemoizationPolicy
+- name: RulePolicy
+- name: TEDPolicy
+  max_history: 5
+  epochs: 100
+```
+
+Notes on the pipeline:
+- **DIETClassifier** does both intent classification and entity extraction
+  (there is no separate entity extractor such as CRF or Duckling).
+- **FallbackClassifier** sends low-confidence / ambiguous predictions to
+  `nlu_fallback`, handled by the rule `Fallback on confusion` →
+  `action_fallback_reply`.
+- **RegexFeaturizer** is in the pipeline but the NLU data has no `regex:` or
+  `lookup:` entries, so it currently adds nothing.
+- **EntitySynonymMapper** is in the pipeline but no `synonym:` entries exist.
+- **ResponseSelector** is in the pipeline but there are no retrieval intents
+  (`faq/...`, `chitchat/...`), so it is unused.
+- No pre-trained word embeddings are used (only sparse count features).
+
+## 3. Intents and entities (baseline)
+
+### Intents — 19 declared, 18 with training data, 313 examples total
+
+| Intent | Examples | Examples with entity annotations |
+|---|---:|---:|
+| describe_symptoms | 45 | 33 |
+| select_option | 37 | 0 |
+| confirm | 25 | 0 |
+| select_time | 24 | 24 |
+| book_appointment | 22 | 6 |
+| greet | 18 | 0 |
+| deny | 18 | 0 |
+| find_doctor | 18 | 11 |
+| select_doctor | 15 | 15 |
+| cancel_appointment | 15 | 9 |
+| goodbye | 14 | 0 |
+| check_appointment | 14 | 6 |
+| ask_available_doctors | 11 | 0 |
+| thank_you | 8 | 0 |
+| ask_bot_capabilities | 8 | 0 |
+| out_of_scope | 8 | 0 |
+| ask_available_slots | 7 | 5 |
+| bot_challenge | 6 | 0 |
+| start | 0 | – (sent as `/start` by Telegram / Alexa launch) |
+
+### Entities — 8 declared
+
+| Entity | Annotated examples | Notes |
+|---|---:|---|
+| symptom | 33 | all in `describe_symptoms` |
+| doctor_name | 27 | `book_appointment`, `select_doctor`, `ask_available_slots`, `cancel_appointment` |
+| appointment_date | 20 | day names + "tomorrow" only |
+| appointment_time | 20 | |
+| specialty | 11 | all in `find_doctor` |
+| appointment_id | 8 | |
+| patient_id | 6 | |
+| specialization | **0** | declared in `domain.yml`, never annotated |
+
+## 4. How Telegram and voice are wired in
+
+| Part | File(s) | What it does |
+|---|---|---|
+| Channel config | `credentials.yml` (gitignored), `credentials.example.yml` | Enables `rest`, the custom Telegram channel and the Alexa channel |
+| Telegram | `addons/telegram_fixed.py` | Custom `TelegramInputFixed` channel (fixes "Event loop is closed" in Rasa 3.6). Downloads Telegram voice notes, sends them to the speech service `/stt`, replies "I heard: ...", then passes the text to Rasa with metadata `{"input_mode": "voice"}` (typed text gets `"text"`) |
+| Speech service | `speech_service/server.py`, `speech_service/vocabulary.py`, `speech_service/download_voice.py` | Local Flask service on port 5070 (own venv `speech_env`): `/stt` with faster-whisper, `/tts` with Piper/pyttsx3. `vocabulary.py` gives Whisper hints with doctor names and specialties |
+| Transcript cleanup | `addons/speech_text.py` | `clean_transcript()` fixes common speech errors before NLU (doctor names, "A P T 3" → appointment IDs); `to_speech_text()` turns bot replies into speakable text |
+| Web widget | `web/index.html` | Talks to Rasa via `/webhooks/rest/webhook`; mic button records with `MediaRecorder`, sends audio to `http://localhost:5070/stt`, then sends the transcript with `input_mode: "voice"`; plays replies through `/tts` |
+| Alexa | `addons/alexa_connector.py`, `alexa/interaction_model.json` | Custom `AlexaInput` channel at `/webhooks/alexa/webhook`; maps Alexa intents to Rasa intents (e.g. `BookAppointmentIntent` → `/book_appointment`) and free speech (`CatchAllIntent`) to normal NLU |
+| Actions | `actions/actions.py` | Reads `input_mode` from message metadata to adapt replies for voice |
+
+So voice input from every channel ends up as plain text going through the
+**same NLU model** as typed text. That makes NLU quality important for voice:
+Whisper output is lowercase-ish, has no or different punctuation and can
+mishear names.
+
+## 5. Problems found in the baseline NLU data
+
+### 5.1 Too few examples
+Rasa recommends at least 10–15 varied examples per intent. Below that:
+- `bot_challenge` (6), `ask_available_slots` (7), `thank_you` (8),
+  `ask_bot_capabilities` (8), `out_of_scope` (8).
+- `out_of_scope` is especially thin for a voice bot, where random speech and
+  background noise are common.
+- `select_option` (37) and `confirm` (25) look large but contain duplicates
+  after normalisation (`two` / `Two.`, `the second one` / `the second one.`,
+  `number two` twice, `yes` / `Yes.`, `no` / `No.`), so the real variety is
+  lower.
+
+### 5.2 Overlapping / confusable intents
+- **`ask_available_doctors` vs `find_doctor`** — almost the same meaning:
+  "which doctors are available" / "which doctors do you have",
+  "show me available doctors" / "show me your doctors",
+  "show me the doctors list" / "who are your doctors".
+- **`book_appointment` vs `select_doctor`** — "I'd like to see [Dr. Sara]" vs
+  "can I see [Dr. Hassan]"; "I want an appointment with [Dr. Kamran]" vs
+  "I want [Dr. Ahmed]".
+- **`book_appointment` vs `find_doctor` vs `describe_symptoms`** —
+  "I need a doctor" / "I'm looking for a doctor" / "find me a doctor" /
+  "I need medical help" / "I'm sick".
+- **`confirm` vs `book_appointment`** — "book it", "yes book it".
+- **`deny` vs `cancel_appointment`** — "cancel", "no cancel that" vs
+  "cancel my appointment".
+- **`select_option` vs `select_time`** — "ten" is `select_option`, while
+  "[Thursday] at [ten]" is `select_time`; "six", "seven", "ten" as options.
+- **`select_option` vs bare IDs** — "1", "2" (`select_option`) vs bare
+  "[APT-1]", "[A1234]" (`cancel_appointment`), "[P1001]" (`check_appointment`).
+- **`ask_bot_capabilities` vs `book_appointment`** — "can you help me",
+  "how do I book an appointment" vs "I need medical help".
+- **`out_of_scope` vs slot questions** — "what time is it" vs
+  "what times are free".
+
+### 5.3 Entity annotation issues
+- `specialization` entity is declared but has **zero** annotations, while the
+  same concept is annotated as `specialty` — two names for one thing.
+- No `synonym:` entries, so "orthopedics", "Orthopedic", "psychiatrists",
+  "Psychiatrist", "cardiologist", "Cardiologist" are kept as different values
+  (actions have to normalise them by hand).
+- Inconsistent span boundaries:
+  - `[Dr. Nida](doctor_name)` vs `doctor [Nida](doctor_name)`.
+  - `my [back is hurting](symptom)` / `my [stomach hurts](symptom)` include
+    the verb, while `I have [knee pain](symptom)` does not.
+- Missing annotations:
+  - `[Friday](appointment_date) morning` — "morning" not tagged, but
+    `the [morning](appointment_time) slot` is.
+  - `[tomorrow](appointment_date) afternoon` — "afternoon" not tagged.
+  - `book_appointment` has no examples with symptoms, dates or times, so
+    "book me with Dr. Ahmed on Monday" cannot extract the date.
+- Wrong label: `[Monday 10am](appointment_date)` puts a time inside the date
+  entity.
+- `appointment_date` only covers day names and "tomorrow"; numeric dates
+  ("25/12/2026", "December 5th") are never tagged (the domain works around
+  this with `from_text` slot mappings inside the form).
+- Doctor names are unevenly covered: "Dr. Bilal" and "Dr. Zara" appear in only
+  one example each.
+- ID formats are mixed (`A1234`, `B5567`, `12345`, `APT-1`, `P1002`) with no
+  `regex:` patterns, even though IDs follow fixed patterns and
+  `RegexFeaturizer` is already in the pipeline.
+- Each `symptom` value appears about once; no `lookup:` table of symptoms.
+
+### 5.4 Evaluation gaps
+- No held-out NLU test set (`tests/test_stories.yml` contains end-to-end
+  conversation stories, not NLU test data).
+- No recorded baseline NLU scores (intent F1, entity F1, confusion matrix).
+- No process for collecting real user messages / feedback and turning them
+  into training data.
+- Training data is written in typed style; there are few lowercase,
+  unpunctuated or misheard-word examples that match what speech recognition
+  actually produces.
+
+## 6. Plan for this task (all free / open source)
+
+1. **Measure the baseline** — `rasa data validate`, `rasa test nlu`
+   (cross-validation) and save the intent / entity reports and confusion
+   matrix here.
+2. **Fix the data** — merge or separate overlapping intents, fix entity spans,
+   add synonyms, regex patterns and lookup tables, add more varied examples
+   (including voice-style transcripts).
+3. **Collect user feedback** — log real messages from the Rasa tracker store
+   (low-confidence and `nlu_fallback` messages, user corrections) and review
+   them into new training examples.
+4. **Model enhancement** — compare pipeline variants (e.g. DIET settings,
+   pre-trained embeddings, separate entity extractors) using
+   `rasa test nlu --config` comparisons and keep the best one.
+5. **Repeat** — retrain, re-test, and record results after each iteration.
