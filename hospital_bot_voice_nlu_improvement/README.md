@@ -85,6 +85,12 @@ Notes on the pipeline:
   (`faq/...`, `chitchat/...`), so it is unused.
 - No pre-trained word embeddings are used (only sparse count features).
 
+**Change for reproducibility (round_0):** `random_seed: 42` was added to
+`DIETClassifier` and `ResponseSelector` in `config.yml`, so training the same
+data with the same config gives the same model in every evaluation round.
+Nothing else in the pipeline changed. `scripts/evaluate.py` also seeds the
+cross-validation folds with 42, because Rasa 3.6 shuffles them without a seed.
+
 ## 3. Intents and entities (baseline)
 
 ### Intents — 19 declared, 18 with training data, 313 examples total
@@ -230,3 +236,31 @@ Rasa recommends at least 10–15 varied examples per intent. Below that:
    pre-trained embeddings, separate entity extractors) using
    `rasa test nlu --config` comparisons and keep the best one.
 5. **Repeat** — retrain, re-test, and record results after each iteration.
+
+## 7. Results
+
+Each round is run with `scripts/evaluate.py <round>` (see
+[`docs/RUNNING.md`](docs/RUNNING.md)) and writes `results/<round>/`. The
+numbers below are copied from each round's `metrics.json` (shown with 3
+decimals; `metrics.json` has the full values). The explanation of each round
+is in its `SUMMARY.md`.
+
+**Setup (from round_0 on):**
+- `eval/test_nlu.yml` is a frozen held-out test set, split off `data/nlu.yml`
+  with `rasa data split nlu --training-fraction 0.8 --random-seed 42`. The
+  test sentences were removed from `data/nlu.yml`, so section 3's counts
+  describe the data *before* this split. Changes to the test set are only
+  allowed for approved intent merges/renames and are logged in
+  [`eval/CHANGELOG.md`](eval/CHANGELOG.md).
+- **CV** (5-fold cross-validation on `data/`) is the main number: it tests
+  every training sentence once. The test set is small (most intents have 1 to
+  3 test sentences), so it is a second check.
+- Rasa's cross-validation leaves out intents with fewer examples than folds
+  (round_0: `bot_challenge`), so those are only measured on the test set.
+- **Fallback rate** is the share of sentences the live bot would answer with
+  its fallback message. Rasa's own reports do not show this; the evaluation
+  script records it.
+
+| Round | Change | CV accuracy | CV macro F1 | CV weighted F1 | CV fallback rate | CV entity micro F1 | Test accuracy | Test macro F1 | Test weighted F1 | Test fallback rate | Test entity micro F1 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [round_0](results/round_0/SUMMARY.md) | Baseline (voice bot as shipped, `random_seed: 42` added) | 0.710 | 0.630 | 0.705 | 0.163 | 0.763 | 0.714 | 0.598 | 0.683 | 0.079 | 0.806 |

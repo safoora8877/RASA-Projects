@@ -1,0 +1,107 @@
+# eval/test_nlu.yml - FROZEN held-out NLU test set (round_0 onwards).
+# Made with: rasa data split nlu -u data/nlu.yml --training-fraction 0.8 --random-seed 42
+# The training part is data/nlu.yml. Kept outside data/ so rasa train never sees it.
+# Do not edit. Only exception: an approved intent merge/rename, applied with the same
+# mapping as data/ and logged in eval/CHANGELOG.md.
+
+version: "3.1"
+nlu:
+- intent: bot_challenge
+  examples: |
+    - are you an AI
+    - are you real
+- intent: ask_available_slots
+  examples: |
+    - what are the slots for [Dr. Sara](doctor_name)
+- intent: thank_you
+  examples: |
+    - thanks a lot
+    - thanks
+- intent: ask_bot_capabilities
+  examples: |
+    - how do I book an appointment
+- intent: out_of_scope
+  examples: |
+    - what's the weather today
+    - what time is it
+- intent: ask_available_doctors
+  examples: |
+    - who is available today
+    - what specialists are there
+- intent: goodbye
+  examples: |
+    - take care
+    - goodbye
+    - khuda hafiz
+- intent: check_appointment
+  examples: |
+    - when is my next appointment
+    - do I have anything booked
+    - what's my next appointment
+- intent: select_doctor
+  examples: |
+    - [Dr. Sara](doctor_name) sounds good
+    - let's go with doctor [Sara](doctor_name)
+    - doctor [Hassan](doctor_name) please
+- intent: cancel_appointment
+  examples: |
+    - I need to cancel my booking
+    - cancel appointment number [A9081](appointment_id)
+    - I want to cancel my visit
+- intent: greet
+  examples: |
+    - howdy
+    - hiya
+    - hi there
+- intent: deny
+  examples: |
+    - nope not that
+    - cancel
+    - nahi
+    - not now
+- intent: find_doctor
+  examples: |
+    - which [Psychiatrist](specialty) is available
+    - show me available [Orthopedic](specialty) doctors
+    - who are your doctors
+- intent: book_appointment
+  examples: |
+    - book me an appointment with [Dr. Ahmed](doctor_name)
+    - get me an appointment
+    - I want to visit the hospital
+    - can you book me in
+    - I'd like to see [Dr. Sara](doctor_name)
+- intent: select_time
+  examples: |
+    - [Thursday](appointment_date) at [ten](appointment_time)
+    - [Saturday](appointment_date) at [2:00 PM](appointment_time)
+    - [Friday](appointment_date) [9:00 am](appointment_time)
+    - I prefer [2pm](appointment_time)
+    - [tomorrow](appointment_date) afternoon
+- intent: confirm
+  examples: |
+    - yes please book it
+    - yes please
+    - sounds good
+    - okay
+    - absolutely
+- intent: select_option
+  examples: |
+    - the first one
+    - option 1
+    - let's go with number 3
+    - ten
+    - option 3
+    - I'll go with the second one
+    - I pick the second one
+- intent: describe_symptoms
+  examples: |
+    - I feel ill
+    - I have a [broken bone](symptom)
+    - I feel unwell
+    - my [vision is blurry](symptom)
+    - my [stomach hurts](symptom)
+    - I feel terrible
+    - I've been having [heart palpitations](symptom)
+    - I keep [vomiting](symptom)
+    - I feel [tired all the time](symptom)

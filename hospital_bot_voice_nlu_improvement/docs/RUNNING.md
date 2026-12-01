@@ -29,6 +29,18 @@ rasa_env\Scripts\python.exe -m rasa run --enable-api --cors "*"
 rasa_env\Scripts\python.exe -m rasa run actions
 ```
 
+## NLU evaluation rounds
+
+```powershell
+# leakage check, train, test on eval/test_nlu.yml, 5-fold CV -> results\round_0\
+rasa_env\Scripts\python.exe scripts\evaluate.py round_0
+# same with another pipeline config
+rasa_env\Scripts\python.exe scripts\evaluate.py round_1 --config path\to\config.yml
+```
+
+The script refuses to overwrite an existing `results\<round>\` folder unless
+`--force` is given.
+
 ## Unit tests
 
 ```powershell

@@ -21,6 +21,7 @@ pipeline:
   # Intent classifier: figures out WHAT the user wants
 - name: DIETClassifier
   epochs: 100    # how many times to train over your data
+  random_seed: 42  # fixed seed so evaluation rounds are reproducible
 
   # Catches low-confidence or ambiguous predictions and routes them to
   # nlu_fallback instead of confidently guessing the wrong intent
@@ -33,6 +34,7 @@ pipeline:
 - name: EntitySynonymMapper
 - name: ResponseSelector
   epochs: 100
+  random_seed: 42  # fixed seed so evaluation rounds are reproducible
 
 policies:
   # Memorizes exact conversation paths from your stories

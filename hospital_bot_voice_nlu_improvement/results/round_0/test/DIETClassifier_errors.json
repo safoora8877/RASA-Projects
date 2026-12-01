@@ -1,0 +1,112 @@
+[
+  {
+    "text": "cancel appointment number A9081",
+    "entities": [
+      {
+        "start": 26,
+        "end": 31,
+        "value": "A9081",
+        "entity": "appointment_id"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "patient_id",
+        "start": 26,
+        "end": 31,
+        "confidence_entity": 0.5586666464805603,
+        "value": "A9081",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "tomorrow afternoon",
+    "entities": [
+      {
+        "start": 0,
+        "end": 8,
+        "value": "tomorrow",
+        "entity": "appointment_date"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "I have a broken bone",
+    "entities": [
+      {
+        "start": 9,
+        "end": 20,
+        "value": "broken bone",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "my vision is blurry",
+    "entities": [
+      {
+        "start": 3,
+        "end": 19,
+        "value": "vision is blurry",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 3,
+        "end": 9,
+        "confidence_entity": 0.985755980014801,
+        "value": "vision",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "symptom",
+        "start": 13,
+        "end": 19,
+        "confidence_entity": 0.9912636280059814,
+        "value": "blurry",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "I've been having heart palpitations",
+    "entities": [
+      {
+        "start": 17,
+        "end": 35,
+        "value": "heart palpitations",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "I keep vomiting",
+    "entities": [
+      {
+        "start": 7,
+        "end": 15,
+        "value": "vomiting",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "I feel tired all the time",
+    "entities": [
+      {
+        "start": 7,
+        "end": 25,
+        "value": "tired all the time",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": []
+  }
+]
