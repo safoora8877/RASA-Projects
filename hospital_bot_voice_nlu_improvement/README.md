@@ -264,3 +264,53 @@ is in its `SUMMARY.md`.
 | Round | Change | CV accuracy | CV macro F1 | CV weighted F1 | CV fallback rate | CV entity micro F1 | Test accuracy | Test macro F1 | Test weighted F1 | Test fallback rate | Test entity micro F1 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | [round_0](results/round_0/SUMMARY.md) | Baseline (voice bot as shipped, `random_seed: 42` added) | 0.710 | 0.630 | 0.705 | 0.163 | 0.763 | 0.714 | 0.598 | 0.683 | 0.079 | 0.806 |
+
+## 8. User feedback collection
+
+**Tracker store.** `endpoints.yml` sets a SQL tracker store on a local SQLite
+file, `rasa_tracker.db`, created in the folder Rasa is started from. Every
+conversation event is kept: user messages with intent, confidence, entities
+and the `input_mode` metadata (`text` / `voice` / `button`), bot replies,
+slots and feedback. The file holds real user messages, so it is gitignored
+(`*.db`) and never committed. How to look inside it:
+[`docs/RUNNING.md`](docs/RUNNING.md#peeking-into-rasa_trackerdb).
+
+**Feedback buttons.** "👍 Helpful" / "👎 Not helpful" are attached by the
+action that sends a final answer:
+
+| Final answer | Action |
+|---|---|
+| Booking confirmed (symptom-first flow and `appointment_form`) | `action_confirm_booking`, `action_book_appointment` |
+| Appointment check result (list or "no upcoming appointments") | `action_check_appointment` |
+| Cancellation result (cancelled or already cancelled) | `action_cancel_appointment` |
+| Find-doctor result (doctor list or "none available") | `action_find_doctor` |
+
+`feedback_buttons()` in `actions/actions.py` returns no buttons while a form is
+active, while the bot waits for a doctor or time choice
+(`awaiting_selection`), and on Alexa. Questions, error messages and the
+specialty picker never get them.
+
+**What a tap does.** The buttons send the payloads `/feedback_positive` and
+`/feedback_negative`, which go straight to the intents `feedback_positive` /
+`feedback_negative` (no NLU examples; typed text never triggers them).
+
+- 👍 → "Thanks for the feedback!"
+- 👎 → "Sorry about that. What went wrong?" (`feedback_form`). The next
+  message is stored in the slot `feedback_comment` (it does not influence
+  the dialogue), then the bot thanks the user. A second 👎 later asks again.
+- An old button tapped while another form is waiting (e.g. for the patient
+  name; the web widget keeps old button rows): 👍 gets the thanks, 👎 gets
+  "Let's finish this first, then you can tell me what went wrong.", and the
+  form asks its question again. A tap is never stored as a name or a comment
+  (`not_intent` on the `from_text` mappings).
+
+**Channels.**
+
+| Channel | Feedback |
+|---|---|
+| Web widget | Buttons under the final answers |
+| Telegram (typed and voice notes) | Inline buttons; the tap is answered and the buttons are removed |
+| `rasa shell` | Buttons shown as a choice menu |
+| Voice replies (Telegram voice note, widget speaker) | The button titles are left out of the spoken text (`spoken_buttons()` in `addons/speech_text.py`); the buttons still appear on screen |
+| **Alexa** | **No feedback.** Alexa has no buttons, so none are added and the user is never asked for feedback. Alexa conversations are still stored in the tracker store like every other channel. |
+

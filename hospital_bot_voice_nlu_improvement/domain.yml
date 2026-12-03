@@ -24,6 +24,10 @@ intents:
   - cancel_appointment
   - check_appointment
   - find_doctor
+  # Feedback buttons under final answers send these as payloads
+  # ("/feedback_positive", "/feedback_negative"), so no NLU examples are needed.
+  - feedback_positive
+  - feedback_negative
 
 # All entities — specific pieces of info extracted from user messages
 entities:
@@ -117,6 +121,11 @@ slots:
     type: text
     mappings:
       - type: from_text
+        # A tap on an old feedback button (the web widget keeps earlier button
+        # rows) must never be stored as a name.
+        not_intent:
+          - feedback_positive
+          - feedback_negative
         conditions:
           - active_loop: appointment_form
             requested_slot: patient_name
@@ -189,6 +198,20 @@ slots:
     initial_value: false
     mappings:
       - type: custom  # set by action_check_appointment / action_book_appointment once a patient is recognized
+
+  # What went wrong, typed after a 👎 tap (feedback_form). Stored in the
+  # tracker store for review; it does not influence the dialogue.
+  feedback_comment:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_text
+        not_intent:
+          - feedback_positive
+          - feedback_negative
+        conditions:
+          - active_loop: feedback_form
+            requested_slot: feedback_comment
 
 # All responses the bot can give
 # Several variants are listed per response — Rasa picks one at random each
@@ -377,6 +400,21 @@ Booking ID: {appointment_id} (keep it to check or cancel later)."
   utter_triage_homecare:
     - text: "Your symptoms sound mild. Rest, stay hydrated, and monitor how you feel. Reach out again or see a doctor if things get worse."
 
+  # ── Feedback (buttons under final answers) ──
+  utter_feedback_thanks:
+    - text: "Thanks for the feedback!"
+
+  # feedback_form's question (utter_ask_<slot>)
+  utter_ask_feedback_comment:
+    - text: "Sorry about that. What went wrong?"
+
+  utter_feedback_comment_thanks:
+    - text: "Thank you, I've noted that. Is there anything else I can help you with?"
+
+  # An old 👎 tapped while another form is waiting for an answer
+  utter_feedback_after_form:
+    - text: "Sorry about that. Let's finish this first, then you can tell me what went wrong."
+
   # ── Shared fallback for API/action failures ──
   utter_api_error:
     - text: "Sorry, our hospital system isn't responding right now. Please try again in a few minutes, or call the front desk directly."
@@ -406,6 +444,12 @@ forms:
     required_slots:
       - patient_name
 
+  # Started by action_feedback_negative after a 👎 tap (FollowupAction);
+  # asks "What went wrong?" and stores the next message.
+  feedback_form:
+    required_slots:
+      - feedback_comment
+
 # All custom actions (Python functions in actions.py)
 actions:
   - action_recommend_doctor
@@ -421,6 +465,7 @@ actions:
   - validate_confirm_booking_form
   - action_fallback_reply
   - action_validate_slot_mappings
+  - action_feedback_negative
 
 session_config:
   session_expiration_time: 60  # minutes before conversation resets

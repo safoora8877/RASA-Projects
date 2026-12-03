@@ -7,8 +7,7 @@ Two kinds: fast unit tests (pytest, no servers) and end-to-end Rasa test stories
 From the project folder, PowerShell:
 
 ```powershell
-rasa_env\Scripts\activate
-python -m pytest tests -q
+rasa_env\Scripts\python.exe -m pytest tests -q
 ```
 
 | File | What it covers |
@@ -17,6 +16,7 @@ python -m pytest tests -q
 | `tests/test_selection.py` | spoken choices: `parse_choice_number` ("the second one", "number two", "the last one"), `match_options` / `choose_option` (doctor names with or without "Dr.", "Thursday at ten", "ten a m", ambiguity), `clean_transcript` |
 | `tests/test_speech_text.py` | `to_speech_text`: buttons to spoken lists, Dr. to Doctor, 10:00am to 10 a.m., dates, "A P T 3", echo and emoji removal |
 | `tests/test_telegram_voice.py` | Telegram voice notes in (mocked download + a stub speech service: success, no speech, service down, too long, duplicate update ids), voice replies out (text first, then one voice note; TTS failure/timeout skipped), old buttons removed after a tap |
+| `tests/test_feedback.py` | 👍 / 👎 buttons: shown under the four final answers (booking confirmed, check, cancel, find-doctor), never during a form, while waiting for a selection or on Alexa; `action_feedback_negative` (starts `feedback_form`, or only apologises during another form); button titles never spoken |
 | `tests/test_alexa_connector.py` | Alexa request mapping, certificate-URL rules, timestamp window, request signature verification with a self-made certificate chain, full fake turns (launch, catch-all, stop, session end, errors, slow Rasa) |
 
 `tests/conftest.py` puts the project root on `sys.path`, so `addons` and `actions` import without `PYTHONPATH`.
@@ -24,8 +24,7 @@ python -m pytest tests -q
 ## Speech service tests (speech_env)
 
 ```powershell
-speech_env\Scripts\activate
-python -m pytest speech_service/tests -q
+speech_env\Scripts\python.exe -m pytest speech_service/tests -q
 ```
 
 `speech_service/tests/test_server.py` imports the Flask app directly (the Whisper model loads once, a few seconds): `/health`, 413 for a 70 s clip and an 11 MB body, 422 for silence, 400 for bad input, `/tts` formats, a TTS to STT round trip, `/speech_text`, CORS headers.

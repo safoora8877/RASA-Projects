@@ -567,6 +567,31 @@ YES_NO_BUTTONS = [
 ]
 
 
+# Feedback buttons (NLU-improvement phase). Shown only under a final answer
+# (booking confirmed, appointment check, cancellation, find-doctor result).
+# The payloads are intents, so they bypass NLU; there are no NLU examples
+# for feedback_positive / feedback_negative on purpose.
+FEEDBACK_BUTTONS = [
+    {"title": "👍 Helpful", "payload": "/feedback_positive"},
+    {"title": "👎 Not helpful", "payload": "/feedback_negative"},
+]
+
+
+def feedback_buttons(tracker: Tracker, clears_selection: bool = False) -> List[Dict[str, str]]:
+    """The 👍 / 👎 buttons for a final answer, or [] when they must not show:
+    on Alexa (no buttons), while a form is active, or while the bot is
+    waiting for the user to pick a doctor or time (awaiting_selection).
+    clears_selection=True for an action that itself ends the selection
+    (action_confirm_booking resets awaiting_selection in the same turn)."""
+    if tracker.get_latest_input_channel() == "alexa":
+        return []
+    if (tracker.active_loop or {}).get("name"):
+        return []
+    if tracker.get_slot("awaiting_selection") and not clears_selection:
+        return []
+    return [dict(button) for button in FEEDBACK_BUTTONS]
+
+
 def is_telegram(tracker: Tracker) -> bool:
     return tracker.get_latest_input_channel() == "telegram"
 
@@ -1019,8 +1044,9 @@ class ValidateSlotMappings(ValidationAction):
         requested = tracker.get_slot("requested_slot")
         latest_intent = (tracker.latest_message.get("intent") or {}).get("name")
 
-        if active_loop and requested == "patient_name":
-            # The message IS the patient's name; never let it pick a doctor.
+        if active_loop and requested in ("patient_name", "feedback_comment"):
+            # The message IS the patient's name (or a feedback comment that
+            # may mention a doctor); never let it pick a doctor.
             logger.info("doctor_name: kept %r, ignored %r extracted from the name answer", previous, slot_value)
             return {"doctor_name": previous}
         if active_loop and requested == "doctor_name":
@@ -1031,6 +1057,36 @@ class ValidateSlotMappings(ValidationAction):
             logger.info("doctor_name: kept %r, ignored %r from intent %s", previous, slot_value, latest_intent)
             return {"doctor_name": previous}
         return {"doctor_name": slot_value}
+
+
+# ── Feedback (rule "Handle negative feedback") ───────────────────────────
+class ActionFeedbackNegative(Action):
+    """Handles a 👎 tap.
+
+    No form active: clears feedback_comment (so a second 👎 in the same
+    conversation asks again; the earlier comment stays in the tracker
+    store's event history) and starts feedback_form, which asks "What went
+    wrong?" and stores the next message.
+
+    Another form active (an old 👎 tapped while the bot waits for a name):
+    a short apology only; that form then asks its own question again, so
+    the booking or lookup is not interrupted.
+
+    feedback_form itself active: nothing; the form asks again."""
+
+    def name(self) -> str:
+        return "action_feedback_negative"
+
+    def run(self, dispatcher: CollectingDispatcher,
+            tracker: Tracker,
+            domain: dict) -> list:
+        active = (tracker.active_loop or {}).get("name")
+        if active == "feedback_form":
+            return []
+        if active:
+            dispatcher.utter_message(response="utter_feedback_after_form")
+            return []
+        return [SlotSet("feedback_comment", None), FollowupAction("feedback_form")]
 
 
 # ── Voice-aware fallback (rule "Fallback on confusion") ──────────────────
@@ -1195,6 +1251,7 @@ class ActionConfirmBooking(Action):
         # The name was given in the message that completed confirm_booking_form,
         # i.e. the latest message, so is_voice(tracker) tells how it arrived.
         name_hint = _voice_name_hint(tracker, appointment_id)
+        feedback = feedback_buttons(tracker, clears_selection=True)
         if telegram:
             # Single newlines: one Telegram message instead of three.
             dispatcher.utter_message(
@@ -1204,7 +1261,8 @@ class ActionConfirmBooking(Action):
                      f"Date/Time: {shown_date} at {appointment_time}\n"
                      f"Booking ID: {appointment_id}\n"
                      f"Please arrive 10 minutes early. Get well soon!"
-                     + (f"\n{name_hint}" if name_hint else "")
+                     + (f"\n{name_hint}" if name_hint else ""),
+                buttons=feedback,
             )
         else:
             dispatcher.utter_message(
@@ -1214,7 +1272,8 @@ class ActionConfirmBooking(Action):
                      f"  Date/Time: {shown_date} at {appointment_time}\n"
                      f"  Booking ID: {appointment_id}\n\n"
                      f"Please arrive 10 minutes early. Get well soon!"
-                     + (f"\n\n{name_hint}" if name_hint else "")
+                     + (f"\n\n{name_hint}" if name_hint else ""),
+                buttons=feedback,
             )
 
         return [
@@ -1353,9 +1412,11 @@ class ActionCheckAppointment(Action):
         dated.sort(key=lambda pair: (pair[0] is None, pair[0] or now))
         appointments = [a for _, a in dated]
 
+        feedback = feedback_buttons(tracker)
         if not appointments:
             dispatcher.utter_message(
-                text=f"I don't see any upcoming appointments for {lookup_label}."
+                text=f"I don't see any upcoming appointments for {lookup_label}.",
+                buttons=feedback,
             )
             return [SlotSet("returning_patient", True)]
 
@@ -1370,7 +1431,8 @@ class ActionCheckAppointment(Action):
                 appt_time = appt.get("appointment_time", "")
                 tg_lines.append(f"• {appt_id}: {doctor} on {appt_date} at {appt_time}")
             dispatcher.utter_message(
-                text="Here are your upcoming appointments:\n" + "\n".join(tg_lines)
+                text="Here are your upcoming appointments:\n" + "\n".join(tg_lines),
+                buttons=feedback,
             )
             return [SlotSet("returning_patient", True)]
 
@@ -1392,7 +1454,8 @@ class ActionCheckAppointment(Action):
             lines.append(f"  • {doctor} on {appt_date} at {appt_time}")
 
         dispatcher.utter_message(
-            text="Here are your upcoming appointments:\n\n" + "\n".join(lines)
+            text="Here are your upcoming appointments:\n\n" + "\n".join(lines),
+            buttons=feedback,
         )
         return [SlotSet("returning_patient", True)]
 
@@ -1432,15 +1495,24 @@ class ActionBookAppointment(Action):
         # _book_real_appointment (shared with the legacy flow's
         # ActionConfirmBooking) does the POST, the utter_api_error fallback
         # on failure, and sends the "appointment_confirmed" custom payload
-        # web/index.html reads to offer generating an appointment card -
-        # the plain-text confirmation itself still comes from the separate
-        # utter_appointment_confirmed step in the same rule (rules.yml).
+        # web/index.html reads to offer generating an appointment card.
         appointment_id = _book_real_appointment(
             dispatcher, patient_name, doctor_name, appointment_date, appointment_time,
             send_card=not is_telegram(tracker),
         )
         if appointment_id is None:
             return []
+
+        # The plain-text confirmation (with its channel and spoken-name
+        # variants) is sent from here, so the feedback buttons sit under it.
+        # It used to be a separate utter_appointment_confirmed step in the
+        # "Submit appointment form" rule. appointment_id is passed in because
+        # the slot is only set by the events returned below.
+        dispatcher.utter_message(
+            response="utter_appointment_confirmed",
+            appointment_id=appointment_id,
+            buttons=feedback_buttons(tracker),
+        )
 
         return [
             SlotSet("returning_patient", True),
@@ -1484,7 +1556,8 @@ class ActionCancelAppointment(Action):
 
         if isinstance(result, dict) and result.get("error") == "already_cancelled":
             dispatcher.utter_message(
-                text=f"Appointment {appointment_id} was already cancelled."
+                text=f"Appointment {appointment_id} was already cancelled.",
+                buttons=feedback_buttons(tracker),
             )
             return [SlotSet("appointment_id", None)]
 
@@ -1499,7 +1572,8 @@ class ActionCancelAppointment(Action):
 
         dispatcher.utter_message(
             text=f"Appointment {appointment_id} has been cancelled. "
-                 f"Let me know if you'd like to book a new one."
+                 f"Let me know if you'd like to book a new one.",
+            buttons=feedback_buttons(tracker),
         )
         return [SlotSet("appointment_id", None)]
 
@@ -1535,6 +1609,7 @@ class ActionFindDoctor(Action):
             return []
 
         result = api_get("/doctors", params={"specialty": specialty})
+        feedback = feedback_buttons(tracker)
 
         if result is not None:
             doctors = result.get("doctors") if isinstance(result, dict) else result
@@ -1546,11 +1621,13 @@ class ActionFindDoctor(Action):
                 ]
                 dispatcher.utter_message(
                     text=f"Available {specialty} doctors:\n"
-                         + "\n".join(f"{bullet}{n}" for n in names)
+                         + "\n".join(f"{bullet}{n}" for n in names),
+                    buttons=feedback,
                 )
             else:
                 dispatcher.utter_message(
-                    text=f"I couldn't find any available {specialty} doctors right now."
+                    text=f"I couldn't find any available {specialty} doctors right now.",
+                    buttons=feedback,
                 )
             return []
 
@@ -1572,7 +1649,8 @@ class ActionFindDoctor(Action):
             dispatcher.utter_message(
                 text="(Our live system is unreachable right now - showing offline results.)\n"
                      f"Available {matched_specialization} doctors:\n"
-                     + "\n".join(f"{bullet}{n}" for n in names)
+                     + "\n".join(f"{bullet}{n}" for n in names),
+                buttons=feedback,
             )
         else:
             dispatcher.utter_message(response="utter_api_error")

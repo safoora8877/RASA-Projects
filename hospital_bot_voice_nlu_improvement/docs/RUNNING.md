@@ -17,6 +17,145 @@ Always call the venv's `python.exe` directly and use `-m` for tools.
 All commands below are run from this folder (`hospital_bot_voice_nlu_improvement`)
 in PowerShell.
 
+## Full bot, step by step (Telegram, web widget, voice, Alexa)
+
+Open one PowerShell window per step and `cd` into this folder in each:
+
+```powershell
+cd "E:\RASA internship\RASA-Projects\hospital_bot_voice_nlu_improvement"
+```
+
+**0. Check both venvs (once).** No `activate`; each command names its venv's python.
+
+```powershell
+rasa_env\Scripts\python.exe -m rasa --version
+speech_env\Scripts\python.exe -c "import faster_whisper, piper; print('speech_env ok')"
+```
+
+If `models\` is empty or `data/` / `domain.yml` changed, train first:
+
+```powershell
+rasa_env\Scripts\python.exe -m rasa train
+```
+
+**1. Speech service** (port 5070; Telegram voice notes and the widget mic need it).
+
+```powershell
+speech_env\Scripts\python.exe speech_service/server.py
+```
+
+Optional, set in the same window before starting: `$env:STT_MODEL = "small"`
+(multilingual, slower), `$env:TTS_ENGINE = "pyttsx3"` (Windows voice fallback).
+
+**2. Mock hospital API** (port 8000, database `mock_api/hospital.db`).
+
+```powershell
+rasa_env\Scripts\python.exe mock_api/server.py
+```
+
+**3. Action server** (port 5055).
+
+```powershell
+$env:HOSPITAL_API_BASE_URL = "http://localhost:8000"
+rasa_env\Scripts\python.exe -m rasa run actions
+```
+
+**4. ngrok** (public HTTPS for Telegram and Alexa). Use your own free static
+domain, the same one as `webhook_url` in `credentials.yml`.
+
+```powershell
+ngrok http --url=<your-ngrok-domain> 5005
+```
+
+**5. Rasa server** (port 5005; Telegram, Alexa, web widget). Start it after
+ngrok, so the Telegram webhook can be registered.
+
+```powershell
+rasa_env\Scripts\python.exe -m rasa run --enable-api --cors "*"
+```
+
+- Reads `credentials.yml` (channels) and `endpoints.yml` (action server and
+  the SQLite tracker store) from this folder, and loads the newest model in
+  `models\`. Start it from this folder: `rasa_tracker.db` is created in the
+  folder Rasa is started from, and `addons.*` must be importable.
+- Optional, set before starting: `$env:VOICE_REPLIES = "false"` (no Telegram
+  voice replies; transcription still works),
+  `$env:SPEECH_SERVICE_URL = "http://127.0.0.1:5070"` (the default).
+- Web widget only, no Telegram token: add `--connector rest`.
+- `--model models\<file>.tar.gz` runs a specific model instead of the newest.
+
+**6. Telegram webhook.** Set automatically by step 5: at startup the Telegram
+channel registers `webhook_url` from `credentials.yml` with Telegram. If the
+Rasa window shows `Could not set the Telegram webhook ...` (network trouble),
+set it again while Rasa is running:
+
+```powershell
+Invoke-RestMethod http://localhost:5005/webhooks/telegram/set_webhook
+```
+
+It answers `Webhook setup successful`. To see what Telegram has registered
+(replace `<TOKEN>` with the bot token from `credentials.yml`; don't paste the
+token anywhere else):
+
+```powershell
+Invoke-RestMethod "https://api.telegram.org/bot<TOKEN>/getWebhookInfo"
+```
+
+`url` must be `https://<your-ngrok-domain>/webhooks/telegram/webhook`. Only
+one Rasa server can use the same bot token at a time.
+
+**7. Web widget** (port 8080; the mic only works on http://localhost, not on a
+`file://` page). Then open http://localhost:8080/.
+
+```powershell
+rasa_env\Scripts\python.exe -m http.server 8080 --directory web
+```
+
+**Alexa** needs no extra window: it uses ngrok (step 4) and Rasa (step 5) via
+`https://<your-ngrok-domain>/webhooks/alexa/webhook`. Alexa gets no feedback
+buttons (see README section 8).
+
+## Peeking into rasa_tracker.db
+
+`rasa_tracker.db` (SQL tracker store, configured in `endpoints.yml`) stores
+every conversation event: user messages with intent, confidence, entities and
+`input_mode` metadata, bot replies, slots, and the 👍 / 👎 feedback. It holds
+**real user messages**: it is gitignored (`*.db`); never commit it or copy
+rows into the repo. The helper opens it read-only, so it is safe while Rasa
+is running:
+
+```powershell
+rasa_env\Scripts\python.exe scripts\peek_tracker.py                    # last 20 user messages
+rasa_env\Scripts\python.exe scripts\peek_tracker.py --limit 50
+rasa_env\Scripts\python.exe scripts\peek_tracker.py --sender <chat id>  # one conversation (Telegram chat id or REST sender)
+rasa_env\Scripts\python.exe scripts\peek_tracker.py --feedback         # 👍 / 👎 taps and "what went wrong" comments
+rasa_env\Scripts\python.exe scripts\peek_tracker.py --low 0.6          # intent confidence below 0.6
+```
+
+Table `events`: one row per event, columns `id`, `sender_id`, `type_name`
+(`user`, `bot`, `action`, `slot`, ...), `timestamp`, `intent_name`,
+`action_name`, `data` (the full event as JSON). Your own SQL, for example in
+DB Browser for SQLite (free; open the file read-only) or with Python's
+`sqlite3` module:
+
+```sql
+SELECT sender_id,
+       json_extract(data, '$.input_channel')                 AS channel,
+       json_extract(data, '$.metadata.input_mode')           AS input_mode,
+       json_extract(data, '$.text')                          AS text,
+       intent_name,
+       json_extract(data, '$.parse_data.intent.confidence')  AS confidence,
+       json_extract(data, '$.parse_data.entities')           AS entities
+FROM events
+WHERE type_name = 'user'
+ORDER BY id DESC
+LIMIT 20;
+```
+
+`input_mode` is `text` (typed; also web widget button clicks), `voice`
+(Telegram voice note, widget mic, Alexa) or `button` (Telegram button tap). Feedback comments are `slot` rows
+with `json_extract(data, '$.name') = 'feedback_comment'`.
+
 ## Rasa (rasa_env)
 
 ```powershell

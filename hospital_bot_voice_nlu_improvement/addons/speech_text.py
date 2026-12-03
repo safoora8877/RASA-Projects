@@ -174,8 +174,17 @@ def spoken_text(text: Optional[Text], add_period: bool = True) -> Text:
     return t
 
 
+# Buttons that only work as a tap (their payload is an intent with no NLU
+# examples, so saying the title would not trigger it). Never spoken.
+TAP_ONLY_PAYLOAD_PREFIXES = ("/feedback_",)
+
+
 def spoken_buttons(buttons: list) -> Text:
     """Turns a button row into a spoken list of what the user can say."""
+    buttons = [
+        b for b in buttons or []
+        if not str(b.get("payload", "")).startswith(TAP_ONLY_PAYLOAD_PREFIXES)
+    ]
     if not buttons:
         return ""
     titles = [spoken_text(b.get("title", ""), add_period=False) for b in buttons]
@@ -222,9 +231,9 @@ def to_speech_text(messages: list) -> Text:
         if text.strip().lower().startswith("i heard:"):
             continue
         spoken = spoken_text(text)
-        buttons = message.get("buttons") or []
-        if buttons:
-            spoken = (spoken + " " if spoken else "") + spoken_buttons(buttons)
+        spoken_list = spoken_buttons(message.get("buttons") or [])
+        if spoken_list:
+            spoken = (spoken + " " if spoken else "") + spoken_list
         if spoken:
             parts.append(spoken)
     result = re.sub(r"\s{2,}", " ", " ".join(parts)).strip()

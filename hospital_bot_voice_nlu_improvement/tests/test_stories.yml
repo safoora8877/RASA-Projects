@@ -138,3 +138,45 @@ stories:
           bye
         intent: goodbye
       - action: utter_goodbye
+
+  # ── Feedback buttons (payload-only intents) ──
+  - story: positive feedback after a find-doctor result
+    steps:
+      - user: |
+          find me a [Cardiologist](specialty)
+        intent: find_doctor
+      - action: action_find_doctor
+      - user: |
+          /feedback_positive
+        intent: feedback_positive
+      - action: utter_feedback_thanks
+
+  - story: negative feedback after a cancellation asks what went wrong
+    steps:
+      - user: |
+          cancel appointment [APT-999](appointment_id)
+        intent: cancel_appointment
+      - action: action_cancel_appointment
+      - user: |
+          /feedback_negative
+        intent: feedback_negative
+      - action: action_feedback_negative
+      # action_feedback_negative starts feedback_form itself (FollowupAction),
+      # which `rasa test` does not count as a prediction. The free-text
+      # comment that fills the form is not part of the story, same as names
+      # and dates (see tests/README.md); it is checked in the REST flow test.
+
+  - story: positive feedback after a cancellation, then the user goes on
+    steps:
+      - user: |
+          cancel appointment [APT-999](appointment_id)
+        intent: cancel_appointment
+      - action: action_cancel_appointment
+      - user: |
+          /feedback_positive
+        intent: feedback_positive
+      - action: utter_feedback_thanks
+      - user: |
+          bye
+        intent: goodbye
+      - action: utter_goodbye

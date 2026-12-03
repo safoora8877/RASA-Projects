@@ -65,7 +65,6 @@ stories:
       - slot_was_set:
           - requested_slot: null
       - action: action_book_appointment
-      - action: utter_appointment_confirmed
       - intent: goodbye
       - action: utter_goodbye
 

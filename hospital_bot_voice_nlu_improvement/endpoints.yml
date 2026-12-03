@@ -1,3 +1,12 @@
 # endpoints.yml
 action_endpoint:
   url: "http://localhost:5055/webhook"
+
+# Every conversation event (user messages with intent, confidence, entities
+# and input_mode metadata, bot replies, slots, feedback) is stored in a local
+# SQLite file, created on first run in the folder Rasa is started from.
+# rasa_tracker.db holds real user messages: gitignored (*.db), never commit.
+tracker_store:
+  type: SQL
+  dialect: "sqlite"
+  db: "rasa_tracker.db"

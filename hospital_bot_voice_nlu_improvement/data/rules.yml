@@ -167,8 +167,9 @@ rules:
       - active_loop: null
       - slot_was_set:
           - requested_slot: null
+      # action_book_appointment also sends utter_appointment_confirmed itself
+      # (with the feedback buttons under it).
       - action: action_book_appointment
-      - action: utter_appointment_confirmed
 
   - rule: Cancel an appointment
     steps:
@@ -205,3 +206,31 @@ rules:
     steps:
       - intent: find_doctor
       - action: action_find_doctor
+
+  # ── Feedback (buttons under final answers, payloads only) ──
+  # No active_loop condition: a stale 👍 tapped while a form is waiting is not
+  # taken as the form's answer (not_intent in domain.yml), gets this thanks,
+  # and the form keeps waiting for its answer.
+  - rule: Thank for positive feedback
+    steps:
+      - intent: feedback_positive
+      - action: utter_feedback_thanks
+
+  # No active_loop condition either: action_feedback_negative starts
+  # feedback_form itself (FollowupAction) when no form is active, and only
+  # apologises when an old 👎 is tapped during another form, which then asks
+  # its own question again.
+  - rule: Handle negative feedback
+    steps:
+      - intent: feedback_negative
+      - action: action_feedback_negative
+
+  - rule: Submit feedback form
+    condition:
+      - active_loop: feedback_form
+    steps:
+      - action: feedback_form
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: utter_feedback_comment_thanks
