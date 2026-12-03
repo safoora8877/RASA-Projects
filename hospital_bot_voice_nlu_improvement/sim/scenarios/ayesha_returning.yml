@@ -1,0 +1,39 @@
+# SIMULATED USER scenarios (invented test conversations, not real users).
+persona: ayesha_returning
+scenarios:
+
+  - id: ayesha_returning_1
+    goal: check
+    setup: [{doctor: Dr. Nida, date: "11/02/2027", time: "9:00am", patient_id: P1001}]
+    target: {doctor: Dr. Nida}
+    turns:
+      - text: "Can you look up my bookings? Patient ID P1001."
+        intent: check_appointment
+        entities: [{entity: patient_id, span: P1001}]
+      - text: "Great, thanks."
+        intent: thank_you
+
+  - id: ayesha_returning_2
+    goal: cancel
+    setup: [{doctor: Dr. Aisha, date: "16/02/2027", time: "9:00am", patient_id: P1001}]
+    turns:
+      - text: "Something came up, please cancel {appointment_id} for me."
+        intent: cancel_appointment
+        entities: [{entity: appointment_id, span: "{appointment_id}"}]
+      - text: "Thank you, that's all."
+        intent: thank_you
+
+  - id: ayesha_returning_3
+    goal: cancel
+    setup: [{doctor: Dr. Sara, date: "19/02/2027", time: "11:00am"}]
+    turns:
+      - text: "I won't be able to make my dermatology visit"
+        intent: cancel_appointment
+        entities: [{entity: specialty, span: dermatology, canonical: Dermatologist}]
+      - when: ask_appointment_id
+        text: "{appointment_id}"
+        intent: cancel_appointment
+        entities: [{entity: appointment_id, span: "{appointment_id}"}]
+      - text: "And could you double check it's gone? cancel {appointment_id} again"
+        intent: cancel_appointment
+        entities: [{entity: appointment_id, span: "{appointment_id}"}]

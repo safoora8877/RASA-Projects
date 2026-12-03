@@ -314,3 +314,47 @@ specialty picker never get them.
 | Voice replies (Telegram voice note, widget speaker) | The button titles are left out of the spoken text (`spoken_buttons()` in `addons/speech_text.py`); the buttons still appear on screen |
 | **Alexa** | **No feedback.** Alexa has no buttons, so none are added and the user is never asked for feedback. Alexa conversations are still stored in the tracker store like every other channel. |
 
+## 9. Simulated users (instead of a user study)
+
+There is **no study with real users** in this project. Usage and feedback data
+come from **simulated users** plus a small developer-testing session by the
+owner, and every file says which is which.
+
+- `sim/personas.yml`: 20 invented personas (English, Roman Urdu,
+  code-switching, typos, very short messages, chatty, elderly/polite,
+  confused, mind-changing, off-topic), each with 1-3 goals.
+- `sim/scenarios/`: 81 scripted conversations, every user turn labelled with its ground-truth intent and entity spans (or marked as a
+  form answer with the slot value it should fill). Written without looking at
+  `data/` or `eval/`.
+- `scripts/simulate_users.py` plays them against the real running bot (REST
+  channel, its own ports, fresh mock-API database, separate tracker store
+  `rasa_tracker_sim.db`). It answers unplanned bot questions in character,
+  picks from buttons according to the goal, presses 👍/👎 automatically
+  (👍 only if the answer matches the goal) and types a comment after 👎. A
+  seeded share of the scenarios (voice share setting 0.35; 28 of 81 in round 0)
+  is spoken: Piper speaks each turn and faster-whisper
+  transcribes it through the speech service. Details: [`sim/README.md`](sim/README.md);
+  commands: [`docs/RUNNING.md`](docs/RUNNING.md#user-simulation-simulated-users-separate-ports).
+
+**Round 0 (current model, `20261203-164258-atomic-bandwidth`).** From
+[`results/simulation/round_0_model/SUMMARY.md`](results/simulation/round_0_model/SUMMARY.md)
+(3 decimals; full values in `stats.json`):
+
+| Simulated users, round 0 | All | Text | Voice |
+|---|---:|---:|---:|
+| User turns sent | 416 | 277 | 139 |
+| Intent accuracy | 0.645 | 0.682 | 0.580 |
+| Fallback rate | 0.158 | 0.152 | 0.170 |
+| Entity span F1 | 0.558 | 0.705 | 0.365 |
+| Form answer accuracy | 0.729 | 0.964 | 0.400 |
+| Goal reached (scenarios) | 22 / 81 (0.272) | 20 / 53 (0.377) | 2 / 28 (0.071) |
+| 👍 / 👎 pressed | 18 / 20 | 17 / 12 | 1 / 8 |
+
+(For goals and 👍/👎, "Text" and "Voice" mean typed and spoken scenarios.)
+
+Bot problems found this way are listed, with how often each happened, in
+[`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.md). They are deliberately not
+fixed yet, so later rounds can show what each fix changes. The same scenarios
+can be rerun against any later model with
+`scripts/simulate_users.py --results-dir results/simulation/<model>`.
+

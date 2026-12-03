@@ -1,0 +1,196 @@
+{
+  "KI-4": [
+    {
+      "scenario": "ayesha_elderly_1",
+      "turn": 2,
+      "input_mode": "voice",
+      "text_sent": "My knees have been aching terribly for a few weeks now and the stairs are getting very hard for me.",
+      "detail": "sent to General Physician, expected Orthopedic"
+    },
+    {
+      "scenario": "hamza_mix_1",
+      "turn": 2,
+      "input_mode": "text",
+      "text_sent": "chest mein pain hota hai jab main seedhiyan chadta hoon",
+      "detail": "sent to General Physician, expected Cardiologist"
+    },
+    {
+      "scenario": "hamza_mix_1",
+      "turn": 4,
+      "input_mode": "text",
+      "text_sent": "chest mein pain hota hai jab main seedhiyan chadta hoon",
+      "detail": "sent to General Physician, expected Cardiologist"
+    },
+    {
+      "scenario": "imran_impatient_1",
+      "turn": 1,
+      "input_mode": "text",
+      "text_sent": "BACK PAIN. NEED DOCTOR TODAY.",
+      "detail": "sent to General Physician, expected Orthopedic"
+    },
+    {
+      "scenario": "kashif_offtopic_4",
+      "turn": 3,
+      "input_mode": "text",
+      "text_sent": "I'm not feeling well, I have a fever",
+      "detail": "sent to General Physician, expected Dermatologist"
+    },
+    {
+      "scenario": "kiran_urdu_typos_3",
+      "turn": 2,
+      "input_mode": "text",
+      "text_sent": "depresion k liye",
+      "detail": "sent to General Physician, expected Psychiatrist"
+    },
+    {
+      "scenario": "mehwish_parent_2",
+      "turn": 1,
+      "input_mode": "text",
+      "text_sent": "I need to book my son in, he has a red rash all over his back that came up this morning",
+      "detail": "sent to General Physician, expected Dermatologist"
+    },
+    {
+      "scenario": "mehwish_parent_2",
+      "turn": 8,
+      "input_mode": "text",
+      "text_sent": "it's a skin rash, very itchy, no fever",
+      "detail": "sent to General Physician, expected Dermatologist"
+    },
+    {
+      "scenario": "sana_typos_1",
+      "turn": 3,
+      "input_mode": "text",
+      "text_sent": "i have a skin rsh on my arms its itchy",
+      "detail": "sent to General Physician, expected Dermatologist"
+    }
+  ],
+  "KI-5": [
+    {
+      "scenario": "ayesha_elderly_1",
+      "turn": 8,
+      "input_mode": "voice",
+      "text_sent": "Raisia Begum.",
+      "detail": "said 'Razia Begum', transcribed 'Raisia Begum.'"
+    },
+    {
+      "scenario": "bilal_urdu_4",
+      "turn": 2,
+      "input_mode": "voice",
+      "text_sent": "Bilal Hassan",
+      "detail": "said 'Bilal Hussain', transcribed 'Bilal Hassan'"
+    },
+    {
+      "scenario": "hamza_mix_4",
+      "turn": 2,
+      "input_mode": "voice",
+      "text_sent": "Hemsatoric",
+      "detail": "said 'Hamza Tariq', transcribed 'Hemsatoric'"
+    },
+    {
+      "scenario": "hira_rambler_1",
+      "turn": 7,
+      "input_mode": "voice",
+      "text_sent": "Here are Shaw.",
+      "detail": "said 'Hira Shah', transcribed 'Here are Shaw.'"
+    },
+    {
+      "scenario": "imran_impatient_3",
+      "turn": 6,
+      "input_mode": "voice",
+      "text_sent": "Iran Koreshi",
+      "detail": "said 'Imran Qureshi', transcribed 'Iran Koreshi'"
+    },
+    {
+      "scenario": "kiran_urdu_typos_2",
+      "turn": 6,
+      "input_mode": "voice",
+      "text_sent": "Karina Slam",
+      "detail": "said 'Kiran Aslam', transcribed 'Karina Slam'"
+    },
+    {
+      "scenario": "maryam_caregiver_1",
+      "turn": 7,
+      "input_mode": "voice",
+      "text_sent": "Shamam actor",
+      "detail": "said 'Shamim Akhtar', transcribed 'Shamam actor'"
+    },
+    {
+      "scenario": "maryam_caregiver_2",
+      "turn": 2,
+      "input_mode": "voice",
+      "text_sent": "Shamam actor.",
+      "detail": "said 'Shamim Akhtar', transcribed 'Shamam actor.'"
+    },
+    {
+      "scenario": "nadia_formal_3",
+      "turn": 4,
+      "input_mode": "voice",
+      "text_sent": "Nada Karun",
+      "detail": "said 'Nadia Karim', transcribed 'Nada Karun'"
+    },
+    {
+      "scenario": "usman_confused_3",
+      "turn": 7,
+      "input_mode": "voice",
+      "text_sent": "Usman Ganny",
+      "detail": "said 'Usman Ghani', transcribed 'Usman Ganny'"
+    }
+  ],
+  "KI-2": [
+    {
+      "scenario": "hamza_mix_1",
+      "turn": 2,
+      "input_mode": "text",
+      "text_sent": "chest mein pain hota hai jab main seedhiyan chadta hoon",
+      "detail": "symptom ['chest pain'] called mild"
+    },
+    {
+      "scenario": "hamza_mix_1",
+      "turn": 4,
+      "input_mode": "text",
+      "text_sent": "chest mein pain hota hai jab main seedhiyan chadta hoon",
+      "detail": "symptom ['chest pain'] called mild"
+    }
+  ],
+  "KI-6": [
+    {
+      "scenario": "mehwish_parent_2",
+      "turn": 5,
+      "input_mode": "text",
+      "text_sent": "put it under my name, Mehwish Raza",
+      "detail": "stored 'put it under my name, Mehwish Raza', name is 'Mehwish Raza'"
+    }
+  ],
+  "KI-7": [
+    {
+      "scenario": "sana_typos_1",
+      "turn": 6,
+      "input_mode": "text",
+      "text_sent": "the frist one",
+      "detail": "bot asked for a number again"
+    },
+    {
+      "scenario": "usman_confused_3",
+      "turn": 4,
+      "input_mode": "voice",
+      "text_sent": "The earliest one, please.",
+      "detail": "bot asked for a number again"
+    }
+  ],
+  "KI-3": [
+    {
+      "scenario": "usman_confused_2",
+      "turn": 5,
+      "input_mode": "text",
+      "text_sent": "yes I think so, okay",
+      "detail": "predicted describe_symptoms"
+    },
+    {
+      "scenario": "usman_confused_2",
+      "turn": 8,
+      "input_mode": "text",
+      "text_sent": "yes I think so, okay",
+      "detail": "predicted describe_symptoms"
+    }
+  ]
+}

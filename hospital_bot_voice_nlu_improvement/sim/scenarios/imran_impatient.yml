@@ -1,0 +1,69 @@
+# SIMULATED USER scenarios (invented test conversations, not real users).
+persona: imran_impatient
+scenarios:
+
+  - id: imran_impatient_1
+    goal: book
+    target: {specialty: Orthopedic, doctor: Dr. Kamran}
+    turns:
+      - text: "BACK PAIN. NEED DOCTOR TODAY."
+        intent: describe_symptoms
+        entities: [{entity: symptom, span: "BACK PAIN", canonical: back is hurting}]
+      - when: pick_doctor
+        text: "just give me Kamran"
+        intent: select_doctor
+        entities: [{entity: doctor_name, span: Kamran}]
+      - when: pick_time
+        text: "earliest. Tuesday 2pm"
+        intent: select_time
+        entities: [{entity: appointment_date, span: Tuesday}, {entity: appointment_time, span: 2pm}]
+      - when: confirm
+        text: "YES"
+        intent: confirm
+      - when: ask_name
+        text: "Imran Qureshi"
+        type: form_answer
+        slot: patient_name
+        value: "{name}"
+
+  - id: imran_impatient_2
+    goal: cancel
+    setup: [{doctor: Dr. Kamran, date: "25/03/2027", time: "9:00am"}]
+    turns:
+      - text: "cancel {appointment_id} right now, the wait times are ridiculous"
+        intent: cancel_appointment
+        entities: [{entity: appointment_id, span: "{appointment_id}"}]
+      - text: "whatever"
+        intent: goodbye
+
+  - id: imran_impatient_3
+    goal: book
+    target: {specialty: General Physician}
+    turns:
+      - text: "how many times do I have to say it, I have a fever and a cough, book me someone"
+        intent: describe_symptoms
+        entities: [{entity: symptom, span: fever}, {entity: symptom, span: cough}]
+      - when: pick_doctor
+        text: "ANY of them"
+        intent: select_option
+      - when: pick_time
+        text: "first"
+        intent: select_option
+      - when: confirm
+        text: "yes yes yes"
+        intent: confirm
+      - when: ask_name
+        text: "Imran Qureshi"
+        type: form_answer
+        slot: patient_name
+        value: "{name}"
+
+  - id: imran_impatient_4
+    goal: find_doctor
+    target: {specialty: Dermatologist, specialty_word: skin}
+    turns:
+      - text: "DERMATOLOGISTS. LIST. NOW."
+        intent: find_doctor
+        entities: [{entity: specialty, span: DERMATOLOGISTS, canonical: Dermatologist}]
+      - text: "finally"
+        intent: thank_you

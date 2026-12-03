@@ -1,0 +1,71 @@
+# SIMULATED USER scenarios (invented test conversations, not real users).
+persona: kiran_urdu_typos
+scenarios:
+
+  - id: kiran_urdu_typos_1
+    goal: find_doctor
+    target: {specialty: Dermatologist, specialty_word: dermatologist}
+    turns:
+      - text: "aslamualaikum"
+        intent: greet
+      - text: "dermatologst konsy hain"
+        intent: find_doctor
+        entities: [{entity: specialty, span: dermatologst, canonical: Dermatologist}]
+      - text: "thnku"
+        intent: thank_you
+
+  - id: kiran_urdu_typos_2
+    goal: book
+    target: {specialty: General Physician}
+    turns:
+      - text: "mjhe apointmnt chaiye"
+        intent: book_appointment
+      - when: ask_symptoms
+        text: "sar me bht dard he subha se"
+        intent: describe_symptoms
+        entities: [{entity: symptom, span: "sar me bht dard", canonical: headache}]
+      - when: pick_doctor
+        text: "doosra wala"
+        intent: select_option
+      - when: pick_time
+        text: "friday wala"
+        intent: select_time
+        entities: [{entity: appointment_date, span: friday, canonical: Friday}]
+      - when: confirm
+        text: "g han"
+        intent: confirm
+      - when: ask_name
+        text: "Kiran Aslam"
+        type: form_answer
+        slot: patient_name
+        value: "{name}"
+      - text: "ok bye"
+        intent: goodbye
+
+  - id: kiran_urdu_typos_3
+    goal: find_doctor
+    target: {specialty: Psychiatrist, specialty_word: psychiatrist}
+    turns:
+      - text: "koi doctor btao"
+        intent: find_doctor
+      - when: ask_specialty
+        text: "depresion k liye"
+        intent: describe_symptoms
+        entities: [{entity: symptom, span: depresion, canonical: depression}]
+      - text: "shukria"
+        intent: thank_you
+
+  - id: kiran_urdu_typos_4
+    goal: check
+    setup: [{doctor: Dr. Nida, date: "26/02/2027", time: "2:00pm"}]
+    target: {doctor: Dr. Nida}
+    turns:
+      - text: "meri apointment check krdo"
+        intent: check_appointment
+      - when: ask_name
+        text: "Kiran Aslam"
+        type: form_answer
+        slot: patient_name
+        value: "{name}"
+      - text: "ok shukria"
+        intent: thank_you

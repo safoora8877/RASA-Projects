@@ -1,0 +1,13 @@
+# Endpoints for SIMULATED-USER runs (scripts/simulate_users.py), used with
+#   rasa run --port 5009 --enable-api --credentials sim/credentials_sim.yml --endpoints sim/endpoints_sim.yml
+# Separate action server port and a separate tracker store, so simulated
+# conversations never mix with rasa_tracker.db (real/developer testing).
+# rasa_tracker_sim.db is created in the folder Rasa is started from;
+# gitignored by *.db, never commit it.
+action_endpoint:
+  url: "http://localhost:5056/webhook"
+
+tracker_store:
+  type: SQL
+  dialect: "sqlite"
+  db: "rasa_tracker_sim.db"

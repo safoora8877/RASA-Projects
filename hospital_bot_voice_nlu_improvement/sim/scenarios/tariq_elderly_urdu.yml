@@ -1,0 +1,66 @@
+# SIMULATED USER scenarios (invented test conversations, not real users).
+persona: tariq_elderly_urdu
+scenarios:
+
+  - id: tariq_elderly_urdu_1
+    goal: book
+    target: {specialty: Cardiologist, doctor: Dr. Ahmed}
+    turns:
+      - text: "assalam o alaikum beta"
+        intent: greet
+      - text: "mera blood pressure bohat high rehta hai aaj kal, doctor ko dikhana hai"
+        intent: describe_symptoms
+        entities: [{entity: symptom, span: "blood pressure bohat high", canonical: high blood pressure}]
+      - when: pick_doctor
+        text: "ji Dr. Ahmed ke paas"
+        intent: select_doctor
+        entities: [{entity: doctor_name, span: "Dr. Ahmed"}]
+      - when: pick_time
+        text: "somvar subah das baje"
+        intent: select_time
+        entities: [{entity: appointment_date, span: somvar, canonical: Monday}, {entity: appointment_time, span: "das baje", canonical: "10:00am"}]
+      - when: confirm
+        text: "ji haan kar dijiye"
+        intent: confirm
+      - when: ask_name
+        text: "Tariq Mahmood"
+        type: form_answer
+        slot: patient_name
+        value: "{name}"
+      - text: "jeetay raho beta, shukriya"
+        intent: thank_you
+
+  - id: tariq_elderly_urdu_2
+    goal: check
+    setup: [{doctor: Dr. Ahmed, date: "08/03/2027", time: "10:00am"}]
+    target: {doctor: Dr. Ahmed}
+    turns:
+      - text: "beta meri appointment kab hai zara dekh ke batao"
+        intent: check_appointment
+      - when: ask_name
+        text: "Tariq Mahmood"
+        type: form_answer
+        slot: patient_name
+        value: "{name}"
+      - text: "acha acha, khuda hafiz"
+        intent: goodbye
+
+  - id: tariq_elderly_urdu_3
+    goal: small_talk
+    turns:
+      - text: "aap kya kya kar sakte hain mere liye"
+        intent: ask_bot_capabilities
+      - text: "aap insaan hain ya machine?"
+        intent: bot_challenge
+      - text: "meherbani"
+        intent: thank_you
+
+  - id: tariq_elderly_urdu_4
+    goal: find_doctor
+    target: {specialty: Orthopedic, specialty_word: haddiyon}
+    turns:
+      - text: "yahan haddiyon ka doctor kaun hai?"
+        intent: find_doctor
+        entities: [{entity: specialty, span: "haddiyon ka doctor", canonical: Orthopedic}]
+      - text: "shukriya beta"
+        intent: thank_you

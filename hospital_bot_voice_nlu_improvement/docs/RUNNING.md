@@ -115,6 +115,48 @@ rasa_env\Scripts\python.exe -m http.server 8080 --directory web
 `https://<your-ngrok-domain>/webhooks/alexa/webhook`. Alexa gets no feedback
 buttons (see README section 8).
 
+## User simulation (SIMULATED users, separate ports)
+
+`scripts/simulate_users.py` plays the invented personas in `sim/` against the
+real bot (see `sim/README.md`). It runs on its own ports, with a fresh mock-API
+database and its own tracker store (`rasa_tracker_sim.db`, gitignored), so it
+never touches `mock_api/hospital.db`, `rasa_tracker.db` or the Telegram/Alexa
+webhooks. Four windows, from this folder:
+
+```powershell
+# 1. Mock API on 8001 with a brand-new database file (the script refuses a database
+#    that already has bookings for the personas)
+$env:HOSPITAL_DB_PATH = "$env:TEMP\sim_hospital_$(Get-Date -Format yyyyMMddHHmmss).db"; $env:MOCK_API_PORT = "8001"
+rasa_env\Scripts\python.exe mock_api/server.py
+
+# 2. Action server on 5056 pointing at it
+$env:HOSPITAL_API_BASE_URL = "http://localhost:8001"
+rasa_env\Scripts\python.exe -m rasa run actions --port 5056
+
+# 3. Speech service on 5070 (voice scenarios)
+speech_env\Scripts\python.exe speech_service/server.py
+
+# 4. Rasa on 5009: REST channel only, sim tracker store; --model picks the model to test
+rasa_env\Scripts\python.exe -m rasa run --enable-api --port 5009 --credentials sim/credentials_sim.yml --endpoints sim/endpoints_sim.yml --model models\<model>.tar.gz
+```
+
+Then, in a fifth window:
+
+```powershell
+rasa_env\Scripts\python.exe scripts\simulate_users.py --check      # labels valid, 0 unlabelled turns, sends nothing
+rasa_env\Scripts\python.exe scripts\simulate_users.py --show 10    # 10 sample scenarios
+rasa_env\Scripts\python.exe scripts\simulate_users.py --results-dir results\simulation\round_0_model
+```
+
+Without `--results-dir` the output goes to `results\simulation\<model name>\`.
+Rerunning against a later model uses exactly the same scenarios (fixed seed
+42; `stats.json` records a fingerprint of `sim/`). An existing results folder
+is not overwritten without `--force`. Each run writes `turns.jsonl` (every
+turn), `stats.json`, `scenarios_run.json`, `known_issues.json` and
+`SUMMARY.md`. Start and finish times of a run are in `stats.json` (`meta`);
+voice turns are the slow part. To look at the simulated conversations:
+`rasa_env\Scripts\python.exe scripts\peek_tracker.py --db rasa_tracker_sim.db`.
+
 ## Peeking into rasa_tracker.db
 
 `rasa_tracker.db` (SQL tracker store, configured in `endpoints.yml`) stores

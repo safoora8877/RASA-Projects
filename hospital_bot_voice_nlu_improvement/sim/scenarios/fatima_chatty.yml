@@ -1,0 +1,70 @@
+# SIMULATED USER scenarios (invented test conversations, not real users).
+persona: fatima_chatty
+scenarios:
+
+  - id: fatima_chatty_1
+    goal: book
+    target: {specialty: General Physician, doctor: Dr. Nida}
+    turns:
+      - text: "Hi there! Hope you're having a good day, mine's been a bit rough honestly."
+        intent: greet
+      - text: "So I've had this pounding headache since yesterday and I think I'm running a temperature too, and my sister said I should get it checked before the weekend."
+        intent: describe_symptoms
+        entities: [{entity: symptom, span: headache}, {entity: symptom, span: "running a temperature", canonical: fever}]
+      - when: pick_doctor
+        text: "My friend saw Dr. Nida last month and loved her, can I get her please?"
+        intent: select_doctor
+        entities: [{entity: doctor_name, span: "Dr. Nida"}]
+      - when: pick_time
+        text: "Friday morning at nine would be perfect since I work from home that day."
+        intent: select_time
+        entities: [{entity: appointment_date, span: Friday}, {entity: appointment_time, span: nine, canonical: "9:00am"}]
+      - when: confirm
+        text: "Yes, absolutely, please book that for me!"
+        intent: confirm
+      - when: ask_name
+        text: "Fatima Noor"
+        type: form_answer
+        slot: patient_name
+        value: "{name}"
+      - text: "You're a lifesaver, thank you so so much!"
+        intent: thank_you
+      - text: "Okay bye now, take care!"
+        intent: goodbye
+
+  - id: fatima_chatty_2
+    goal: small_talk
+    turns:
+      - text: "Hello hello! Quick question before anything else."
+        intent: greet
+      - text: "Am I chatting with an actual person right now or is this automated?"
+        intent: bot_challenge
+      - text: "Haha fair enough. Do you know a good place for biryani near the hospital?"
+        intent: out_of_scope
+      - text: "Worth a try! Thanks anyway, you've been sweet."
+        intent: thank_you
+
+  - id: fatima_chatty_3
+    goal: find_doctor
+    target: {specialty: Dermatologist, specialty_word: skin}
+    turns:
+      - text: "My teenage son has had terrible acne for months and nothing from the pharmacy works, so I'm wondering which skin specialists you have?"
+        intent: find_doctor
+        entities: [{entity: symptom, span: acne}, {entity: specialty, span: "skin specialists", canonical: Dermatologist}]
+      - text: "Lovely, thanks a bunch."
+        intent: thank_you
+
+  - id: fatima_chatty_4
+    goal: check
+    setup: [{doctor: Dr. Nida, date: "24/02/2027", time: "9:00am"}]
+    target: {doctor: Dr. Nida}
+    turns:
+      - text: "Hiya! I booked something a while back and for the life of me I can't remember when it is, could you check for me?"
+        intent: check_appointment
+      - when: ask_name
+        text: "Fatima Noor, thank you!"
+        type: form_answer
+        slot: patient_name
+        value: "{name}"
+      - text: "Perfect, you're the best!"
+        intent: thank_you

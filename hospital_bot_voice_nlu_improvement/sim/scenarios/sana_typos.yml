@@ -1,0 +1,71 @@
+# SIMULATED USER scenarios (invented test conversations, not real users).
+persona: sana_typos
+scenarios:
+
+  - id: sana_typos_1
+    goal: book
+    target: {specialty: Dermatologist, doctor: Dr. Sara}
+    turns:
+      - text: "hii"
+        intent: greet
+      - text: "i need to bok an apointment"
+        intent: book_appointment
+      - when: ask_symptoms
+        text: "i have a skin rsh on my arms its itchy"
+        intent: describe_symptoms
+        entities: [{entity: symptom, span: "skin rsh", canonical: skin rash}]
+      - when: pick_doctor
+        text: "dr sara"
+        intent: select_doctor
+        entities: [{entity: doctor_name, span: "dr sara"}]
+      - when: pick_time
+        text: "the frist one"
+        intent: select_option
+      - when: confirm
+        text: "yes pls"
+        intent: confirm
+      - when: ask_name
+        text: "sana javed"
+        type: form_answer
+        slot: patient_name
+        value: "{name}"
+      - text: "thnks"
+        intent: thank_you
+
+  - id: sana_typos_2
+    goal: check
+    setup: [{doctor: Dr. Sara, date: "22/02/2027", time: "11:00am"}]
+    target: {doctor: Dr. Sara}
+    turns:
+      - text: "whn is my appoinment"
+        intent: check_appointment
+      - when: ask_name
+        text: "sana javed"
+        type: form_answer
+        slot: patient_name
+        value: "{name}"
+      - text: "ok thx bye"
+        intent: goodbye
+
+  - id: sana_typos_3
+    goal: find_doctor
+    target: {specialty: Orthopedic, specialty_word: "bone"}
+    turns:
+      - text: "do u hav an orthopedc doctor"
+        intent: find_doctor
+        entities: [{entity: specialty, span: orthopedc, canonical: Orthopedic}]
+      - text: "kk"
+        intent: confirm
+
+  - id: sana_typos_4
+    goal: cancel
+    setup: [{doctor: Dr. Nida, date: "23/02/2027", time: "9:00am"}]
+    turns:
+      - text: "cancle my apointmnt pls"
+        intent: cancel_appointment
+      - when: ask_appointment_id
+        text: "{appointment_id}"
+        intent: cancel_appointment
+        entities: [{entity: appointment_id, span: "{appointment_id}"}]
+      - text: "thx"
+        intent: thank_you

@@ -1,0 +1,74 @@
+# SIMULATED USER scenarios (invented test conversations, not real users).
+persona: hira_rambler
+scenarios:
+
+  - id: hira_rambler_1
+    goal: book
+    target: {specialty: Psychiatrist, doctor: Dr. Zara}
+    turns:
+      - text: "so um I've been really stressed lately like work stuff and I can't sleep and I think I should talk to someone"
+        intent: describe_symptoms
+        entities: [{entity: symptom, span: stressed}]
+      - when: pick_doctor
+        text: "okay um Dr. Zara sounds good"
+        intent: select_doctor
+        entities: [{entity: doctor_name, span: "Dr. Zara"}]
+      - when: pick_time
+        text: "like Wednesday at 10 would be nice"
+        intent: select_time
+        entities: [{entity: appointment_date, span: Wednesday}, {entity: appointment_time, span: "10", canonical: "10:00am"}]
+      - when: confirm
+        text: "yeah okay let's do it"
+        intent: confirm
+      - when: ask_name
+        text: "Hira Shah"
+        type: form_answer
+        slot: patient_name
+        value: "{name}"
+      - text: "okay thanks so much bye"
+        intent: goodbye
+
+  - id: hira_rambler_2
+    goal: ask_slots
+    target: {doctor: Dr. Aisha}
+    turns:
+      - text: "hey so I was just wondering like what times Dr. Aisha has open"
+        intent: ask_available_slots
+        entities: [{entity: doctor_name, span: "Dr. Aisha"}]
+      - text: "okay cool I'll like come back later to book"
+        intent: goodbye
+
+  - id: hira_rambler_3
+    goal: book
+    target: {specialty: Cardiologist}
+    turns:
+      - text: "um hi so I want to like book something"
+        intent: book_appointment
+      - when: ask_symptoms
+        text: "my heart kind of races sometimes for no reason, like palpitations"
+        intent: describe_symptoms
+        entities: [{entity: symptom, span: palpitations, canonical: heart palpitations}]
+      - when: pick_doctor
+        text: "um the second one I guess"
+        intent: select_option
+      - when: pick_time
+        text: "so like the last one"
+        intent: select_option
+      - when: confirm
+        text: "yeah sure"
+        intent: confirm
+      - when: ask_name
+        text: "Hira Shah"
+        type: form_answer
+        slot: patient_name
+        value: "{name}"
+
+  - id: hira_rambler_4
+    goal: small_talk
+    turns:
+      - text: "hey um is this like a real person or"
+        intent: bot_challenge
+      - text: "okay so what can you like help me with"
+        intent: ask_bot_capabilities
+      - text: "cool cool thanks"
+        intent: thank_you

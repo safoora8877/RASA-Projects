@@ -1,0 +1,80 @@
+# SIMULATED USER scenarios (invented test conversations, not real users).
+persona: mehwish_parent
+scenarios:
+
+  - id: mehwish_parent_1
+    goal: book
+    target: {specialty: General Physician, doctor: Dr. Hassan}
+    turns:
+      - text: "Hello, my son is 8 and he's had a high fever since last night, he's also complaining his stomach hurts."
+        intent: describe_symptoms
+        entities: [{entity: symptom, span: fever}, {entity: symptom, span: "stomach hurts"}]
+      - when: pick_doctor
+        text: "Dr. Hassan, is he good with children?"
+        intent: select_doctor
+        entities: [{entity: doctor_name, span: "Dr. Hassan"}]
+      - when: pick_time
+        text: "Monday at 9 please, the sooner the better"
+        intent: select_time
+        entities: [{entity: appointment_date, span: Monday}, {entity: appointment_time, span: "9", canonical: "9:00am"}]
+      - when: confirm
+        text: "Yes, please confirm."
+        intent: confirm
+      - when: ask_name
+        text: "Mehwish Raza"
+        type: form_answer
+        slot: patient_name
+        value: "{name}"
+      - text: "Thank you, really appreciate it."
+        intent: thank_you
+
+  - id: mehwish_parent_2
+    goal: book
+    target: {specialty: Dermatologist}
+    turns:
+      - text: "I need to book my son in, he has a red rash all over his back that came up this morning"
+        intent: book_appointment
+        entities: [{entity: symptom, span: rash, canonical: skin rash}]
+      - when: ask_symptoms
+        text: "it's a skin rash, very itchy, no fever"
+        intent: describe_symptoms
+        entities: [{entity: symptom, span: "skin rash"}]
+      - when: pick_doctor
+        text: "whoever is free first"
+        intent: select_option
+      - when: pick_time
+        text: "the first time is fine"
+        intent: select_option
+      - when: confirm
+        text: "yes"
+        intent: confirm
+      - when: ask_name
+        text: "Mehwish Raza"
+        type: form_answer
+        slot: patient_name
+        value: "{name}"
+
+  - id: mehwish_parent_3
+    goal: check
+    setup: [{doctor: Dr. Hassan, date: "13/01/2027", time: "9:00am"}]
+    target: {doctor: Dr. Hassan}
+    turns:
+      - text: "Hi, I just want to make sure the booking for my son actually went through"
+        intent: check_appointment
+      - when: ask_name
+        text: "it's under Mehwish Raza"
+        type: form_answer
+        slot: patient_name
+        value: "{name}"
+      - text: "oh good, thank you so much"
+        intent: thank_you
+
+  - id: mehwish_parent_4
+    goal: find_doctor
+    target: {specialty: Dermatologist, specialty_word: skin}
+    turns:
+      - text: "do you have a skin doctor who sees kids?"
+        intent: find_doctor
+        entities: [{entity: specialty, span: "skin doctor", canonical: Dermatologist}]
+      - text: "okay, I'll book one of them later today"
+        intent: goodbye

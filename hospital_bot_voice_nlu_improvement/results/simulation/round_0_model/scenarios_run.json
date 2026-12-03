@@ -1,0 +1,941 @@
+[
+  {
+    "scenario": "ali_student_1",
+    "persona": "ali_student",
+    "goal": "ask_slots",
+    "sender": "sim_ali_student_1",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 3,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "ali_student_2",
+    "persona": "ali_student",
+    "goal": "book",
+    "sender": "sim_ali_student_2",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 8,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "ali_student_3",
+    "persona": "ali_student",
+    "goal": "small_talk",
+    "sender": "sim_ali_student_3",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 4,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "ali_student_4",
+    "persona": "ali_student",
+    "goal": "cancel",
+    "sender": "sim_ali_student_4",
+    "voice": true,
+    "fixtures": [
+      "APT-1"
+    ],
+    "user_turns": 3,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "ayesha_elderly_1",
+    "persona": "ayesha_elderly",
+    "goal": "book",
+    "sender": "sim_ayesha_elderly_1",
+    "voice": true,
+    "fixtures": [],
+    "user_turns": 11,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "ayesha_elderly_2",
+    "persona": "ayesha_elderly",
+    "goal": "check",
+    "sender": "sim_ayesha_elderly_2",
+    "voice": false,
+    "fixtures": [
+      "APT-3"
+    ],
+    "user_turns": 3,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "ayesha_elderly_3",
+    "persona": "ayesha_elderly",
+    "goal": "small_talk",
+    "sender": "sim_ayesha_elderly_3",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 3,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "ayesha_elderly_4",
+    "persona": "ayesha_elderly",
+    "goal": "ask_slots",
+    "sender": "sim_ayesha_elderly_4",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 2,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "ayesha_returning_1",
+    "persona": "ayesha_returning",
+    "goal": "check",
+    "sender": "sim_ayesha_returning_1",
+    "voice": false,
+    "fixtures": [
+      "APT-4"
+    ],
+    "user_turns": 3,
+    "goal_success": true,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "ayesha_returning_2",
+    "persona": "ayesha_returning",
+    "goal": "cancel",
+    "sender": "sim_ayesha_returning_2",
+    "voice": false,
+    "fixtures": [
+      "APT-5"
+    ],
+    "user_turns": 3,
+    "goal_success": true,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "ayesha_returning_3",
+    "persona": "ayesha_returning",
+    "goal": "cancel",
+    "sender": "sim_ayesha_returning_3",
+    "voice": false,
+    "fixtures": [
+      "APT-6"
+    ],
+    "user_turns": 4,
+    "goal_success": true,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "bilal_urdu_1",
+    "persona": "bilal_urdu",
+    "goal": "find_doctor",
+    "sender": "sim_bilal_urdu_1",
+    "voice": true,
+    "fixtures": [],
+    "user_turns": 3,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "bilal_urdu_2",
+    "persona": "bilal_urdu",
+    "goal": "book",
+    "sender": "sim_bilal_urdu_2",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 7,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "bilal_urdu_3",
+    "persona": "bilal_urdu",
+    "goal": "find_doctor",
+    "sender": "sim_bilal_urdu_3",
+    "voice": true,
+    "fixtures": [],
+    "user_turns": 4,
+    "goal_success": true,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "bilal_urdu_4",
+    "persona": "bilal_urdu",
+    "goal": "cancel",
+    "sender": "sim_bilal_urdu_4",
+    "voice": true,
+    "fixtures": [
+      "APT-7"
+    ],
+    "user_turns": 8,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "danish_precise_1",
+    "persona": "danish_precise",
+    "goal": "cancel",
+    "sender": "sim_danish_precise_1",
+    "voice": false,
+    "fixtures": [
+      "APT-8"
+    ],
+    "user_turns": 2,
+    "goal_success": true,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "danish_precise_2",
+    "persona": "danish_precise",
+    "goal": "check",
+    "sender": "sim_danish_precise_2",
+    "voice": false,
+    "fixtures": [
+      "APT-9"
+    ],
+    "user_turns": 3,
+    "goal_success": true,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "danish_precise_3",
+    "persona": "danish_precise",
+    "goal": "ask_slots",
+    "sender": "sim_danish_precise_3",
+    "voice": true,
+    "fixtures": [],
+    "user_turns": 2,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "danish_precise_4",
+    "persona": "danish_precise",
+    "goal": "cancel",
+    "sender": "sim_danish_precise_4",
+    "voice": false,
+    "fixtures": [
+      "APT-10"
+    ],
+    "user_turns": 3,
+    "goal_success": true,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "danish_precise_5",
+    "persona": "danish_precise",
+    "goal": "book",
+    "sender": "sim_danish_precise_5",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 6,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "fatima_chatty_1",
+    "persona": "fatima_chatty",
+    "goal": "book",
+    "sender": "sim_fatima_chatty_1",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 11,
+    "goal_success": true,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "fatima_chatty_2",
+    "persona": "fatima_chatty",
+    "goal": "small_talk",
+    "sender": "sim_fatima_chatty_2",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 4,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "fatima_chatty_3",
+    "persona": "fatima_chatty",
+    "goal": "find_doctor",
+    "sender": "sim_fatima_chatty_3",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 2,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "fatima_chatty_4",
+    "persona": "fatima_chatty",
+    "goal": "check",
+    "sender": "sim_fatima_chatty_4",
+    "voice": false,
+    "fixtures": [
+      "APT-12"
+    ],
+    "user_turns": 3,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "hamza_mix_1",
+    "persona": "hamza_mix",
+    "goal": "book",
+    "sender": "sim_hamza_mix_1",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 12,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "hamza_mix_2",
+    "persona": "hamza_mix",
+    "goal": "cancel",
+    "sender": "sim_hamza_mix_2",
+    "voice": true,
+    "fixtures": [
+      "APT-14"
+    ],
+    "user_turns": 2,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "hamza_mix_3",
+    "persona": "hamza_mix",
+    "goal": "ask_slots",
+    "sender": "sim_hamza_mix_3",
+    "voice": true,
+    "fixtures": [],
+    "user_turns": 2,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "hamza_mix_4",
+    "persona": "hamza_mix",
+    "goal": "check",
+    "sender": "sim_hamza_mix_4",
+    "voice": true,
+    "fixtures": [
+      "APT-15"
+    ],
+    "user_turns": 5,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "hira_rambler_1",
+    "persona": "hira_rambler",
+    "goal": "book",
+    "sender": "sim_hira_rambler_1",
+    "voice": true,
+    "fixtures": [],
+    "user_turns": 10,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "hira_rambler_2",
+    "persona": "hira_rambler",
+    "goal": "ask_slots",
+    "sender": "sim_hira_rambler_2",
+    "voice": true,
+    "fixtures": [],
+    "user_turns": 4,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "hira_rambler_3",
+    "persona": "hira_rambler",
+    "goal": "book",
+    "sender": "sim_hira_rambler_3",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 6,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "hira_rambler_4",
+    "persona": "hira_rambler",
+    "goal": "small_talk",
+    "sender": "sim_hira_rambler_4",
+    "voice": true,
+    "fixtures": [],
+    "user_turns": 3,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "imran_impatient_1",
+    "persona": "imran_impatient",
+    "goal": "book",
+    "sender": "sim_imran_impatient_1",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 9,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "imran_impatient_2",
+    "persona": "imran_impatient",
+    "goal": "cancel",
+    "sender": "sim_imran_impatient_2",
+    "voice": false,
+    "fixtures": [
+      "APT-18"
+    ],
+    "user_turns": 3,
+    "goal_success": true,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "imran_impatient_3",
+    "persona": "imran_impatient",
+    "goal": "book",
+    "sender": "sim_imran_impatient_3",
+    "voice": true,
+    "fixtures": [],
+    "user_turns": 8,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "imran_impatient_4",
+    "persona": "imran_impatient",
+    "goal": "find_doctor",
+    "sender": "sim_imran_impatient_4",
+    "voice": true,
+    "fixtures": [],
+    "user_turns": 4,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "kashif_offtopic_1",
+    "persona": "kashif_offtopic",
+    "goal": "small_talk",
+    "sender": "sim_kashif_offtopic_1",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 5,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "kashif_offtopic_2",
+    "persona": "kashif_offtopic",
+    "goal": "find_doctor",
+    "sender": "sim_kashif_offtopic_2",
+    "voice": true,
+    "fixtures": [],
+    "user_turns": 3,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "kashif_offtopic_3",
+    "persona": "kashif_offtopic",
+    "goal": "small_talk",
+    "sender": "sim_kashif_offtopic_3",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 4,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "kashif_offtopic_4",
+    "persona": "kashif_offtopic",
+    "goal": "book",
+    "sender": "sim_kashif_offtopic_4",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 11,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "kiran_urdu_typos_1",
+    "persona": "kiran_urdu_typos",
+    "goal": "find_doctor",
+    "sender": "sim_kiran_urdu_typos_1",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 5,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "kiran_urdu_typos_2",
+    "persona": "kiran_urdu_typos",
+    "goal": "book",
+    "sender": "sim_kiran_urdu_typos_2",
+    "voice": true,
+    "fixtures": [],
+    "user_turns": 7,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "kiran_urdu_typos_3",
+    "persona": "kiran_urdu_typos",
+    "goal": "find_doctor",
+    "sender": "sim_kiran_urdu_typos_3",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 3,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "kiran_urdu_typos_4",
+    "persona": "kiran_urdu_typos",
+    "goal": "check",
+    "sender": "sim_kiran_urdu_typos_4",
+    "voice": false,
+    "fixtures": [
+      "APT-21"
+    ],
+    "user_turns": 4,
+    "goal_success": true,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "maryam_caregiver_1",
+    "persona": "maryam_caregiver",
+    "goal": "book",
+    "sender": "sim_maryam_caregiver_1",
+    "voice": true,
+    "fixtures": [],
+    "user_turns": 8,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "maryam_caregiver_2",
+    "persona": "maryam_caregiver",
+    "goal": "check",
+    "sender": "sim_maryam_caregiver_2",
+    "voice": true,
+    "fixtures": [
+      "APT-22"
+    ],
+    "user_turns": 3,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "maryam_caregiver_3",
+    "persona": "maryam_caregiver",
+    "goal": "find_doctor",
+    "sender": "sim_maryam_caregiver_3",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 2,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "maryam_caregiver_4",
+    "persona": "maryam_caregiver",
+    "goal": "ask_slots",
+    "sender": "sim_maryam_caregiver_4",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 3,
+    "goal_success": true,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "mehwish_parent_1",
+    "persona": "mehwish_parent",
+    "goal": "book",
+    "sender": "sim_mehwish_parent_1",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 7,
+    "goal_success": true,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "mehwish_parent_2",
+    "persona": "mehwish_parent",
+    "goal": "book",
+    "sender": "sim_mehwish_parent_2",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 14,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "mehwish_parent_3",
+    "persona": "mehwish_parent",
+    "goal": "check",
+    "sender": "sim_mehwish_parent_3",
+    "voice": false,
+    "fixtures": [
+      "APT-26"
+    ],
+    "user_turns": 3,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "mehwish_parent_4",
+    "persona": "mehwish_parent",
+    "goal": "find_doctor",
+    "sender": "sim_mehwish_parent_4",
+    "voice": true,
+    "fixtures": [],
+    "user_turns": 2,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "nadia_formal_1",
+    "persona": "nadia_formal",
+    "goal": "book",
+    "sender": "sim_nadia_formal_1",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 6,
+    "goal_success": true,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "nadia_formal_2",
+    "persona": "nadia_formal",
+    "goal": "check",
+    "sender": "sim_nadia_formal_2",
+    "voice": false,
+    "fixtures": [
+      "APT-28"
+    ],
+    "user_turns": 4,
+    "goal_success": true,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "nadia_formal_3",
+    "persona": "nadia_formal",
+    "goal": "book",
+    "sender": "sim_nadia_formal_3",
+    "voice": true,
+    "fixtures": [],
+    "user_turns": 8,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "nadia_formal_4",
+    "persona": "nadia_formal",
+    "goal": "cancel",
+    "sender": "sim_nadia_formal_4",
+    "voice": false,
+    "fixtures": [
+      "APT-29"
+    ],
+    "user_turns": 3,
+    "goal_success": true,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "omar_terse_1",
+    "persona": "omar_terse",
+    "goal": "find_doctor",
+    "sender": "sim_omar_terse_1",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 2,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "omar_terse_2",
+    "persona": "omar_terse",
+    "goal": "cancel",
+    "sender": "sim_omar_terse_2",
+    "voice": false,
+    "fixtures": [
+      "APT-30"
+    ],
+    "user_turns": 4,
+    "goal_success": true,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "omar_terse_3",
+    "persona": "omar_terse",
+    "goal": "ask_slots",
+    "sender": "sim_omar_terse_3",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 4,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "omar_terse_4",
+    "persona": "omar_terse",
+    "goal": "book",
+    "sender": "sim_omar_terse_4",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 5,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "omar_terse_5",
+    "persona": "omar_terse",
+    "goal": "small_talk",
+    "sender": "sim_omar_terse_5",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 3,
+    "goal_success": true,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "raza_skeptic_1",
+    "persona": "raza_skeptic",
+    "goal": "small_talk",
+    "sender": "sim_raza_skeptic_1",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 4,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "raza_skeptic_2",
+    "persona": "raza_skeptic",
+    "goal": "find_doctor",
+    "sender": "sim_raza_skeptic_2",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 7,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "raza_skeptic_3",
+    "persona": "raza_skeptic",
+    "goal": "find_doctor",
+    "sender": "sim_raza_skeptic_3",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 3,
+    "goal_success": true,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "raza_skeptic_4",
+    "persona": "raza_skeptic",
+    "goal": "cancel",
+    "sender": "sim_raza_skeptic_4",
+    "voice": true,
+    "fixtures": [
+      "APT-31"
+    ],
+    "user_turns": 2,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "sana_typos_1",
+    "persona": "sana_typos",
+    "goal": "book",
+    "sender": "sim_sana_typos_1",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 12,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "sana_typos_2",
+    "persona": "sana_typos",
+    "goal": "check",
+    "sender": "sim_sana_typos_2",
+    "voice": false,
+    "fixtures": [
+      "APT-33"
+    ],
+    "user_turns": 3,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "sana_typos_3",
+    "persona": "sana_typos",
+    "goal": "find_doctor",
+    "sender": "sim_sana_typos_3",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 4,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "sana_typos_4",
+    "persona": "sana_typos",
+    "goal": "cancel",
+    "sender": "sim_sana_typos_4",
+    "voice": false,
+    "fixtures": [
+      "APT-34"
+    ],
+    "user_turns": 4,
+    "goal_success": true,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "tariq_elderly_urdu_1",
+    "persona": "tariq_elderly_urdu",
+    "goal": "book",
+    "sender": "sim_tariq_elderly_urdu_1",
+    "voice": true,
+    "fixtures": [],
+    "user_turns": 13,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "tariq_elderly_urdu_2",
+    "persona": "tariq_elderly_urdu",
+    "goal": "check",
+    "sender": "sim_tariq_elderly_urdu_2",
+    "voice": false,
+    "fixtures": [
+      "APT-35"
+    ],
+    "user_turns": 7,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "tariq_elderly_urdu_3",
+    "persona": "tariq_elderly_urdu",
+    "goal": "small_talk",
+    "sender": "sim_tariq_elderly_urdu_3",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 3,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "tariq_elderly_urdu_4",
+    "persona": "tariq_elderly_urdu",
+    "goal": "find_doctor",
+    "sender": "sim_tariq_elderly_urdu_4",
+    "voice": true,
+    "fixtures": [],
+    "user_turns": 2,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "usman_confused_1",
+    "persona": "usman_confused",
+    "goal": "small_talk",
+    "sender": "sim_usman_confused_1",
+    "voice": true,
+    "fixtures": [],
+    "user_turns": 3,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "usman_confused_2",
+    "persona": "usman_confused",
+    "goal": "find_doctor",
+    "sender": "sim_usman_confused_2",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 10,
+    "goal_success": true,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "usman_confused_3",
+    "persona": "usman_confused",
+    "goal": "book",
+    "sender": "sim_usman_confused_3",
+    "voice": true,
+    "fixtures": [],
+    "user_turns": 10,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "usman_confused_4",
+    "persona": "usman_confused",
+    "goal": "ask_slots",
+    "sender": "sim_usman_confused_4",
+    "voice": true,
+    "fixtures": [],
+    "user_turns": 4,
+    "goal_success": true,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "zainab_changer_1",
+    "persona": "zainab_changer",
+    "goal": "book",
+    "sender": "sim_zainab_changer_1",
+    "voice": false,
+    "fixtures": [],
+    "user_turns": 10,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "zainab_changer_2",
+    "persona": "zainab_changer",
+    "goal": "cancel",
+    "sender": "sim_zainab_changer_2",
+    "voice": false,
+    "fixtures": [
+      "APT-38"
+    ],
+    "user_turns": 5,
+    "goal_success": true,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "zainab_changer_3",
+    "persona": "zainab_changer",
+    "goal": "book",
+    "sender": "sim_zainab_changer_3",
+    "voice": true,
+    "fixtures": [],
+    "user_turns": 7,
+    "goal_success": false,
+    "hit_turn_limit": false
+  },
+  {
+    "scenario": "zainab_changer_4",
+    "persona": "zainab_changer",
+    "goal": "find_doctor",
+    "sender": "sim_zainab_changer_4",
+    "voice": true,
+    "fixtures": [],
+    "user_turns": 7,
+    "goal_success": false,
+    "hit_turn_limit": false
+  }
+]

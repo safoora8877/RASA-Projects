@@ -1,0 +1,1264 @@
+{
+  "label": "SIMULATED USERS - not real users, not a user study",
+  "meta": {
+    "label": "SIMULATED USERS",
+    "started": "2026-12-03T19:44:21",
+    "seed": 42,
+    "voice_share": 0.35,
+    "model": "20261203-164258-atomic-bandwidth",
+    "scenario_set_sha256": "aadca4d563901aab5d14b79181ef090232dd99a142047dfb331140588f4c89a1",
+    "personas": 20,
+    "scenarios": 81,
+    "voice_scenarios": 28,
+    "only": null,
+    "finished": "2026-12-03T20:30:00"
+  },
+  "nlu_by_input_mode": {
+    "all": {
+      "user_turns": 416,
+      "intent_turns": 310,
+      "form_answer_turns": 48,
+      "feedback_taps": 38,
+      "intent_correct": 200,
+      "intent_accuracy": 0.6451612903225806,
+      "per_intent": {
+        "ask_available_doctors": {
+          "turns": 1,
+          "correct": 1,
+          "accuracy": 1.0
+        },
+        "ask_available_slots": {
+          "turns": 8,
+          "correct": 5,
+          "accuracy": 0.625
+        },
+        "ask_bot_capabilities": {
+          "turns": 8,
+          "correct": 3,
+          "accuracy": 0.375
+        },
+        "book_appointment": {
+          "turns": 13,
+          "correct": 8,
+          "accuracy": 0.6153846153846154
+        },
+        "bot_challenge": {
+          "turns": 6,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "cancel_appointment": {
+          "turns": 21,
+          "correct": 17,
+          "accuracy": 0.8095238095238095
+        },
+        "check_appointment": {
+          "turns": 11,
+          "correct": 5,
+          "accuracy": 0.45454545454545453
+        },
+        "confirm": {
+          "turns": 24,
+          "correct": 20,
+          "accuracy": 0.8333333333333334
+        },
+        "deny": {
+          "turns": 1,
+          "correct": 1,
+          "accuracy": 1.0
+        },
+        "describe_symptoms": {
+          "turns": 24,
+          "correct": 15,
+          "accuracy": 0.625
+        },
+        "find_doctor": {
+          "turns": 20,
+          "correct": 14,
+          "accuracy": 0.7
+        },
+        "goodbye": {
+          "turns": 23,
+          "correct": 13,
+          "accuracy": 0.5652173913043478
+        },
+        "greet": {
+          "turns": 12,
+          "correct": 10,
+          "accuracy": 0.8333333333333334
+        },
+        "out_of_scope": {
+          "turns": 10,
+          "correct": 2,
+          "accuracy": 0.2
+        },
+        "select_doctor": {
+          "turns": 50,
+          "correct": 44,
+          "accuracy": 0.88
+        },
+        "select_option": {
+          "turns": 21,
+          "correct": 18,
+          "accuracy": 0.8571428571428571
+        },
+        "select_time": {
+          "turns": 15,
+          "correct": 13,
+          "accuracy": 0.8666666666666667
+        },
+        "thank_you": {
+          "turns": 42,
+          "correct": 11,
+          "accuracy": 0.2619047619047619
+        }
+      },
+      "top_confusions": [
+        [
+          "thank_you -> nlu_fallback",
+          12
+        ],
+        [
+          "out_of_scope -> nlu_fallback",
+          7
+        ],
+        [
+          "thank_you -> confirm",
+          6
+        ],
+        [
+          "describe_symptoms -> nlu_fallback",
+          6
+        ],
+        [
+          "bot_challenge -> nlu_fallback",
+          5
+        ],
+        [
+          "ask_bot_capabilities -> nlu_fallback",
+          5
+        ],
+        [
+          "check_appointment -> nlu_fallback",
+          5
+        ],
+        [
+          "goodbye -> nlu_fallback",
+          5
+        ],
+        [
+          "goodbye -> describe_symptoms",
+          4
+        ],
+        [
+          "thank_you -> find_doctor",
+          3
+        ],
+        [
+          "confirm -> describe_symptoms",
+          3
+        ],
+        [
+          "cancel_appointment -> select_option",
+          2
+        ],
+        [
+          "thank_you -> goodbye",
+          2
+        ],
+        [
+          "find_doctor -> select_doctor",
+          2
+        ],
+        [
+          "select_option -> greet",
+          2
+        ]
+      ],
+      "fallback_turns": 49,
+      "fallback_rate": 0.15806451612903225,
+      "fallback_rate_all_typed_or_spoken_turns": 0.17195767195767195,
+      "entity_span_true_positives": 103,
+      "entity_span_false_positives": 105,
+      "entity_span_false_negatives": 58,
+      "entity_span_precision": 0.4951923076923077,
+      "entity_span_recall": 0.639751552795031,
+      "entity_span_f1": 0.5582655826558266,
+      "entity_overlap_precision": 0.5528846153846154,
+      "entity_overlap_recall": 0.7142857142857143,
+      "entity_overlap_f1": 0.6233062330623306,
+      "entity_turns": 157,
+      "entity_turns_exact": 75,
+      "entity_turn_exact_rate": 0.47770700636942676,
+      "form_answers_sent_when_not_asked": 20,
+      "form_answers_filled": 42,
+      "form_answers_correct": 35,
+      "form_answer_accuracy": 0.7291666666666666,
+      "form_answers_per_slot": {
+        "appointment_date": {
+          "turns": 6,
+          "filled": 2,
+          "correct": 2,
+          "accuracy": 0.3333333333333333
+        },
+        "appointment_time": {
+          "turns": 4,
+          "filled": 2,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "feedback_comment": {
+          "turns": 20,
+          "filled": 20,
+          "correct": 20,
+          "accuracy": 1.0
+        },
+        "patient_name": {
+          "turns": 18,
+          "filled": 18,
+          "correct": 11,
+          "accuracy": 0.6111111111111112
+        }
+      },
+      "small_talk_turns": 101,
+      "small_talk_replies_ok": 38
+    },
+    "text": {
+      "user_turns": 277,
+      "intent_turns": 198,
+      "form_answer_turns": 28,
+      "feedback_taps": 38,
+      "intent_correct": 135,
+      "intent_accuracy": 0.6818181818181818,
+      "per_intent": {
+        "ask_available_doctors": {
+          "turns": 1,
+          "correct": 1,
+          "accuracy": 1.0
+        },
+        "ask_available_slots": {
+          "turns": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "ask_bot_capabilities": {
+          "turns": 6,
+          "correct": 2,
+          "accuracy": 0.3333333333333333
+        },
+        "book_appointment": {
+          "turns": 9,
+          "correct": 6,
+          "accuracy": 0.6666666666666666
+        },
+        "bot_challenge": {
+          "turns": 5,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "cancel_appointment": {
+          "turns": 15,
+          "correct": 14,
+          "accuracy": 0.9333333333333333
+        },
+        "check_appointment": {
+          "turns": 9,
+          "correct": 4,
+          "accuracy": 0.4444444444444444
+        },
+        "confirm": {
+          "turns": 17,
+          "correct": 15,
+          "accuracy": 0.8823529411764706
+        },
+        "describe_symptoms": {
+          "turns": 15,
+          "correct": 10,
+          "accuracy": 0.6666666666666666
+        },
+        "find_doctor": {
+          "turns": 10,
+          "correct": 8,
+          "accuracy": 0.8
+        },
+        "goodbye": {
+          "turns": 14,
+          "correct": 10,
+          "accuracy": 0.7142857142857143
+        },
+        "greet": {
+          "turns": 8,
+          "correct": 7,
+          "accuracy": 0.875
+        },
+        "out_of_scope": {
+          "turns": 9,
+          "correct": 2,
+          "accuracy": 0.2222222222222222
+        },
+        "select_doctor": {
+          "turns": 28,
+          "correct": 25,
+          "accuracy": 0.8928571428571429
+        },
+        "select_option": {
+          "turns": 13,
+          "correct": 12,
+          "accuracy": 0.9230769230769231
+        },
+        "select_time": {
+          "turns": 9,
+          "correct": 8,
+          "accuracy": 0.8888888888888888
+        },
+        "thank_you": {
+          "turns": 26,
+          "correct": 9,
+          "accuracy": 0.34615384615384615
+        }
+      },
+      "top_confusions": [
+        [
+          "out_of_scope -> nlu_fallback",
+          6
+        ],
+        [
+          "thank_you -> nlu_fallback",
+          6
+        ],
+        [
+          "thank_you -> confirm",
+          4
+        ],
+        [
+          "describe_symptoms -> nlu_fallback",
+          4
+        ],
+        [
+          "bot_challenge -> nlu_fallback",
+          4
+        ],
+        [
+          "ask_bot_capabilities -> nlu_fallback",
+          4
+        ],
+        [
+          "check_appointment -> nlu_fallback",
+          4
+        ],
+        [
+          "thank_you -> find_doctor",
+          3
+        ],
+        [
+          "goodbye -> describe_symptoms",
+          2
+        ],
+        [
+          "thank_you -> select_option",
+          2
+        ],
+        [
+          "confirm -> describe_symptoms",
+          2
+        ],
+        [
+          "select_time -> greet",
+          1
+        ],
+        [
+          "goodbye -> confirm",
+          1
+        ],
+        [
+          "out_of_scope -> book_appointment",
+          1
+        ],
+        [
+          "ask_available_slots -> goodbye",
+          1
+        ]
+      ],
+      "fallback_turns": 30,
+      "fallback_rate": 0.15151515151515152,
+      "fallback_rate_all_typed_or_spoken_turns": 0.16317991631799164,
+      "entity_span_true_positives": 74,
+      "entity_span_false_positives": 39,
+      "entity_span_false_negatives": 23,
+      "entity_span_precision": 0.6548672566371682,
+      "entity_span_recall": 0.7628865979381443,
+      "entity_span_f1": 0.7047619047619047,
+      "entity_overlap_precision": 0.7433628318584071,
+      "entity_overlap_recall": 0.865979381443299,
+      "entity_overlap_f1": 0.8,
+      "entity_turns": 90,
+      "entity_turns_exact": 56,
+      "entity_turn_exact_rate": 0.6222222222222222,
+      "form_answers_sent_when_not_asked": 13,
+      "form_answers_filled": 28,
+      "form_answers_correct": 27,
+      "form_answer_accuracy": 0.9642857142857143,
+      "form_answers_per_slot": {
+        "appointment_date": {
+          "turns": 2,
+          "filled": 2,
+          "correct": 2,
+          "accuracy": 1.0
+        },
+        "appointment_time": {
+          "turns": 2,
+          "filled": 2,
+          "correct": 2,
+          "accuracy": 1.0
+        },
+        "feedback_comment": {
+          "turns": 12,
+          "filled": 12,
+          "correct": 12,
+          "accuracy": 1.0
+        },
+        "patient_name": {
+          "turns": 12,
+          "filled": 12,
+          "correct": 11,
+          "accuracy": 0.9166666666666666
+        }
+      },
+      "small_talk_turns": 68,
+      "small_talk_replies_ok": 30
+    },
+    "voice": {
+      "user_turns": 139,
+      "intent_turns": 112,
+      "form_answer_turns": 20,
+      "feedback_taps": 0,
+      "intent_correct": 65,
+      "intent_accuracy": 0.5803571428571429,
+      "per_intent": {
+        "ask_available_slots": {
+          "turns": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "ask_bot_capabilities": {
+          "turns": 2,
+          "correct": 1,
+          "accuracy": 0.5
+        },
+        "book_appointment": {
+          "turns": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "bot_challenge": {
+          "turns": 1,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "cancel_appointment": {
+          "turns": 6,
+          "correct": 3,
+          "accuracy": 0.5
+        },
+        "check_appointment": {
+          "turns": 2,
+          "correct": 1,
+          "accuracy": 0.5
+        },
+        "confirm": {
+          "turns": 7,
+          "correct": 5,
+          "accuracy": 0.7142857142857143
+        },
+        "deny": {
+          "turns": 1,
+          "correct": 1,
+          "accuracy": 1.0
+        },
+        "describe_symptoms": {
+          "turns": 9,
+          "correct": 5,
+          "accuracy": 0.5555555555555556
+        },
+        "find_doctor": {
+          "turns": 10,
+          "correct": 6,
+          "accuracy": 0.6
+        },
+        "goodbye": {
+          "turns": 9,
+          "correct": 3,
+          "accuracy": 0.3333333333333333
+        },
+        "greet": {
+          "turns": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "out_of_scope": {
+          "turns": 1,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "select_doctor": {
+          "turns": 22,
+          "correct": 19,
+          "accuracy": 0.8636363636363636
+        },
+        "select_option": {
+          "turns": 8,
+          "correct": 6,
+          "accuracy": 0.75
+        },
+        "select_time": {
+          "turns": 6,
+          "correct": 5,
+          "accuracy": 0.8333333333333334
+        },
+        "thank_you": {
+          "turns": 16,
+          "correct": 2,
+          "accuracy": 0.125
+        }
+      },
+      "top_confusions": [
+        [
+          "thank_you -> nlu_fallback",
+          6
+        ],
+        [
+          "goodbye -> nlu_fallback",
+          4
+        ],
+        [
+          "cancel_appointment -> select_option",
+          2
+        ],
+        [
+          "thank_you -> confirm",
+          2
+        ],
+        [
+          "find_doctor -> select_doctor",
+          2
+        ],
+        [
+          "goodbye -> describe_symptoms",
+          2
+        ],
+        [
+          "thank_you -> describe_symptoms",
+          2
+        ],
+        [
+          "describe_symptoms -> nlu_fallback",
+          2
+        ],
+        [
+          "greet -> select_time",
+          1
+        ],
+        [
+          "thank_you -> goodbye",
+          1
+        ],
+        [
+          "cancel_appointment -> book_appointment",
+          1
+        ],
+        [
+          "thank_you -> deny",
+          1
+        ],
+        [
+          "select_doctor -> goodbye",
+          1
+        ],
+        [
+          "select_doctor -> find_doctor",
+          1
+        ],
+        [
+          "ask_available_slots -> book_appointment",
+          1
+        ]
+      ],
+      "fallback_turns": 19,
+      "fallback_rate": 0.16964285714285715,
+      "fallback_rate_all_typed_or_spoken_turns": 0.18705035971223022,
+      "entity_span_true_positives": 29,
+      "entity_span_false_positives": 66,
+      "entity_span_false_negatives": 35,
+      "entity_span_precision": 0.30526315789473685,
+      "entity_span_recall": 0.453125,
+      "entity_span_f1": 0.36477987421383645,
+      "entity_overlap_precision": 0.3263157894736842,
+      "entity_overlap_recall": 0.484375,
+      "entity_overlap_f1": 0.389937106918239,
+      "entity_turns": 67,
+      "entity_turns_exact": 19,
+      "entity_turn_exact_rate": 0.2835820895522388,
+      "form_answers_sent_when_not_asked": 7,
+      "form_answers_filled": 14,
+      "form_answers_correct": 8,
+      "form_answer_accuracy": 0.4,
+      "form_answers_per_slot": {
+        "appointment_date": {
+          "turns": 4,
+          "filled": 0,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "appointment_time": {
+          "turns": 2,
+          "filled": 0,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "feedback_comment": {
+          "turns": 8,
+          "filled": 8,
+          "correct": 8,
+          "accuracy": 1.0
+        },
+        "patient_name": {
+          "turns": 6,
+          "filled": 6,
+          "correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "small_talk_turns": 33,
+      "small_talk_replies_ok": 8
+    }
+  },
+  "nlu_by_turn_kind": {
+    "scripted": {
+      "user_turns": 295,
+      "intent_turns": 257,
+      "form_answer_turns": 18,
+      "feedback_taps": 0,
+      "intent_correct": 150,
+      "intent_accuracy": 0.5836575875486382,
+      "per_intent": {
+        "ask_available_doctors": {
+          "turns": 1,
+          "correct": 1,
+          "accuracy": 1.0
+        },
+        "ask_available_slots": {
+          "turns": 8,
+          "correct": 5,
+          "accuracy": 0.625
+        },
+        "ask_bot_capabilities": {
+          "turns": 8,
+          "correct": 3,
+          "accuracy": 0.375
+        },
+        "book_appointment": {
+          "turns": 13,
+          "correct": 8,
+          "accuracy": 0.6153846153846154
+        },
+        "bot_challenge": {
+          "turns": 6,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "cancel_appointment": {
+          "turns": 21,
+          "correct": 17,
+          "accuracy": 0.8095238095238095
+        },
+        "check_appointment": {
+          "turns": 11,
+          "correct": 5,
+          "accuracy": 0.45454545454545453
+        },
+        "confirm": {
+          "turns": 21,
+          "correct": 19,
+          "accuracy": 0.9047619047619048
+        },
+        "deny": {
+          "turns": 1,
+          "correct": 1,
+          "accuracy": 1.0
+        },
+        "describe_symptoms": {
+          "turns": 20,
+          "correct": 11,
+          "accuracy": 0.55
+        },
+        "find_doctor": {
+          "turns": 19,
+          "correct": 13,
+          "accuracy": 0.6842105263157895
+        },
+        "goodbye": {
+          "turns": 23,
+          "correct": 13,
+          "accuracy": 0.5652173913043478
+        },
+        "greet": {
+          "turns": 12,
+          "correct": 10,
+          "accuracy": 0.8333333333333334
+        },
+        "out_of_scope": {
+          "turns": 10,
+          "correct": 2,
+          "accuracy": 0.2
+        },
+        "select_doctor": {
+          "turns": 16,
+          "correct": 11,
+          "accuracy": 0.6875
+        },
+        "select_option": {
+          "turns": 12,
+          "correct": 9,
+          "accuracy": 0.75
+        },
+        "select_time": {
+          "turns": 13,
+          "correct": 11,
+          "accuracy": 0.8461538461538461
+        },
+        "thank_you": {
+          "turns": 42,
+          "correct": 11,
+          "accuracy": 0.2619047619047619
+        }
+      },
+      "top_confusions": [
+        [
+          "thank_you -> nlu_fallback",
+          12
+        ],
+        [
+          "out_of_scope -> nlu_fallback",
+          7
+        ],
+        [
+          "thank_you -> confirm",
+          6
+        ],
+        [
+          "describe_symptoms -> nlu_fallback",
+          6
+        ],
+        [
+          "bot_challenge -> nlu_fallback",
+          5
+        ],
+        [
+          "ask_bot_capabilities -> nlu_fallback",
+          5
+        ],
+        [
+          "check_appointment -> nlu_fallback",
+          5
+        ],
+        [
+          "goodbye -> nlu_fallback",
+          5
+        ],
+        [
+          "goodbye -> describe_symptoms",
+          4
+        ],
+        [
+          "thank_you -> find_doctor",
+          3
+        ],
+        [
+          "cancel_appointment -> select_option",
+          2
+        ],
+        [
+          "thank_you -> goodbye",
+          2
+        ],
+        [
+          "find_doctor -> select_doctor",
+          2
+        ],
+        [
+          "select_option -> greet",
+          2
+        ],
+        [
+          "book_appointment -> select_time",
+          2
+        ]
+      ],
+      "fallback_turns": 49,
+      "fallback_rate": 0.19066147859922178,
+      "fallback_rate_all_typed_or_spoken_turns": 0.21016949152542372,
+      "entity_span_true_positives": 73,
+      "entity_span_false_positives": 84,
+      "entity_span_false_negatives": 45,
+      "entity_span_precision": 0.46496815286624205,
+      "entity_span_recall": 0.6186440677966102,
+      "entity_span_f1": 0.5309090909090909,
+      "entity_overlap_precision": 0.535031847133758,
+      "entity_overlap_recall": 0.711864406779661,
+      "entity_overlap_f1": 0.6109090909090908,
+      "entity_turns": 116,
+      "entity_turns_exact": 47,
+      "entity_turn_exact_rate": 0.4051724137931034,
+      "form_answers_sent_when_not_asked": 20,
+      "form_answers_filled": 18,
+      "form_answers_correct": 13,
+      "form_answer_accuracy": 0.7222222222222222,
+      "form_answers_per_slot": {
+        "appointment_date": {
+          "turns": 1,
+          "filled": 1,
+          "correct": 1,
+          "accuracy": 1.0
+        },
+        "appointment_time": {
+          "turns": 1,
+          "filled": 1,
+          "correct": 1,
+          "accuracy": 1.0
+        },
+        "patient_name": {
+          "turns": 16,
+          "filled": 16,
+          "correct": 11,
+          "accuracy": 0.6875
+        }
+      },
+      "small_talk_turns": 101,
+      "small_talk_replies_ok": 38
+    },
+    "unplanned": {
+      "user_turns": 63,
+      "intent_turns": 53,
+      "form_answer_turns": 10,
+      "feedback_taps": 0,
+      "intent_correct": 50,
+      "intent_accuracy": 0.9433962264150944,
+      "per_intent": {
+        "confirm": {
+          "turns": 3,
+          "correct": 1,
+          "accuracy": 0.3333333333333333
+        },
+        "describe_symptoms": {
+          "turns": 4,
+          "correct": 4,
+          "accuracy": 1.0
+        },
+        "find_doctor": {
+          "turns": 1,
+          "correct": 1,
+          "accuracy": 1.0
+        },
+        "select_doctor": {
+          "turns": 34,
+          "correct": 33,
+          "accuracy": 0.9705882352941176
+        },
+        "select_option": {
+          "turns": 9,
+          "correct": 9,
+          "accuracy": 1.0
+        },
+        "select_time": {
+          "turns": 2,
+          "correct": 2,
+          "accuracy": 1.0
+        }
+      },
+      "top_confusions": [
+        [
+          "confirm -> describe_symptoms",
+          2
+        ],
+        [
+          "select_doctor -> find_doctor",
+          1
+        ]
+      ],
+      "fallback_turns": 0,
+      "fallback_rate": 0.0,
+      "fallback_rate_all_typed_or_spoken_turns": 0.0,
+      "entity_span_true_positives": 30,
+      "entity_span_false_positives": 21,
+      "entity_span_false_negatives": 13,
+      "entity_span_precision": 0.5882352941176471,
+      "entity_span_recall": 0.6976744186046512,
+      "entity_span_f1": 0.6382978723404256,
+      "entity_overlap_precision": 0.6078431372549019,
+      "entity_overlap_recall": 0.7209302325581395,
+      "entity_overlap_f1": 0.6595744680851063,
+      "entity_turns": 41,
+      "entity_turns_exact": 28,
+      "entity_turn_exact_rate": 0.6829268292682927,
+      "form_answers_sent_when_not_asked": 0,
+      "form_answers_filled": 4,
+      "form_answers_correct": 2,
+      "form_answer_accuracy": 0.2,
+      "form_answers_per_slot": {
+        "appointment_date": {
+          "turns": 5,
+          "filled": 1,
+          "correct": 1,
+          "accuracy": 0.2
+        },
+        "appointment_time": {
+          "turns": 3,
+          "filled": 1,
+          "correct": 1,
+          "accuracy": 0.3333333333333333
+        },
+        "patient_name": {
+          "turns": 2,
+          "filled": 2,
+          "correct": 0,
+          "accuracy": 0.0
+        }
+      },
+      "small_talk_turns": 0,
+      "small_talk_replies_ok": 0
+    }
+  },
+  "goals": {
+    "all": {
+      "scenarios": 81,
+      "goal_success": 22,
+      "goal_success_rate": 0.2716049382716049,
+      "by_goal": {
+        "ask_slots": {
+          "scenarios": 8,
+          "success": 2,
+          "rate": 0.25
+        },
+        "book": {
+          "scenarios": 23,
+          "success": 3,
+          "rate": 0.13043478260869565
+        },
+        "cancel": {
+          "scenarios": 13,
+          "success": 9,
+          "rate": 0.6923076923076923
+        },
+        "check": {
+          "scenarios": 11,
+          "success": 4,
+          "rate": 0.36363636363636365
+        },
+        "find_doctor": {
+          "scenarios": 16,
+          "success": 3,
+          "rate": 0.1875
+        },
+        "small_talk": {
+          "scenarios": 10,
+          "success": 1,
+          "rate": 0.1
+        }
+      }
+    },
+    "text_scenarios": {
+      "scenarios": 53,
+      "goal_success": 20,
+      "goal_success_rate": 0.37735849056603776,
+      "by_goal": {
+        "ask_slots": {
+          "scenarios": 4,
+          "success": 1,
+          "rate": 0.25
+        },
+        "book": {
+          "scenarios": 14,
+          "success": 3,
+          "rate": 0.21428571428571427
+        },
+        "cancel": {
+          "scenarios": 9,
+          "success": 9,
+          "rate": 1.0
+        },
+        "check": {
+          "scenarios": 9,
+          "success": 4,
+          "rate": 0.4444444444444444
+        },
+        "find_doctor": {
+          "scenarios": 9,
+          "success": 2,
+          "rate": 0.2222222222222222
+        },
+        "small_talk": {
+          "scenarios": 8,
+          "success": 1,
+          "rate": 0.125
+        }
+      }
+    },
+    "voice_scenarios": {
+      "scenarios": 28,
+      "goal_success": 2,
+      "goal_success_rate": 0.07142857142857142,
+      "by_goal": {
+        "ask_slots": {
+          "scenarios": 4,
+          "success": 1,
+          "rate": 0.25
+        },
+        "book": {
+          "scenarios": 9,
+          "success": 0,
+          "rate": 0.0
+        },
+        "cancel": {
+          "scenarios": 4,
+          "success": 0,
+          "rate": 0.0
+        },
+        "check": {
+          "scenarios": 2,
+          "success": 0,
+          "rate": 0.0
+        },
+        "find_doctor": {
+          "scenarios": 7,
+          "success": 1,
+          "rate": 0.14285714285714285
+        },
+        "small_talk": {
+          "scenarios": 2,
+          "success": 0,
+          "rate": 0.0
+        }
+      }
+    }
+  },
+  "feedback": {
+    "all": {
+      "positive": 18,
+      "negative": 20,
+      "comments": 20
+    },
+    "text_scenarios": {
+      "positive": 17,
+      "negative": 12,
+      "comments": 12
+    },
+    "voice_scenarios": {
+      "positive": 1,
+      "negative": 8,
+      "comments": 8
+    }
+  },
+  "speech": {
+    "voiced_turns": 139,
+    "mean_word_error_rate": 0.6437654676258991,
+    "empty_transcripts_retyped": 0
+  },
+  "known_issues": {
+    "KI-1": {
+      "title": "Booking confirmed with a doctor who does not exist",
+      "category": "action logic (triggered by speech recognition)",
+      "severity": "high",
+      "occurrences": 0,
+      "text": 0,
+      "voice": 0,
+      "scenarios": [],
+      "examples": []
+    },
+    "KI-2": {
+      "title": "Urgent symptom answered with 'Your symptoms sound mild'",
+      "category": "NLU (symptom entity) + action logic (triage)",
+      "severity": "high",
+      "occurrences": 2,
+      "text": 2,
+      "voice": 0,
+      "scenarios": [
+        "hamza_mix_1"
+      ],
+      "examples": [
+        {
+          "scenario": "hamza_mix_1",
+          "turn": 2,
+          "input_mode": "text",
+          "text_sent": "chest mein pain hota hai jab main seedhiyan chadta hoon",
+          "detail": "symptom ['chest pain'] called mild"
+        },
+        {
+          "scenario": "hamza_mix_1",
+          "turn": 4,
+          "input_mode": "text",
+          "text_sent": "chest mein pain hota hai jab main seedhiyan chadta hoon",
+          "detail": "symptom ['chest pain'] called mild"
+        }
+      ]
+    },
+    "KI-3": {
+      "title": "Yes-answer to 'Shall I confirm?' not understood as confirm",
+      "category": "NLU",
+      "severity": "medium",
+      "occurrences": 2,
+      "text": 2,
+      "voice": 0,
+      "scenarios": [
+        "usman_confused_2"
+      ],
+      "examples": [
+        {
+          "scenario": "usman_confused_2",
+          "turn": 5,
+          "input_mode": "text",
+          "text_sent": "yes I think so, okay",
+          "detail": "predicted describe_symptoms"
+        },
+        {
+          "scenario": "usman_confused_2",
+          "turn": 8,
+          "input_mode": "text",
+          "text_sent": "yes I think so, okay",
+          "detail": "predicted describe_symptoms"
+        }
+      ]
+    },
+    "KI-4": {
+      "title": "Symptom sent to the wrong specialty",
+      "category": "NLU (symptom entity) + action logic (symptom map)",
+      "severity": "medium",
+      "occurrences": 9,
+      "text": 8,
+      "voice": 1,
+      "scenarios": [
+        "ayesha_elderly_1",
+        "hamza_mix_1",
+        "imran_impatient_1",
+        "kashif_offtopic_4",
+        "kiran_urdu_typos_3",
+        "mehwish_parent_2",
+        "sana_typos_1"
+      ],
+      "examples": [
+        {
+          "scenario": "ayesha_elderly_1",
+          "turn": 2,
+          "input_mode": "voice",
+          "text_sent": "My knees have been aching terribly for a few weeks now and the stairs are getting very hard for me.",
+          "detail": "sent to General Physician, expected Orthopedic"
+        },
+        {
+          "scenario": "hamza_mix_1",
+          "turn": 2,
+          "input_mode": "text",
+          "text_sent": "chest mein pain hota hai jab main seedhiyan chadta hoon",
+          "detail": "sent to General Physician, expected Cardiologist"
+        },
+        {
+          "scenario": "hamza_mix_1",
+          "turn": 4,
+          "input_mode": "text",
+          "text_sent": "chest mein pain hota hai jab main seedhiyan chadta hoon",
+          "detail": "sent to General Physician, expected Cardiologist"
+        }
+      ]
+    },
+    "KI-5": {
+      "title": "Spoken name transcribed wrongly",
+      "category": "speech recognition",
+      "severity": "medium",
+      "occurrences": 10,
+      "text": 0,
+      "voice": 10,
+      "scenarios": [
+        "ayesha_elderly_1",
+        "bilal_urdu_4",
+        "hamza_mix_4",
+        "hira_rambler_1",
+        "imran_impatient_3",
+        "kiran_urdu_typos_2",
+        "maryam_caregiver_1",
+        "maryam_caregiver_2",
+        "nadia_formal_3",
+        "usman_confused_3"
+      ],
+      "examples": [
+        {
+          "scenario": "ayesha_elderly_1",
+          "turn": 8,
+          "input_mode": "voice",
+          "text_sent": "Raisia Begum.",
+          "detail": "said 'Razia Begum', transcribed 'Raisia Begum.'"
+        },
+        {
+          "scenario": "bilal_urdu_4",
+          "turn": 2,
+          "input_mode": "voice",
+          "text_sent": "Bilal Hassan",
+          "detail": "said 'Bilal Hussain', transcribed 'Bilal Hassan'"
+        },
+        {
+          "scenario": "hamza_mix_4",
+          "turn": 2,
+          "input_mode": "voice",
+          "text_sent": "Hemsatoric",
+          "detail": "said 'Hamza Tariq', transcribed 'Hemsatoric'"
+        }
+      ]
+    },
+    "KI-6": {
+      "title": "Whole sentence stored as the patient name",
+      "category": "action logic (form slot filling)",
+      "severity": "medium",
+      "occurrences": 1,
+      "text": 1,
+      "voice": 0,
+      "scenarios": [
+        "mehwish_parent_2"
+      ],
+      "examples": [
+        {
+          "scenario": "mehwish_parent_2",
+          "turn": 5,
+          "input_mode": "text",
+          "text_sent": "put it under my name, Mehwish Raza",
+          "detail": "stored 'put it under my name, Mehwish Raza', name is 'Mehwish Raza'"
+        }
+      ]
+    },
+    "KI-7": {
+      "title": "Choice by position ('the frist one', 'the earliest one') not understood",
+      "category": "action logic (option parsing)",
+      "severity": "low",
+      "occurrences": 2,
+      "text": 1,
+      "voice": 1,
+      "scenarios": [
+        "sana_typos_1",
+        "usman_confused_3"
+      ],
+      "examples": [
+        {
+          "scenario": "sana_typos_1",
+          "turn": 6,
+          "input_mode": "text",
+          "text_sent": "the frist one",
+          "detail": "bot asked for a number again"
+        },
+        {
+          "scenario": "usman_confused_3",
+          "turn": 4,
+          "input_mode": "voice",
+          "text_sent": "The earliest one, please.",
+          "detail": "bot asked for a number again"
+        }
+      ]
+    }
+  },
+  "scenarios_hit_turn_limit": []
+}
