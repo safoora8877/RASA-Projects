@@ -156,7 +156,6 @@ nlu:
       - the 2nd one
       - the 3rd one
       - I'll take the first one
-      - number two
       - the last one
       - the first one please
       - give me the second one
@@ -164,8 +163,6 @@ nlu:
       - number three please
       - six
       - seven
-      - the second one.
-      - Two.
 
   - intent: confirm
     examples: |
@@ -185,7 +182,6 @@ nlu:
       - that works for me
       - yeah go ahead
       - yes book it
-      - Yes.
       - sure go ahead
       - that's right
       - correct
@@ -203,7 +199,6 @@ nlu:
       - maybe later
       - hold on
       - no not that one
-      - No.
       - no cancel that
       - no thanks not that one
 
