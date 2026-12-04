@@ -11,6 +11,7 @@ pipeline:
 
   # Featurizer: converts words into numbers the ML model understands
 - name: RegexFeaturizer
+  case_sensitive: false  # lookup tables and regexes also match lowercase text
 - name: LexicalSyntacticFeaturizer
 - name: CountVectorsFeaturizer
 - name: CountVectorsFeaturizer
@@ -22,6 +23,10 @@ pipeline:
 - name: DIETClassifier
   epochs: 100    # how many times to train over your data
   random_seed: 42  # fixed seed so evaluation rounds are reproducible
+  # The tokenizer drops the dot in "Dr. Nida"; without this DIET returns
+  # "Dr" and "Nida" as two entities.
+  split_entities_by_comma:
+    doctor_name: false
 
   # Catches low-confidence or ambiguous predictions and routes them to
   # nlu_fallback instead of confidently guessing the wrong intent

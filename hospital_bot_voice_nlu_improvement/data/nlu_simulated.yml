@@ -1,4 +1,5 @@
 # Training data from SIMULATED users (results/simulation/round_0_model), made by scripts/import_reviewed.py.
+# Labels corrected by hand in round 2; running that script again would undo this.
 
 version: "3.1"
 
@@ -104,7 +105,7 @@ nlu:
       - I get really [anxious](symptom) and I can't sleep at night
       - I keep feeling [dizzy](symptom) when I stand up, not sure what it is.
       - I want to see a doctor for my [cough](symptom), it's been a week
-      - [Acne](symptom) Breakout again, Nida Doctor.
+      - [Acne](symptom) Breakout again, [Nida](doctor_name) Doctor.
 
   - intent: find_doctor
     examples: |

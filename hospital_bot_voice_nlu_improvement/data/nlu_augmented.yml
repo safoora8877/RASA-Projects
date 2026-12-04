@@ -1,0 +1,23 @@
+# Hand-written examples added in round 2 (augmented data), kept apart from the
+# original data (nlu.yml) and the simulated users' messages (nlu_simulated.yml).
+# An intent can appear in more than one section.
+#
+# Doctor names: the title "Dr." is part of the entity, the word "doctor" is not
+# ("[Dr. Nida](doctor_name)", "doctor [Nida](doctor_name)"). Synonyms turn every
+# form into "Dr. Nida" (nlu_doctors.yml).
+
+version: "3.1"
+
+nlu:
+  # ── Doctor names ──
+  - intent: select_doctor
+    examples: |
+      - [dr zara](doctor_name) please
+      - ok [Dr Bilal](doctor_name) then
+      - [dr. aisha](doctor_name) theek hain
+      - I would prefer [Dr. Kamran](doctor_name)
+      - mujhe [Dr. Zara](doctor_name) chahiye
+      - [kamran](doctor_name) is fine
+      - doctor [zara](doctor_name)
+      - [Dr. Bilal](doctor_name) it is
+      - the one called [Dr. Aisha](doctor_name)
