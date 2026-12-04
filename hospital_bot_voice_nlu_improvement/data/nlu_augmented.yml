@@ -179,3 +179,154 @@ nlu:
       - good morning doctor sahab
       - good evening, anyone there
       - subah bakhair
+
+  # ── Symptoms ──
+  # Lookup table: the symptoms the bot knows (SYMPTOM_MAP in actions/actions.py)
+  # and common ones in English and Roman Urdu. Longer phrases come first.
+  - lookup: symptom
+    examples: |
+      - high blood pressure
+      - shortness of breath
+      - can't see properly
+      - heart palpitations
+      - tired all the time
+      - ghutne mein dard
+      - high temperature
+      - vision is blurry
+      - back is hurting
+      - kamar mein dard
+      - neend nahi aati
+      - blurred vision
+      - gale mein dard
+      - pait mein dard
+      - joron ka dard
+      - sar mein dard
+      - stomach hurts
+      - constipation
+      - palpitations
+      - stomach ache
+      - stomach pain
+      - broken bone
+      - gala kharab
+      - sore throat
+      - chest pain
+      - depression
+      - joint pain
+      - kamar dard
+      - knee hurts
+      - runny nose
+      - tez bukhar
+      - back pain
+      - body ache
+      - infection
+      - knee pain
+      - migraines
+      - pait dard
+      - skin rash
+      - toothache
+      - diabetes
+      - diarrhea
+      - ear pain
+      - headache
+      - insomnia
+      - migraine
+      - sar dard
+      - stressed
+      - swelling
+      - vomiting
+      - allergy
+      - anxious
+      - chakkar
+      - fatigue
+      - itching
+      - kharish
+      - bukhar
+      - khansi
+      - nausea
+      - thakan
+      - cough
+      - dizzy
+      - fever
+      - nazla
+      - tired
+      - zukam
+      - acne
+      - rash
+      - ulti
+      - flu
+
+  - synonym: fever
+    examples: |
+      - bukhar
+      - tez bukhar
+  - synonym: headache
+    examples: |
+      - sar dard
+      - sar mein dard
+  - synonym: sore throat
+    examples: |
+      - gala kharab
+      - gale mein dard
+  - synonym: cough
+    examples: |
+      - khansi
+  - synonym: joint pain
+    examples: |
+      - joron ka dard
+  - synonym: knee pain
+    examples: |
+      - ghutne mein dard
+  - synonym: vomiting
+    examples: |
+      - ulti
+  - synonym: dizzy
+    examples: |
+      - chakkar
+
+  - intent: describe_symptoms
+    examples: |
+      - mujhe [bukhar](symptom) hai
+      - kal se [sar dard](symptom) ho raha hai
+      - mera [gala kharab](symptom) hai
+      - [khansi](symptom) ruk nahi rahi
+      - [kamar mein dard](symptom) hai
+      - bachay ko [tez bukhar](symptom) hai
+      - [pait mein dard](symptom) aur [ulti](symptom)
+      - [ghutne mein dard](symptom) rehta hai
+      - [zukam](symptom) aur [khansi](symptom) dono hain
+      - [chakkar](symptom) aa rahe hain
+      - i have had a [stomach ache](symptom) since yesterday
+      - terrible [back pain](symptom) from lifting boxes
+      - my [back hurts](symptom) when I bend
+      - i think i have an [infection](symptom)
+      - caught the [flu](symptom) from my brother
+      - i really feel unwell today
+
+  # Words that were wrongly tagged as symptoms (back, through, hain, paas, acha,
+  # can, proceed), used here with another meaning.
+  - intent: goodbye
+    examples: |
+      - I'll be back tomorrow
+      - acha phir milte hain
+  - intent: deny
+    examples: |
+      - no, go back
+      - acha nahi, rehne dein
+  - intent: confirm
+    examples: |
+      - yes, go through with it
+      - you can proceed
+      - acha theek hai
+  - intent: check_appointment
+    examples: |
+      - did my booking go through
+      - can you read my appointments back to me
+      - meri kitni appointments hain
+  - intent: select_doctor
+    examples: |
+      - [Dr. Sara](doctor_name) ke paas jana hai
+      - I want to go back to [Dr. Kamran](doctor_name)
+  - intent: find_doctor
+    examples: |
+      - aap ke paas kaun se doctor hain
+      - [cardiologist](specialty) kaun hain
