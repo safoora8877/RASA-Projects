@@ -267,3 +267,12 @@ The full setup and run instructions of the voice project are in
 Never install packages into either venv without asking first. Do not install
 speech packages into `rasa_env` (version conflicts with Rasa's pinned numpy /
 TensorFlow).
+
+### Comparing rounds and doctor names
+
+```powershell
+# all rounds with the current intent labels -> results\round_2\comparison.json
+rasa_env\Scripts\python.exe scripts\compare_rounds.py round_0 round_1 round_2
+# after changing DOCTORS in actions/actions.py: lookup table and synonyms
+rasa_env\Scripts\python.exe scripts\make_doctor_data.py
+```

@@ -1,0 +1,2654 @@
+[
+ {
+  "text": "hi",
+  "fallback": true
+ },
+ {
+  "text": "good morning",
+  "fallback": false
+ },
+ {
+  "text": "aoa",
+  "fallback": true
+ },
+ {
+  "text": "salam",
+  "fallback": false
+ },
+ {
+  "text": "what's up",
+  "fallback": false
+ },
+ {
+  "text": "bye",
+  "fallback": false
+ },
+ {
+  "text": "see you",
+  "fallback": false
+ },
+ {
+  "text": "I need to see a doctor",
+  "fallback": false
+ },
+ {
+  "text": "help me book a consultation",
+  "fallback": true
+ },
+ {
+  "text": "I'd like to set up a visit",
+  "fallback": false
+ },
+ {
+  "text": "I have joint pain",
+  "fallback": false
+ },
+ {
+  "text": "I have acne",
+  "fallback": false
+ },
+ {
+  "text": "I feel dizzy all the time",
+  "fallback": false
+ },
+ {
+  "text": "I have knee pain",
+  "fallback": false
+ },
+ {
+  "text": "my knee pain won't go away",
+  "fallback": false
+ },
+ {
+  "text": "I feel awful",
+  "fallback": false
+ },
+ {
+  "text": "I'm feeling off today",
+  "fallback": false
+ },
+ {
+  "text": "book Dr. Hassan",
+  "fallback": false
+ },
+ {
+  "text": "Thursday 3pm works for me",
+  "fallback": false
+ },
+ {
+  "text": "Saturday at 2 pm",
+  "fallback": false
+ },
+ {
+  "text": "2:30 PM",
+  "fallback": false
+ },
+ {
+  "text": "3",
+  "fallback": false
+ },
+ {
+  "text": "I'll take the first one",
+  "fallback": false
+ },
+ {
+  "text": "the last one",
+  "fallback": false
+ },
+ {
+  "text": "the first one please",
+  "fallback": false
+ },
+ {
+  "text": "yep",
+  "fallback": false
+ },
+ {
+  "text": "yes book it",
+  "fallback": false
+ },
+ {
+  "text": "sure go ahead",
+  "fallback": false
+ },
+ {
+  "text": "don't book it",
+  "fallback": false
+ },
+ {
+  "text": "which doctors are available",
+  "fallback": false
+ },
+ {
+  "text": "who's on call",
+  "fallback": false
+ },
+ {
+  "text": "what times are free",
+  "fallback": false
+ },
+ {
+  "text": "great, thanks",
+  "fallback": false
+ },
+ {
+  "text": "what can you do",
+  "fallback": false
+ },
+ {
+  "text": "is this a real person",
+  "fallback": false
+ },
+ {
+  "text": "what's the meaning of life",
+  "fallback": true
+ },
+ {
+  "text": "can you order me pizza",
+  "fallback": false
+ },
+ {
+  "text": "play some music",
+  "fallback": false
+ },
+ {
+  "text": "please cancel my scheduled visit",
+  "fallback": false
+ },
+ {
+  "text": "\"APT-1\"",
+  "fallback": false
+ },
+ {
+  "text": "\"A1234\"",
+  "fallback": false
+ },
+ {
+  "text": "find a doctor",
+  "fallback": false
+ },
+ {
+  "text": "show me your doctors",
+  "fallback": false
+ },
+ {
+  "text": "I'm looking for a General Physician",
+  "fallback": false
+ },
+ {
+  "text": "do you have any Cardiologist available",
+  "fallback": false
+ },
+ {
+  "text": "ok Dr Bilal then",
+  "fallback": false
+ },
+ {
+  "text": "dr. aisha theek hain",
+  "fallback": false
+ },
+ {
+  "text": "looking for a mental health doctor",
+  "fallback": false
+ },
+ {
+  "text": "which family doctor can I see",
+  "fallback": false
+ },
+ {
+  "text": "10:30",
+  "fallback": false
+ },
+ {
+  "text": "sat 10am",
+  "fallback": false
+ },
+ {
+  "text": "budh ko dopahar mein",
+  "fallback": false
+ },
+ {
+  "text": "monday eleven am",
+  "fallback": false
+ },
+ {
+  "text": "tuesday two pm",
+  "fallback": false
+ },
+ {
+  "text": "ghutne mein dard rehta hai",
+  "fallback": false
+ },
+ {
+  "text": "i have had a stomach ache since yesterday",
+  "fallback": false
+ },
+ {
+  "text": "I'll be back tomorrow",
+  "fallback": false
+ },
+ {
+  "text": "acha nahi, rehne dein",
+  "fallback": false
+ },
+ {
+  "text": "acha theek hai",
+  "fallback": false
+ },
+ {
+  "text": "can you read my appointments back to me",
+  "fallback": false
+ },
+ {
+  "text": "a p t 6",
+  "fallback": false
+ },
+ {
+  "text": "P3054",
+  "fallback": false
+ },
+ {
+  "text": "many thanks",
+  "fallback": false
+ },
+ {
+  "text": "thanks doc",
+  "fallback": false
+ },
+ {
+  "text": "gtg",
+  "fallback": false
+ },
+ {
+  "text": "byee",
+  "fallback": false
+ },
+ {
+  "text": "bye for now",
+  "fallback": false
+ },
+ {
+  "text": "are you a machine or a person",
+  "fallback": false
+ },
+ {
+  "text": "did a computer write that",
+  "fallback": false
+ },
+ {
+  "text": "kya madad kar sakte ho",
+  "fallback": false
+ },
+ {
+  "text": "show me the menu",
+  "fallback": false
+ },
+ {
+  "text": "where can i park my car",
+  "fallback": false
+ },
+ {
+  "text": "bus kitne baje aati hai",
+  "fallback": false
+ },
+ {
+  "text": "is there a canteen in the hospital",
+  "fallback": false
+ },
+ {
+  "text": "recommend a good movie",
+  "fallback": false
+ },
+ {
+  "text": "Dr. Aisha schedule please",
+  "fallback": false
+ },
+ {
+  "text": "which days does Dr. Sara come in",
+  "fallback": false
+ },
+ {
+  "text": "is Dr. Hassan free on monday",
+  "fallback": false
+ },
+ {
+  "text": "how early can Dr. Ahmed see me",
+  "fallback": false
+ },
+ {
+  "text": "appt status pls",
+  "fallback": false
+ },
+ {
+  "text": "meri booking confirm hai ya nahi",
+  "fallback": false
+ },
+ {
+  "text": "please don't book it yet",
+  "fallback": false
+ },
+ {
+  "text": "actually I've changed my mind",
+  "fallback": false
+ },
+ {
+  "text": "no I don't want that",
+  "fallback": false
+ },
+ {
+  "text": "meri appointment cancel karni hai",
+  "fallback": false
+ },
+ {
+  "text": "doctors ki list dikhao",
+  "fallback": false
+ },
+ {
+  "text": "doosra wala",
+  "fallback": false
+ },
+ {
+  "text": "at ten on saturday",
+  "fallback": false
+ },
+ {
+  "text": "uhh",
+  "fallback": false
+ },
+ {
+  "text": "How do I know when a doctor is free, like doctor? Nida for example.",
+  "fallback": false
+ },
+ {
+  "text": "Excuse me, may I ask what sort of things you are able to help with?",
+  "fallback": false
+ },
+ {
+  "text": "so you're a program. what exactly are you capable of",
+  "fallback": false
+ },
+ {
+  "text": "Sorry, I'm not sure how this works. What am I supposed to type here?",
+  "fallback": false
+ },
+ {
+  "text": "hi, mujhe ek appointment book karwani hai please",
+  "fallback": false
+ },
+ {
+  "text": "ok whatever, I need an appointment for my acne",
+  "fallback": false
+ },
+ {
+  "text": "I need to book my son in, he has a red rash all over his back that came up this morning",
+  "fallback": false
+ },
+ {
+  "text": "I'd like to book a heart checkup",
+  "fallback": true
+ },
+ {
+  "text": "Okay I'm sure now, book Friday 2pm with doctor, Bilal.",
+  "fallback": false
+ },
+ {
+  "text": "are you chatgpt?",
+  "fallback": false
+ },
+ {
+  "text": "APT-30",
+  "fallback": false
+ },
+ {
+  "text": "Hello, I believe I made an appointment some time ago but I have forgotten the day.",
+  "fallback": false
+ },
+ {
+  "text": "meri apointment check krdo",
+  "fallback": false
+ },
+ {
+  "text": "Hi, I just want to make sure the booking for my son actually went through",
+  "fallback": false
+ },
+ {
+  "text": "Yes, please go ahead.",
+  "fallback": false
+ },
+ {
+  "text": "yes pls",
+  "fallback": false
+ },
+ {
+  "text": "kk",
+  "fallback": false
+ },
+ {
+  "text": "yes I think so, okay",
+  "fallback": false
+ },
+ {
+  "text": "do din se bukhar hai aur gala bhi kharab hai",
+  "fallback": false
+ },
+ {
+  "text": "depresion k liye",
+  "fallback": false
+ },
+ {
+  "text": "Hello, my son is 8 and he's had a high fever since last night, he's also complaining his stomach hurts.",
+  "fallback": false
+ },
+ {
+  "text": "it's a skin rash, very itchy, no fever",
+  "fallback": false
+ },
+ {
+  "text": "flu",
+  "fallback": false
+ },
+ {
+  "text": "I want to see a doctor for my cough, it's been a week",
+  "fallback": false
+ },
+ {
+  "text": "show me your cardiologists, if you even have any",
+  "fallback": false
+ },
+ {
+  "text": "Actually, sorry, I meant the cardiologists.",
+  "fallback": false
+ },
+ {
+  "text": "okay, I'll think about it, bye",
+  "fallback": false
+ },
+ {
+  "text": "And would you happen to know the bus timings to the hospital?",
+  "fallback": false
+ },
+ {
+  "text": "Dr. Hassan ke paas",
+  "fallback": false
+ },
+ {
+  "text": "Dr. Hassan",
+  "fallback": false
+ },
+ {
+  "text": "Dr. Hassan se milna hai, unka slot dikhayein",
+  "fallback": false
+ },
+ {
+  "text": "Dr. Sara",
+  "fallback": false
+ },
+ {
+  "text": "Dr. Hassan would be good for ammi",
+  "fallback": false
+ },
+ {
+  "text": "Let's do Dr. Bilal.",
+  "fallback": false
+ },
+ {
+  "text": "whoever is free first",
+  "fallback": false
+ },
+ {
+  "text": "the frist one",
+  "fallback": false
+ },
+ {
+  "text": "Which one is better, I'll just take the first.",
+  "fallback": false
+ },
+ {
+  "text": "monday 11",
+  "fallback": false
+ },
+ {
+  "text": "Monday at 9 please, the sooner the better",
+  "fallback": false
+ },
+ {
+  "text": "k thx",
+  "fallback": false
+ },
+ {
+  "text": "Never mind then. Thank you for your patience.",
+  "fallback": false
+ },
+ {
+  "text": "Thank you kindly, I shall ring my son and decide.",
+  "fallback": false
+ },
+ {
+  "text": "Okay, thank you, that helps.",
+  "fallback": false
+ },
+ {
+  "text": "thanks, sorry for the confusion",
+  "fallback": false
+ },
+ {
+  "text": "hey",
+  "fallback": false
+ },
+ {
+  "text": "good evening",
+  "fallback": false
+ },
+ {
+  "text": "that's all",
+  "fallback": false
+ },
+ {
+  "text": "thank you goodbye",
+  "fallback": false
+ },
+ {
+  "text": "alright, bye",
+  "fallback": false
+ },
+ {
+  "text": "have a good day",
+  "fallback": false
+ },
+ {
+  "text": "schedule an appointment for me",
+  "fallback": false
+ },
+ {
+  "text": "I need medical help",
+  "fallback": false
+ },
+ {
+  "text": "schedule me with Dr. Hassan",
+  "fallback": false
+ },
+ {
+  "text": "I have skin rash",
+  "fallback": false
+ },
+ {
+  "text": "I feel anxious",
+  "fallback": false
+ },
+ {
+  "text": "my knee hurts",
+  "fallback": false
+ },
+ {
+  "text": "I keep getting migraines",
+  "fallback": false
+ },
+ {
+  "text": "I have diabetes",
+  "fallback": false
+ },
+ {
+  "text": "I have a cough",
+  "fallback": false
+ },
+ {
+  "text": "I've had a cough for days",
+  "fallback": false
+ },
+ {
+  "text": "I can't see properly",
+  "fallback": false
+ },
+ {
+  "text": "I have a sore throat",
+  "fallback": false
+ },
+ {
+  "text": "I'm not feeling well",
+  "fallback": false
+ },
+ {
+  "text": "choose Dr. Bilal",
+  "fallback": false
+ },
+ {
+  "text": "can I see Dr. Hassan",
+  "fallback": false
+ },
+ {
+  "text": "Monday 10am works for me",
+  "fallback": false
+ },
+ {
+  "text": "Friday at 11am",
+  "fallback": false
+ },
+ {
+  "text": "let's do Monday at 10am",
+  "fallback": false
+ },
+ {
+  "text": "Monday 10:00am",
+  "fallback": false
+ },
+ {
+  "text": "Friday 9 am",
+  "fallback": false
+ },
+ {
+  "text": "10:00 AM please",
+  "fallback": false
+ },
+ {
+  "text": "2",
+  "fallback": false
+ },
+ {
+  "text": "4",
+  "fallback": false
+ },
+ {
+  "text": "number one",
+  "fallback": false
+ },
+ {
+  "text": "option 2",
+  "fallback": false
+ },
+ {
+  "text": "give me the second one",
+  "fallback": false
+ },
+ {
+  "text": "I'd like the third option",
+  "fallback": false
+ },
+ {
+  "text": "go ahead",
+  "fallback": false
+ },
+ {
+  "text": "that's correct",
+  "fallback": false
+ },
+ {
+  "text": "yeah",
+  "fallback": false
+ },
+ {
+  "text": "please proceed",
+  "fallback": false
+ },
+ {
+  "text": "I changed my mind",
+  "fallback": false
+ },
+ {
+  "text": "maybe later",
+  "fallback": false
+ },
+ {
+  "text": "no thanks not that one",
+  "fallback": false
+ },
+ {
+  "text": "what doctors do you have",
+  "fallback": false
+ },
+ {
+  "text": "when can I book",
+  "fallback": false
+ },
+ {
+  "text": "thank you so much",
+  "fallback": false
+ },
+ {
+  "text": "shukriya",
+  "fallback": false
+ },
+ {
+  "text": "how does this work",
+  "fallback": false
+ },
+ {
+  "text": "help",
+  "fallback": false
+ },
+ {
+  "text": "what do you do",
+  "fallback": false
+ },
+ {
+  "text": "what is this",
+  "fallback": false
+ },
+ {
+  "text": "are you a bot",
+  "fallback": false
+ },
+ {
+  "text": "tell me a joke",
+  "fallback": false
+ },
+ {
+  "text": "can you cancel my appointment with Dr. Ahmed",
+  "fallback": false
+ },
+ {
+  "text": "I won't be able to make it, please cancel",
+  "fallback": false
+ },
+ {
+  "text": "\"APT-23\"",
+  "fallback": false
+ },
+ {
+  "text": "look up my appointments for patient P4456",
+  "fallback": false
+ },
+ {
+  "text": "I want to see my upcoming appointments",
+  "fallback": false
+ },
+ {
+  "text": "check appointment status for patient P7788",
+  "fallback": false
+ },
+ {
+  "text": "I'm looking for a doctor",
+  "fallback": false
+ },
+ {
+  "text": "who is the best general physician available",
+  "fallback": false
+ },
+ {
+  "text": "I would prefer Dr. Kamran",
+  "fallback": false
+ },
+ {
+  "text": "doctor zara",
+  "fallback": false
+ },
+ {
+  "text": "do you have an orthopedic",
+  "fallback": false
+ },
+ {
+  "text": "who is your bone specialist",
+  "fallback": false
+ },
+ {
+  "text": "any general physicians working today",
+  "fallback": false
+ },
+ {
+  "text": "gp please",
+  "fallback": false
+ },
+ {
+  "text": "my father needs a heart doctor",
+  "fallback": false
+ },
+ {
+  "text": "I have dry skin around my elbows",
+  "fallback": false
+ },
+ {
+  "text": "my skin feels itchy all over",
+  "fallback": false
+ },
+ {
+  "text": "08/04/2027 9:30 am is good",
+  "fallback": false
+ },
+ {
+  "text": "thu 3:30 pm",
+  "fallback": false
+ },
+ {
+  "text": "wednesday half past two",
+  "fallback": false
+ },
+ {
+  "text": "I need an appointment on 18/01/2027",
+  "fallback": false
+ },
+ {
+  "text": "morning",
+  "fallback": false
+ },
+ {
+  "text": "good evening, anyone there",
+  "fallback": false
+ },
+ {
+  "text": "mera gala kharab hai",
+  "fallback": false
+ },
+ {
+  "text": "khansi ruk nahi rahi",
+  "fallback": false
+ },
+ {
+  "text": "terrible back pain from lifting boxes",
+  "fallback": false
+ },
+ {
+  "text": "yes, go through with it",
+  "fallback": false
+ },
+ {
+  "text": "did my booking go through",
+  "fallback": false
+ },
+ {
+  "text": "meri kitni appointments hain",
+  "fallback": false
+ },
+ {
+  "text": "I want to go back to Dr. Kamran",
+  "fallback": false
+ },
+ {
+  "text": "aap ke paas kaun se doctor hain",
+  "fallback": false
+ },
+ {
+  "text": "please cancel APT-17 for me",
+  "fallback": false
+ },
+ {
+  "text": "thx a lot",
+  "fallback": true
+ },
+ {
+  "text": "okay thats great thank you",
+  "fallback": false
+ },
+ {
+  "text": "see ya",
+  "fallback": false
+ },
+ {
+  "text": "am i chatting with a person",
+  "fallback": false
+ },
+ {
+  "text": "r u human",
+  "fallback": false
+ },
+ {
+  "text": "u a robot?",
+  "fallback": false
+ },
+ {
+  "text": "who am i talking to",
+  "fallback": false
+ },
+ {
+  "text": "wat can u do",
+  "fallback": false
+ },
+ {
+  "text": "parking kahan hai",
+  "fallback": false
+ },
+ {
+  "text": "can i order my medicines online",
+  "fallback": false
+ },
+ {
+  "text": "email me my lab report",
+  "fallback": false
+ },
+ {
+  "text": "translate this sentence for me",
+  "fallback": false
+ },
+ {
+  "text": "what time is Dr. Bilal free",
+  "fallback": false
+ },
+ {
+  "text": "when does zara see patients",
+  "fallback": false
+ },
+ {
+  "text": "available timings for Dr. Kamran",
+  "fallback": false
+ },
+ {
+  "text": "ahmed availability",
+  "fallback": false
+ },
+ {
+  "text": "zara meri booking dekh lein",
+  "fallback": false
+ },
+ {
+  "text": "do i have an apointment this week",
+  "fallback": false
+ },
+ {
+  "text": "no stop",
+  "fallback": false
+ },
+ {
+  "text": "rehne do",
+  "fallback": false
+ },
+ {
+  "text": "which doctors are in today",
+  "fallback": false
+ },
+ {
+  "text": "I want to schedule a visit with Dr. Sara",
+  "fallback": false
+ },
+ {
+  "text": "I'd rather have Dr. Nida",
+  "fallback": false
+ },
+ {
+  "text": "put me with Dr. Aisha",
+  "fallback": false
+ },
+ {
+  "text": "book it please",
+  "fallback": false
+ },
+ {
+  "text": "hmm",
+  "fallback": false
+ },
+ {
+  "text": "umm",
+  "fallback": false
+ },
+ {
+  "text": "asdfgh",
+  "fallback": true
+ },
+ {
+  "text": "When is Dr. Hassan available? Ammi prefers mornings.",
+  "fallback": false
+ },
+ {
+  "text": "mujhe doctor se time lena hai",
+  "fallback": false
+ },
+ {
+  "text": "i need to bok an apointment",
+  "fallback": false
+ },
+ {
+  "text": "Cancel appointment APT-8.",
+  "fallback": false
+ },
+ {
+  "text": "Mira appointment cancel Karna High, ID, APT 14.",
+  "fallback": false
+ },
+ {
+  "text": "yeah sure",
+  "fallback": false
+ },
+ {
+  "text": "Yes, yes, yes.",
+  "fallback": false
+ },
+ {
+  "text": "Acne Breakout again, Nida Doctor.",
+  "fallback": false
+ },
+ {
+  "text": "I've been feeling really anxious and can't sleep, is that a psychiatrist?",
+  "fallback": false
+ },
+ {
+  "text": "Ah yes, that is the one. Thank you, goodbye.",
+  "fallback": false
+ },
+ {
+  "text": "figures. bye",
+  "fallback": false
+ },
+ {
+  "text": "Hello, is this working?",
+  "fallback": true
+ },
+ {
+  "text": "what's the weather going to be like tomorrow",
+  "fallback": false
+ },
+ {
+  "text": "A lady doctor would be better for Emmy, Dr. Nida please.",
+  "fallback": false
+ },
+ {
+  "text": "Hassan plz",
+  "fallback": false
+ },
+ {
+  "text": "so like the last one",
+  "fallback": false
+ },
+ {
+  "text": "the first time is fine",
+  "fallback": false
+ },
+ {
+  "text": "Maybe number two.",
+  "fallback": false
+ },
+ {
+  "text": "Thursday at 10 Suits Us.",
+  "fallback": false
+ },
+ {
+  "text": "ok shukria",
+  "fallback": false
+ },
+ {
+  "text": "Thank you, really appreciate it.",
+  "fallback": false
+ },
+ {
+  "text": "fine. thanks",
+  "fallback": false
+ },
+ {
+  "text": "meherbani",
+  "fallback": true
+ },
+ {
+  "text": "hello",
+  "fallback": false
+ },
+ {
+  "text": "assalam alaikum",
+  "fallback": false
+ },
+ {
+  "text": "hello there",
+  "fallback": false
+ },
+ {
+  "text": "I'm done",
+  "fallback": false
+ },
+ {
+  "text": "can I schedule a visit",
+  "fallback": false
+ },
+ {
+  "text": "book me an appointment",
+  "fallback": false
+ },
+ {
+  "text": "I wanna see a doctor",
+  "fallback": false
+ },
+ {
+  "text": "set me up with Dr. Nida",
+  "fallback": false
+ },
+ {
+  "text": "I'm feeling very stressed",
+  "fallback": false
+ },
+ {
+  "text": "I have nausea",
+  "fallback": false
+ },
+ {
+  "text": "I don't feel well",
+  "fallback": false
+ },
+ {
+  "text": "I want Dr. Ahmed",
+  "fallback": false
+ },
+ {
+  "text": "Dr. Kamran please",
+  "fallback": false
+ },
+ {
+  "text": "select Dr. Zara",
+  "fallback": false
+ },
+ {
+  "text": "the morning slot",
+  "fallback": false
+ },
+ {
+  "text": "Thursday ten am",
+  "fallback": false
+ },
+ {
+  "text": "Wednesday at two",
+  "fallback": false
+ },
+ {
+  "text": "Tuesday 9:00am please",
+  "fallback": false
+ },
+ {
+  "text": "one",
+  "fallback": false
+ },
+ {
+  "text": "the second one",
+  "fallback": false
+ },
+ {
+  "text": "the third one",
+  "fallback": false
+ },
+ {
+  "text": "number 2",
+  "fallback": false
+ },
+ {
+  "text": "yes",
+  "fallback": false
+ },
+ {
+  "text": "stop",
+  "fallback": false
+ },
+ {
+  "text": "no thanks",
+  "fallback": false
+ },
+ {
+  "text": "nah",
+  "fallback": false
+ },
+ {
+  "text": "no not that one",
+  "fallback": false
+ },
+ {
+  "text": "free slots for Dr. Sara",
+  "fallback": false
+ },
+ {
+  "text": "thank you",
+  "fallback": false
+ },
+ {
+  "text": "appreciate it",
+  "fallback": false
+ },
+ {
+  "text": "am I talking to a robot",
+  "fallback": false
+ },
+ {
+  "text": "cancel my appointment",
+  "fallback": false
+ },
+ {
+  "text": "please cancel appointment A1234",
+  "fallback": false
+ },
+ {
+  "text": "cancel appointment 12345",
+  "fallback": false
+ },
+ {
+  "text": "\"P1001\"",
+  "fallback": false
+ },
+ {
+  "text": "\"P4456\"",
+  "fallback": false
+ },
+ {
+  "text": "which doctors do you have",
+  "fallback": false
+ },
+ {
+  "text": "search for a cardiologist",
+  "fallback": false
+ },
+ {
+  "text": "is there a heart specialist here",
+  "fallback": false
+ },
+ {
+  "text": "mujhe dil ka doctor dikhana hai",
+  "fallback": false
+ },
+ {
+  "text": "koi haddiyon ka doctor hai kya",
+  "fallback": true
+ },
+ {
+  "text": "jild ka doctor kaun hai",
+  "fallback": false
+ },
+ {
+  "text": "my heart keeps racing at night",
+  "fallback": false
+ },
+ {
+  "text": "my heart is pounding since this morning",
+  "fallback": false
+ },
+ {
+  "text": "my bones ache when it gets cold",
+  "fallback": false
+ },
+ {
+  "text": "there is a sharp pain in my bone below the elbow",
+  "fallback": false
+ },
+ {
+  "text": "14:15 works",
+  "fallback": false
+ },
+ {
+  "text": "fri afternoon",
+  "fallback": false
+ },
+ {
+  "text": "saturday evening",
+  "fallback": false
+ },
+ {
+  "text": "somvar subah das baje",
+  "fallback": false
+ },
+ {
+  "text": "jumerat subah",
+  "fallback": false
+ },
+ {
+  "text": "somvar ko appointment chahiye",
+  "fallback": false
+ },
+ {
+  "text": "subah bakhair",
+  "fallback": false
+ },
+ {
+  "text": "kal se sar dard ho raha hai",
+  "fallback": false
+ },
+ {
+  "text": "pait mein dard aur ulti",
+  "fallback": false
+ },
+ {
+  "text": "my back hurts when I bend",
+  "fallback": false
+ },
+ {
+  "text": "caught the flu from my brother",
+  "fallback": false
+ },
+ {
+  "text": "i really feel unwell today",
+  "fallback": false
+ },
+ {
+  "text": "Dr. Sara ke paas jana hai",
+  "fallback": false
+ },
+ {
+  "text": "appointments for P2210",
+  "fallback": false
+ },
+ {
+  "text": "bohat shukriya",
+  "fallback": false
+ },
+ {
+  "text": "ttyl",
+  "fallback": false
+ },
+ {
+  "text": "talk to you another time",
+  "fallback": true
+ },
+ {
+  "text": "bas itna hi tha",
+  "fallback": true
+ },
+ {
+  "text": "chalta hoon",
+  "fallback": false
+ },
+ {
+  "text": "is anyone real on the other side",
+  "fallback": false
+ },
+ {
+  "text": "you sound like a robot",
+  "fallback": false
+ },
+ {
+  "text": "what are you able to do",
+  "fallback": false
+ },
+ {
+  "text": "what can i ask you",
+  "fallback": false
+ },
+ {
+  "text": "i need help using this chat",
+  "fallback": false
+ },
+ {
+  "text": "which bus goes to the hospital",
+  "fallback": false
+ },
+ {
+  "text": "how much does an x-ray cost",
+  "fallback": false
+ },
+ {
+  "text": "what is the capital of france",
+  "fallback": false
+ },
+ {
+  "text": "what should i cook tonight",
+  "fallback": true
+ },
+ {
+  "text": "book me a flight to dubai",
+  "fallback": true
+ },
+ {
+  "text": "dr kamran kab available hain",
+  "fallback": false
+ },
+ {
+  "text": "koi khali slot hai",
+  "fallback": false
+ },
+ {
+  "text": "when am i supposed to come in",
+  "fallback": false
+ },
+ {
+  "text": "have I got anything booked",
+  "fallback": false
+ },
+ {
+  "text": "what day is my visit",
+  "fallback": true
+ },
+ {
+  "text": "remind me when my appointment is",
+  "fallback": false
+ },
+ {
+  "text": "wait, hold on a second",
+  "fallback": false
+ },
+ {
+  "text": "cancel karna hai",
+  "fallback": false
+ },
+ {
+  "text": "show the doctors",
+  "fallback": false
+ },
+ {
+  "text": "set up an appointment with Dr. Bilal for my mother",
+  "fallback": false
+ },
+ {
+  "text": "Dr. Hassan sounds good",
+  "fallback": false
+ },
+ {
+  "text": "give me Dr. Ahmed",
+  "fallback": false
+ },
+ {
+  "text": "haan book kar dein",
+  "fallback": false
+ },
+ {
+  "text": "perfect, book that one",
+  "fallback": false
+ },
+ {
+  "text": "option four",
+  "fallback": false
+ },
+ {
+  "text": "choice 3",
+  "fallback": false
+ },
+ {
+  "text": "the fourth one",
+  "fallback": false
+ },
+ {
+  "text": "hmm hmm",
+  "fallback": false
+ },
+ {
+  "text": "when's dr kamran free this week",
+  "fallback": false
+ },
+ {
+  "text": "Could you kindly tell me which days Dr. Nida is seeing patients?",
+  "fallback": false
+ },
+ {
+  "text": "Available time slots for doctor, Bilal.",
+  "fallback": false
+ },
+ {
+  "text": "what can you actually do then",
+  "fallback": false
+ },
+ {
+  "text": "aap kya kya kar sakte hain mere liye",
+  "fallback": false
+ },
+ {
+  "text": "Book Dr. Hassan on 12/02/2027 at 09:00.",
+  "fallback": false
+ },
+ {
+  "text": "I would like to schedule an appointment with Dr. Ahmed.",
+  "fallback": false
+ },
+ {
+  "text": "is there a human I can talk to instead of a machine",
+  "fallback": false
+ },
+ {
+  "text": "aap insaan hain ya machine?",
+  "fallback": false
+ },
+ {
+  "text": "Booking reference APT-10.",
+  "fallback": false
+ },
+ {
+  "text": "cancel APT-18 right now, the wait times are ridiculous",
+  "fallback": false
+ },
+ {
+  "text": "ji haan pakka",
+  "fallback": true
+ },
+ {
+  "text": "yes please confirm it quickly",
+  "fallback": false
+ },
+ {
+  "text": "Wait, will it be booked now? Okay, yes.",
+  "fallback": true
+ },
+ {
+  "text": "yes, that one, final answer",
+  "fallback": false
+ },
+ {
+  "text": "No wait, not yet.",
+  "fallback": false
+ },
+ {
+  "text": "my heart kind of races sometimes for no reason, like palpitations",
+  "fallback": false
+ },
+ {
+  "text": "How many times do I have to say it? I have a fever and a cough. Book me someone.",
+  "fallback": false
+ },
+ {
+  "text": "I keep feeling dizzy when I stand up, not sure what it is.",
+  "fallback": false
+ },
+ {
+  "text": "My teenage son has had terrible acne for months and nothing from the pharmacy works, so I'm wondering which skin specialists you have?",
+  "fallback": false
+ },
+ {
+  "text": "koi doctor btao",
+  "fallback": false
+ },
+ {
+  "text": "do u hav an orthopedc doctor",
+  "fallback": false
+ },
+ {
+  "text": "Show me the dermatologists.",
+  "fallback": false
+ },
+ {
+  "text": "allah hafiz",
+  "fallback": false
+ },
+ {
+  "text": "acha acha, khuda hafiz",
+  "fallback": false
+ },
+ {
+  "text": "can u help me with my assignment lol",
+  "fallback": false
+ },
+ {
+  "text": "Can you recommend a good gym near me?",
+  "fallback": false
+ },
+ {
+  "text": "do you guys sell medicines online",
+  "fallback": false
+ },
+ {
+  "text": "Dr. Nida would be good for any.",
+  "fallback": false
+ },
+ {
+  "text": "Please book him with Dr. Hassan",
+  "fallback": false
+ },
+ {
+  "text": "I'm a guest doctor, Nida.",
+  "fallback": false
+ },
+ {
+  "text": "Dr. Bilal",
+  "fallback": false
+ },
+ {
+  "text": "um the second one I guess",
+  "fallback": false
+ },
+ {
+  "text": "The earliest one, please.",
+  "fallback": false
+ },
+ {
+  "text": "Tuesday 9 baje theek hai",
+  "fallback": false
+ },
+ {
+  "text": "Lovely, thanks a bunch.",
+  "fallback": false
+ },
+ {
+  "text": "thanks yaar",
+  "fallback": false
+ },
+ {
+  "text": "Cool, thanks.",
+  "fallback": false
+ },
+ {
+  "text": "shukria",
+  "fallback": false
+ },
+ {
+  "text": "Oh okay, that's easier than I thought, thanks.",
+  "fallback": false
+ },
+ {
+  "text": "good afternoon",
+  "fallback": true
+ },
+ {
+  "text": "salaam",
+  "fallback": false
+ },
+ {
+  "text": "yo",
+  "fallback": true
+ },
+ {
+  "text": "gotta go",
+  "fallback": true
+ },
+ {
+  "text": "bye bye",
+  "fallback": false
+ },
+ {
+  "text": "I want to make an appointment",
+  "fallback": false
+ },
+ {
+  "text": "I need a doctor",
+  "fallback": false
+ },
+ {
+  "text": "I need to consult a doctor",
+  "fallback": false
+ },
+ {
+  "text": "can you get me a doctor's appointment",
+  "fallback": false
+ },
+ {
+  "text": "can I book Dr. Aisha for an appointment",
+  "fallback": false
+ },
+ {
+  "text": "I have chest pain",
+  "fallback": false
+ },
+ {
+  "text": "I'm suffering from fever",
+  "fallback": false
+ },
+ {
+  "text": "I have a headache",
+  "fallback": false
+ },
+ {
+  "text": "my back is hurting",
+  "fallback": false
+ },
+ {
+  "text": "I have high blood pressure",
+  "fallback": false
+ },
+ {
+  "text": "I have depression",
+  "fallback": false
+ },
+ {
+  "text": "I'm feeling dizzy",
+  "fallback": false
+ },
+ {
+  "text": "I have a runny nose",
+  "fallback": false
+ },
+ {
+  "text": "I'm sick",
+  "fallback": false
+ },
+ {
+  "text": "I feel sick",
+  "fallback": false
+ },
+ {
+  "text": "I don't feel good",
+  "fallback": false
+ },
+ {
+  "text": "I'm not okay",
+  "fallback": false
+ },
+ {
+  "text": "go with Dr. Sara",
+  "fallback": false
+ },
+ {
+  "text": "I'll go with Dr. Nida",
+  "fallback": false
+ },
+ {
+  "text": "let's go with Dr. Ahmed",
+  "fallback": false
+ },
+ {
+  "text": "doctor Nida",
+  "fallback": false
+ },
+ {
+  "text": "Monday at 10am",
+  "fallback": false
+ },
+ {
+  "text": "Wednesday 2pm",
+  "fallback": false
+ },
+ {
+  "text": "thursday 10 o'clock",
+  "fallback": false
+ },
+ {
+  "text": "1",
+  "fallback": false
+ },
+ {
+  "text": "two",
+  "fallback": false
+ },
+ {
+  "text": "number two",
+  "fallback": false
+ },
+ {
+  "text": "the 1st one",
+  "fallback": false
+ },
+ {
+  "text": "the 3rd one",
+  "fallback": false
+ },
+ {
+  "text": "number three please",
+  "fallback": false
+ },
+ {
+  "text": "six",
+  "fallback": true
+ },
+ {
+  "text": "book it",
+  "fallback": false
+ },
+ {
+  "text": "go for it",
+  "fallback": false
+ },
+ {
+  "text": "yeah go ahead",
+  "fallback": false
+ },
+ {
+  "text": "correct",
+  "fallback": false
+ },
+ {
+  "text": "no",
+  "fallback": false
+ },
+ {
+  "text": "hold on",
+  "fallback": false
+ },
+ {
+  "text": "list the doctors",
+  "fallback": false
+ },
+ {
+  "text": "what are my options",
+  "fallback": false
+ },
+ {
+  "text": "who won the match",
+  "fallback": false
+ },
+ {
+  "text": "\"APT-2\"",
+  "fallback": false
+ },
+ {
+  "text": "check my appointment",
+  "fallback": false
+ },
+ {
+  "text": "do I have any upcoming appointments",
+  "fallback": false
+ },
+ {
+  "text": "can you check my booking status",
+  "fallback": false
+ },
+ {
+  "text": "find me a doctor",
+  "fallback": false
+ },
+ {
+  "text": "find a doctor who specializes in orthopedics",
+  "fallback": false
+ },
+ {
+  "text": "are there any psychiatrists available",
+  "fallback": false
+ },
+ {
+  "text": "dr zara please",
+  "fallback": false
+ },
+ {
+  "text": "kamran is fine",
+  "fallback": false
+ },
+ {
+  "text": "14-02-2027 15:00",
+  "fallback": false
+ },
+ {
+  "text": "09:00 please",
+  "fallback": false
+ },
+ {
+  "text": "an afternoon time would suit me",
+  "fallback": false
+ },
+ {
+  "text": "mangal gyarah baje theek rahega",
+  "fallback": false
+ },
+ {
+  "text": "schedule an appointment with Dr. Sara for 22/02/2027 at 16:00",
+  "fallback": false
+ },
+ {
+  "text": "appointment with Dr. Aisha on thursday at 3pm",
+  "fallback": false
+ },
+ {
+  "text": "kamar mein dard hai",
+  "fallback": false
+ },
+ {
+  "text": "i think i have an infection",
+  "fallback": false
+ },
+ {
+  "text": "you can proceed",
+  "fallback": false
+ },
+ {
+  "text": "cardiologist kaun hain",
+  "fallback": false
+ },
+ {
+  "text": "cancel apt 21",
+  "fallback": false
+ },
+ {
+  "text": "apt-9 cancel kar dein",
+  "fallback": false
+ },
+ {
+  "text": "ty",
+  "fallback": false
+ },
+ {
+  "text": "jazakallah",
+  "fallback": false
+ },
+ {
+  "text": "thnx for helping me",
+  "fallback": false
+ },
+ {
+  "text": "i have to go now",
+  "fallback": false
+ },
+ {
+  "text": "good night",
+  "fallback": false
+ },
+ {
+  "text": "are you a real human",
+  "fallback": false
+ },
+ {
+  "text": "insaan se baat ho rahi hai kya",
+  "fallback": false
+ },
+ {
+  "text": "wait so you're not a person",
+  "fallback": false
+ },
+ {
+  "text": "tell me what you can do",
+  "fallback": false
+ },
+ {
+  "text": "ye kaise kaam karta hai",
+  "fallback": true
+ },
+ {
+  "text": "what kind of help do you give",
+  "fallback": false
+ },
+ {
+  "text": "aap kis kis cheez mein madad karte hain",
+  "fallback": false
+ },
+ {
+  "text": "i want my money back",
+  "fallback": false
+ },
+ {
+  "text": "what are the visiting hours",
+  "fallback": false
+ },
+ {
+  "text": "sing me a song",
+  "fallback": true
+ },
+ {
+  "text": "who is the richest man in the world",
+  "fallback": true
+ },
+ {
+  "text": "what times are open on Friday",
+  "fallback": false
+ },
+ {
+  "text": "Dr. Nida ka time kya hai",
+  "fallback": false
+ },
+ {
+  "text": "does Dr. Bilal work in the evening",
+  "fallback": false
+ },
+ {
+  "text": "whats my appt time",
+  "fallback": false
+ },
+ {
+  "text": "no, don't confirm",
+  "fallback": false
+ },
+ {
+  "text": "don't book that one",
+  "fallback": false
+ },
+ {
+  "text": "nah skip it",
+  "fallback": false
+ },
+ {
+  "text": "wrong one, no",
+  "fallback": false
+ },
+ {
+  "text": "please remove my booking",
+  "fallback": false
+ },
+ {
+  "text": "Dr. Kamran instead please",
+  "fallback": false
+ },
+ {
+  "text": "okay book it for me",
+  "fallback": false
+ },
+ {
+  "text": "number ten",
+  "fallback": false
+ },
+ {
+  "text": "er",
+  "fallback": true
+ },
+ {
+  "text": "uh um",
+  "fallback": false
+ },
+ {
+  "text": "qwerty",
+  "fallback": false
+ },
+ {
+  "text": "Hey so I was just wondering like what time's doctor, Aisha has opened.",
+  "fallback": true
+ },
+ {
+  "text": "hassan timings?",
+  "fallback": false
+ },
+ {
+  "text": "ok what can u do then",
+  "fallback": false
+ },
+ {
+  "text": "um hi so I want to like book something",
+  "fallback": false
+ },
+ {
+  "text": "r u a bot",
+  "fallback": false
+ },
+ {
+  "text": "Hey yum is this like a real person or?",
+  "fallback": false
+ },
+ {
+  "text": "I need to cancel my appointment, reference APT-29.",
+  "fallback": false
+ },
+ {
+  "text": "wait no, sorry. I already have one, I actually need to cancel it",
+  "fallback": false
+ },
+ {
+  "text": "whn is my appoinment",
+  "fallback": false
+ },
+ {
+  "text": "beta meri appointment kab hai zara dekh ke batao",
+  "fallback": false
+ },
+ {
+  "text": "haan confirm",
+  "fallback": false
+ },
+ {
+  "text": "chest mein pain hota hai jab main seedhiyan chadta hoon",
+  "fallback": false
+ },
+ {
+  "text": "Dermatologists, list, now.",
+  "fallback": false
+ },
+ {
+  "text": "dermatologst konsy hain",
+  "fallback": false
+ },
+ {
+  "text": "which heart specialists are there? ammi's ECG came back a little off",
+  "fallback": false
+ },
+ {
+  "text": "heart doctor",
+  "fallback": false
+ },
+ {
+  "text": "I don't really know which doctor I need",
+  "fallback": true
+ },
+ {
+  "text": "Okay done, bye.",
+  "fallback": false
+ },
+ {
+  "text": "Okay, I'll talk to her and come back.",
+  "fallback": false
+ },
+ {
+  "text": "Okay, I'll book one of them later today.",
+  "fallback": false
+ },
+ {
+  "text": "aslamualaikum",
+  "fallback": false
+ },
+ {
+  "text": "can you get me a refund for my last visit",
+  "fallback": false
+ },
+ {
+  "text": "Dr. Aisha available hain? unhi ko dikhana hai",
+  "fallback": false
+ },
+ {
+  "text": "Dr. Hassan, is he good with children?",
+  "fallback": false
+ },
+ {
+  "text": "um I guess Dr. Zara?",
+  "fallback": false
+ },
+ {
+  "text": "Any of them.",
+  "fallback": false
+ },
+ {
+  "text": "the earliest one, Tuesday 11:00am",
+  "fallback": false
+ },
+ {
+  "text": "Saturday at 2 then",
+  "fallback": false
+ },
+ {
+  "text": "Friday 2pm.",
+  "fallback": false
+ },
+ {
+  "text": "aight ty",
+  "fallback": true
+ },
+ {
+  "text": "ok fine, thanks",
+  "fallback": false
+ },
+ {
+  "text": "thnku",
+  "fallback": false
+ },
+ {
+  "text": "okay, thank you",
+  "fallback": false
+ },
+ {
+  "text": "thnks",
+  "fallback": false
+ },
+ {
+  "text": "Thank you, sorry for all the questions.",
+  "fallback": false
+ },
+ {
+  "text": "assalam o alaikum",
+  "fallback": false
+ },
+ {
+  "text": "hey there",
+  "fallback": false
+ },
+ {
+  "text": "thanks bye",
+  "fallback": false
+ },
+ {
+  "text": "see you later",
+  "fallback": false
+ },
+ {
+  "text": "I want to book an appointment",
+  "fallback": false
+ },
+ {
+  "text": "I want an appointment with Dr. Kamran",
+  "fallback": false
+ },
+ {
+  "text": "I have shortness of breath",
+  "fallback": false
+ },
+ {
+  "text": "I have blurred vision",
+  "fallback": false
+ },
+ {
+  "text": "I have diarrhea",
+  "fallback": false
+ },
+ {
+  "text": "something's wrong with me",
+  "fallback": false
+ },
+ {
+  "text": "I prefer Dr. Aisha",
+  "fallback": false
+ },
+ {
+  "text": "I'll take doctor Ahmed",
+  "fallback": false
+ },
+ {
+  "text": "Friday morning",
+  "fallback": false
+ },
+ {
+  "text": "how about Wednesday",
+  "fallback": false
+ },
+ {
+  "text": "Monday 10:00 AM",
+  "fallback": false
+ },
+ {
+  "text": "three",
+  "fallback": false
+ },
+ {
+  "text": "first please",
+  "fallback": false
+ },
+ {
+  "text": "second please",
+  "fallback": false
+ },
+ {
+  "text": "number 1",
+  "fallback": false
+ },
+ {
+  "text": "the 2nd one",
+  "fallback": false
+ },
+ {
+  "text": "seven",
+  "fallback": false
+ },
+ {
+  "text": "sure",
+  "fallback": false
+ },
+ {
+  "text": "confirm",
+  "fallback": false
+ },
+ {
+  "text": "ok",
+  "fallback": false
+ },
+ {
+  "text": "haan",
+  "fallback": false
+ },
+ {
+  "text": "definitely",
+  "fallback": false
+ },
+ {
+  "text": "that works for me",
+  "fallback": false
+ },
+ {
+  "text": "that's right",
+  "fallback": false
+ },
+ {
+  "text": "nope",
+  "fallback": false
+ },
+ {
+  "text": "not that one",
+  "fallback": false
+ },
+ {
+  "text": "no cancel that",
+  "fallback": false
+ },
+ {
+  "text": "who can I see",
+  "fallback": true
+ },
+ {
+  "text": "show me available doctors",
+  "fallback": false
+ },
+ {
+  "text": "show me the doctors list",
+  "fallback": false
+ },
+ {
+  "text": "can I get a list of doctors",
+  "fallback": false
+ },
+ {
+  "text": "when is Dr. Ahmed available",
+  "fallback": false
+ },
+ {
+  "text": "show me Dr. Hassan's availability",
+  "fallback": false
+ },
+ {
+  "text": "what times does Dr. Ahmed have",
+  "fallback": false
+ },
+ {
+  "text": "thanks for your help",
+  "fallback": false
+ },
+ {
+  "text": "what can you help with",
+  "fallback": false
+ },
+ {
+  "text": "can you help me",
+  "fallback": false
+ },
+ {
+  "text": "are you human",
+  "fallback": false
+ },
+ {
+  "text": "who is the president",
+  "fallback": false
+ },
+ {
+  "text": "cancel booking B5567",
+  "fallback": false
+ },
+ {
+  "text": "remove my appointment",
+  "fallback": false
+ },
+ {
+  "text": "show my appointments",
+  "fallback": false
+ },
+ {
+  "text": "my patient ID is P1002, check my appointments",
+  "fallback": false
+ },
+ {
+  "text": "\"P1002\"",
+  "fallback": false
+ },
+ {
+  "text": "find me a Cardiologist",
+  "fallback": false
+ },
+ {
+  "text": "I need a Dermatologist",
+  "fallback": false
+ },
+ {
+  "text": "find doctor",
+  "fallback": false
+ },
+ {
+  "text": "I need to see a dermatologist",
+  "fallback": false
+ },
+ {
+  "text": "mujhe Dr. Zara chahiye",
+  "fallback": false
+ },
+ {
+  "text": "Dr. Bilal it is",
+  "fallback": false
+ },
+ {
+  "text": "the one called Dr. Aisha",
+  "fallback": false
+ },
+ {
+  "text": "skin specialist chahiye",
+  "fallback": false
+ },
+ {
+  "text": "I get heart burn after dinner",
+  "fallback": false
+ },
+ {
+  "text": "my skin is peeling",
+  "fallback": false
+ },
+ {
+  "text": "25/01/2027 at 10:30",
+  "fallback": false
+ },
+ {
+  "text": "03/03/2027 please",
+  "fallback": false
+ },
+ {
+  "text": "mon at 9",
+  "fallback": false
+ },
+ {
+  "text": "jumma ko do baje",
+  "fallback": false
+ },
+ {
+  "text": "10 o'clock on tuesday",
+  "fallback": false
+ },
+ {
+  "text": "book an appointment for Tuesday morning",
+  "fallback": false
+ },
+ {
+  "text": "can I book a visit for sat at 11:00",
+  "fallback": false
+ },
+ {
+  "text": "good morning doctor sahab",
+  "fallback": false
+ },
+ {
+  "text": "mujhe bukhar hai",
+  "fallback": false
+ },
+ {
+  "text": "bachay ko tez bukhar hai",
+  "fallback": true
+ },
+ {
+  "text": "zukam aur khansi dono hain",
+  "fallback": false
+ },
+ {
+  "text": "chakkar aa rahe hain",
+  "fallback": false
+ },
+ {
+  "text": "acha phir milte hain",
+  "fallback": false
+ },
+ {
+  "text": "no, go back",
+  "fallback": false
+ },
+ {
+  "text": "the booking ID is APT45",
+  "fallback": false
+ },
+ {
+  "text": "my patient id is P1001",
+  "fallback": false
+ },
+ {
+  "text": "tysm",
+  "fallback": false
+ },
+ {
+  "text": "thanks that was useful",
+  "fallback": false
+ },
+ {
+  "text": "k bye",
+  "fallback": false
+ },
+ {
+  "text": "is this an ai",
+  "fallback": false
+ },
+ {
+  "text": "are u real",
+  "fallback": false
+ },
+ {
+  "text": "bot ho kya",
+  "fallback": false
+ },
+ {
+  "text": "kya aap robot hain",
+  "fallback": false
+ },
+ {
+  "text": "what services do you offer",
+  "fallback": false
+ },
+ {
+  "text": "how can you help",
+  "fallback": false
+ },
+ {
+  "text": "how do i use this",
+  "fallback": false
+ },
+ {
+  "text": "how do i get a refund for my bill",
+  "fallback": false
+ },
+ {
+  "text": "do you accept health insurance",
+  "fallback": false
+ },
+ {
+  "text": "are you hiring nurses",
+  "fallback": true
+ },
+ {
+  "text": "aaj mausam kaisa hai",
+  "fallback": false
+ },
+ {
+  "text": "does Dr. Zara have any openings",
+  "fallback": false
+ },
+ {
+  "text": "show me the free slots",
+  "fallback": false
+ },
+ {
+  "text": "ji nahi",
+  "fallback": false
+ },
+ {
+  "text": "no leave it",
+  "fallback": false
+ },
+ {
+  "text": "make an appointment with Dr. Zara",
+  "fallback": false
+ },
+ {
+  "text": "Dr. Kamran ke saath appointment book karein",
+  "fallback": false
+ },
+ {
+  "text": "I need an appointment with doctor Nida",
+  "fallback": false
+ },
+ {
+  "text": "thursday at eleven",
+  "fallback": false
+ },
+ {
+  "text": "hmmmm",
+  "fallback": false
+ },
+ {
+  "text": "blah blah blah",
+  "fallback": false
+ },
+ {
+  "text": "Okay, so what can you like help me with?",
+  "fallback": true
+ },
+ {
+  "text": "Can I make an appointment here or do I have to call?",
+  "fallback": false
+ },
+ {
+  "text": "I need to cancel a booking.",
+  "fallback": false
+ },
+ {
+  "text": "cancel booking",
+  "fallback": false
+ },
+ {
+  "text": "the ID is APT-38",
+  "fallback": false
+ },
+ {
+  "text": "Show my scheduled appointments.",
+  "fallback": true
+ },
+ {
+  "text": "Mirror next appointment cab high, Zara check Caro.",
+  "fallback": false
+ },
+ {
+  "text": "Yes, please confirm.",
+  "fallback": false
+ },
+ {
+  "text": "BACK PAIN. NEED DOCTOR TODAY.",
+  "fallback": false
+ },
+ {
+  "text": "I'm not feeling well, I have a fever",
+  "fallback": false
+ },
+ {
+  "text": "Assalam Oalaikum, I'm booking for my mother, she's diabetic, and her sugar has been all over the place.",
+  "fallback": false
+ },
+ {
+  "text": "i have a skin rsh on my arms its itchy",
+  "fallback": false
+ },
+ {
+  "text": "I get really anxious and I can't sleep at night",
+  "fallback": false
+ },
+ {
+  "text": "Okay then which bone doctor do you have? I hurt my shoulder at the gym.",
+  "fallback": false
+ },
+ {
+  "text": "Do you have a skin doctor who sees kids?",
+  "fallback": false
+ },
+ {
+  "text": "Okay cool, I'll like come back later to book.",
+  "fallback": false
+ },
+ {
+  "text": "alright, see you",
+  "fallback": false
+ },
+ {
+  "text": "ok thx bye",
+  "fallback": false
+ },
+ {
+  "text": "hii",
+  "fallback": false
+ },
+ {
+  "text": "who won the cricket match yesterday?",
+  "fallback": false
+ },
+ {
+  "text": "how much is the parking fee at your hospital",
+  "fallback": false
+ },
+ {
+  "text": "just give me Kamran",
+  "fallback": false
+ },
+ {
+  "text": "nida",
+  "fallback": false
+ },
+ {
+  "text": "Dr. Hassan please",
+  "fallback": false
+ },
+ {
+  "text": "let's do Dr. Nida",
+  "fallback": false
+ },
+ {
+  "text": "hmm actually no, can I switch to Dr. Nida instead?",
+  "fallback": false
+ },
+ {
+  "text": "pehla wala",
+  "fallback": true
+ },
+ {
+  "text": "First",
+  "fallback": false
+ },
+ {
+  "text": "earliest. Tuesday 2pm",
+  "fallback": false
+ },
+ {
+  "text": "Okay, cool, thanks.",
+  "fallback": false
+ },
+ {
+  "text": "Call call, thanks.",
+  "fallback": false
+ },
+ {
+  "text": "Jasek Allah, thank you.",
+  "fallback": false
+ },
+ {
+  "text": "oh good, thank you so much",
+  "fallback": false
+ },
+ {
+  "text": "Thank you for your assistance.",
+  "fallback": false
+ }
+]

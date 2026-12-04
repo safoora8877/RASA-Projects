@@ -1,0 +1,141 @@
+[
+  {
+    "text": "Got to cancel my APT exams clash.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "appointment_id",
+        "start": 17,
+        "end": 20,
+        "confidence_entity": 0.8382560014724731,
+        "value": "APT",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "symptom",
+        "start": 27,
+        "end": 32,
+        "confidence_entity": 0.992000937461853,
+        "value": "clash",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Let's see if you can actually do anything cancel APT 31.",
+    "entities": [
+      {
+        "start": 49,
+        "end": 55,
+        "value": "APT 31",
+        "entity": "appointment_id"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_id",
+        "start": 49,
+        "end": 52,
+        "confidence_entity": 0.9722483158111572,
+        "value": "APT",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "My knees have been aching terribly for a few weeks now and the stairs are getting very hard for me.",
+    "entities": [
+      {
+        "start": 3,
+        "end": 25,
+        "value": "knees have been aching",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "Nafsiati Massail Key Liai Psychiatrist",
+    "entities": [
+      {
+        "start": 26,
+        "end": 38,
+        "value": "Psychiatrist",
+        "entity": "specialty"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 9,
+        "end": 16,
+        "confidence_entity": 0.9610327482223511,
+        "value": "Massail",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "specialty",
+        "start": 26,
+        "end": 38,
+        "confidence_entity": 0.996978759765625,
+        "value": "Psychiatrist",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Thursday at 11 in the morning would be lovely.",
+    "entities": [
+      {
+        "start": 0,
+        "end": 8,
+        "value": "Thursday",
+        "entity": "appointment_date"
+      },
+      {
+        "start": 12,
+        "end": 29,
+        "value": "11 in the morning",
+        "entity": "appointment_time"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_date",
+        "start": 0,
+        "end": 8,
+        "confidence_entity": 0.9998010993003845,
+        "value": "Thursday",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 12,
+        "end": 14,
+        "confidence_entity": 0.8156260848045349,
+        "value": "11",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 22,
+        "end": 29,
+        "confidence_entity": 0.9988998174667358,
+        "value": "morning",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  }
+]
