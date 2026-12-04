@@ -34,6 +34,7 @@ nlu:
   - synonym: Dr. Ahmed
     examples: |
       - ahmed
+      - dr. ahmed
       - dr ahmed
       - doctor ahmed
       - dr.ahmed
@@ -41,6 +42,7 @@ nlu:
   - synonym: Dr. Aisha
     examples: |
       - aisha
+      - dr. aisha
       - dr aisha
       - doctor aisha
       - dr.aisha
@@ -48,6 +50,7 @@ nlu:
   - synonym: Dr. Sara
     examples: |
       - sara
+      - dr. sara
       - dr sara
       - doctor sara
       - dr.sara
@@ -55,6 +58,7 @@ nlu:
   - synonym: Dr. Bilal
     examples: |
       - bilal
+      - dr. bilal
       - dr bilal
       - doctor bilal
       - dr.bilal
@@ -62,6 +66,7 @@ nlu:
   - synonym: Dr. Hassan
     examples: |
       - hassan
+      - dr. hassan
       - dr hassan
       - doctor hassan
       - dr.hassan
@@ -69,6 +74,7 @@ nlu:
   - synonym: Dr. Nida
     examples: |
       - nida
+      - dr. nida
       - dr nida
       - doctor nida
       - dr.nida
@@ -76,6 +82,7 @@ nlu:
   - synonym: Dr. Kamran
     examples: |
       - kamran
+      - dr. kamran
       - dr kamran
       - doctor kamran
       - dr.kamran
@@ -83,6 +90,7 @@ nlu:
   - synonym: Dr. Zara
     examples: |
       - zara
+      - dr. zara
       - dr zara
       - doctor zara
       - dr.zara

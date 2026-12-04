@@ -116,7 +116,7 @@ nlu:
       - koi doctor btao
       - which [heart specialists](specialty) are there? ammi's ECG came back a little off
       - Do you have a [skin doctor](specialty) who sees kids?
-      - [heart](specialty) doctor
+      - [heart doctor](specialty)
       - show me your [cardiologists](specialty), if you even have any
       - do u hav an [orthopedc](specialty) doctor
       - I don't really know which doctor I need

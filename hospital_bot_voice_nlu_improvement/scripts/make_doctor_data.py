@@ -35,7 +35,7 @@ def main():
     lines += [f"      - {name}" for name in names.values()]
     for doctor, name in names.items():
         lines += ["", f"  - synonym: {doctor}", "    examples: |"]
-        for form in (name, f"dr {name}", f"doctor {name}", f"dr.{name}"):
+        for form in (name, f"dr. {name}", f"dr {name}", f"doctor {name}", f"dr.{name}"):
             lines.append(f"      - {form.lower()}")
     OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"Wrote {OUT.relative_to(ROOT)}: {len(doctors)} doctors")

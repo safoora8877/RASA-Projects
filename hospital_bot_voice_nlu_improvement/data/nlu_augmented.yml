@@ -21,3 +21,94 @@ nlu:
       - doctor [zara](doctor_name)
       - [Dr. Bilal](doctor_name) it is
       - the one called [Dr. Aisha](doctor_name)
+
+  # ── Specialties ──
+  # Synonyms map to the keys of DOCTORS in actions/actions.py. A bare "heart",
+  # "skin" or "bone" counts as a specialty only as an answer to "which specialty?"
+  # or in "heart doctor"; inside a symptom ("my heart keeps racing") it does not.
+  - synonym: Cardiologist
+    examples: |
+      - cardiologist
+      - cardiologists
+      - cardiology
+      - heart
+      - heart doctor
+      - heart doctors
+      - heart specialist
+      - heart specialists
+      - dil ka doctor
+      - dil ke doctor
+      - cardiologst
+
+  - synonym: Dermatologist
+    examples: |
+      - dermatologist
+      - dermatologists
+      - dermatology
+      - skin
+      - skin doctor
+      - skin doctors
+      - skin specialist
+      - skin specialists
+      - jild ka doctor
+      - jild ke doctor
+      - dermatologst
+
+  - synonym: Orthopedic
+    examples: |
+      - orthopedic
+      - orthopedics
+      - orthopaedic
+      - orthopedist
+      - orthopedc
+      - ortho
+      - bone
+      - bone doctor
+      - bone doctors
+      - bone specialist
+      - bone specialists
+      - haddi ka doctor
+      - haddiyon ka doctor
+      - haddiyon ke doctor
+
+  - synonym: Psychiatrist
+    examples: |
+      - psychiatrist
+      - psychiatrists
+      - psychiatry
+      - mental health doctor
+      - mental health specialist
+
+  - synonym: General Physician
+    examples: |
+      - general physician
+      - general physicians
+      - general doctor
+      - family doctor
+      - gp
+
+  - intent: find_doctor
+    examples: |
+      - is there a [heart specialist](specialty) here
+      - mujhe [dil ka doctor](specialty) dikhana hai
+      - [skin specialist](specialty) chahiye
+      - koi [haddiyon ka doctor](specialty) hai kya
+      - do you have an [orthopedic](specialty)
+      - [jild ka doctor](specialty) kaun hai
+      - who is your [bone specialist](specialty)
+      - any [general physicians](specialty) working today
+      - [gp](specialty) please
+      - my father needs a [heart doctor](specialty)
+      - looking for a [mental health doctor](specialty)
+      - which [family doctor](specialty) can I see
+
+  - intent: describe_symptoms
+    examples: |
+      - my [heart keeps racing](symptom) at night
+      - my [heart is pounding](symptom) since this morning
+      - I get [heart burn](symptom) after dinner
+      - my [skin is peeling](symptom)
+      - I have [dry skin](symptom) around my elbows
+      - my [skin feels itchy](symptom) all over
+      - my [bones ache](symptom) when it gets cold
+      - there is a sharp [pain in my bone](symptom) below the elbow
