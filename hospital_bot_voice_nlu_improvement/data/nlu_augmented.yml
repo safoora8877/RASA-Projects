@@ -330,3 +330,27 @@ nlu:
     examples: |
       - aap ke paas kaun se doctor hain
       - [cardiologist](specialty) kaun hain
+
+  # ── IDs ──
+  # Same forms as normalize_appointment_id in actions/actions.py: "APT-3",
+  # "APT3", "apt 3", "a p t 3". Patient IDs: "P1001".
+  - regex: appointment_id
+    examples: |
+      - \ba\.?\s?p\.?\s?t\.?[\s-]*\d+\b
+  - regex: patient_id
+    examples: |
+      - \bp\d{4}\b
+
+  - intent: cancel_appointment
+    examples: |
+      - cancel [apt 21](appointment_id)
+      - please cancel [APT-17](appointment_id) for me
+      - the booking ID is [APT45](appointment_id)
+      - [apt-9](appointment_id) cancel kar dein
+      - [a p t 6](appointment_id)
+
+  - intent: check_appointment
+    examples: |
+      - my patient id is [P1001](patient_id)
+      - appointments for [P2210](patient_id)
+      - [P3054](patient_id)
