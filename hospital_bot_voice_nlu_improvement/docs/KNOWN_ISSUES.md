@@ -3,10 +3,11 @@
 Found while building and running the **simulated-user** test
 (`scripts/simulate_users.py`, `sim/`). These are **not fixed on purpose**:
 round 0 records the bot as it is, so later rounds can show the effect of each
-fix. Every issue has a detector in `scripts/simulate_users.py`
-(`detect_issues`), so each simulation run counts it again; the counts are in
+fix. KI-1 to KI-7 have a detector in `scripts/simulate_users.py`
+(`detect_issues`), so each simulation run counts them again; the counts are in
 that run's `stats.json` (`known_issues`) and `SUMMARY.md`, the individual
-cases in `known_issues.json`.
+cases in `known_issues.json`. KI-8 to KI-10 were found while reviewing the
+round 0 turns and have no detector; they were counted by hand in `turns.jsonl`.
 
 Counts below: `results/simulation/round_0_model/` (model
 `20261203-164258-atomic-bandwidth`, 81 simulated scenarios, 28 of them
@@ -21,6 +22,9 @@ spoken). Simulated users only; no real users took part.
 | KI-5 | Spoken name transcribed wrongly | speech recognition | medium | 10 (0 / 10) | 10 |
 | KI-6 | Whole sentence stored as the patient name | action logic (form slot filling) | medium | 1 (1 / 0) | 1 |
 | KI-7 | Choice by position ("the frist one", "the earliest one") not understood | action logic (option parsing) | low | 2 (1 / 1) | 2 |
+| KI-8 | Spoken Roman Urdu is not transcribed | speech recognition | medium | at least 24 (0 / 24) | 8 |
+| KI-9 | Misheard name matches a different real doctor (Zara -> Sara) | speech recognition + action logic | **high** | 6 (0 / 6) | 2 |
+| KI-10 | Spoken dates and times not normalised in forms | action logic (form validation) | medium | 6 (0 / 6) | 2 |
 
 Spoken results vary between runs (speech synthesis and recognition differ
 slightly each time), so the voice counts can change on a rerun of the same
@@ -131,3 +135,45 @@ the day and time directly."
 
 **Category.** Action logic (option parsing in `action_handle_selection`).
 Low: the user can recover by typing the number.
+
+## KI-8 Spoken Roman Urdu is not transcribed (medium)
+
+**What happens.** The speech service uses Whisper `base.en`, an English-only
+model. It turns spoken Roman Urdu into English-looking nonsense, so the bot
+cannot recover the intent.
+
+**Example.** `bilal_urdu_4`: "meri appointment khatam kar dein, nahi aa sakta"
+-> "Mary appointment, Katam Kar-Dain, Naha Asakta."
+
+**Count.** The 24 Roman Urdu turns listed as `test_only` in
+[`results/round_1/review_summary.md`](../results/round_1/review_summary.md).
+Partly readable transcripts are not counted.
+
+**Category.** Speech recognition.
+
+## KI-9 Misheard name matches a different real doctor (high)
+
+**What happens.** "Dr. Zara" (Psychiatrist) is transcribed as "Dr. Sara", who
+is also a real doctor (Dermatologist). Checking the name against the doctor
+list, the fix suggested for KI-1, does not catch this.
+
+**Example.** `hira_rambler_1`: the user asked for Dr. Zara and the bot
+confirmed the booking with `Doctor: Sara`. In `nadia_formal_3` the name was
+misheard five times, but nothing was booked.
+
+**Why high.** The patient is booked with the wrong doctor, in the wrong
+specialty, and the confirmation looks normal.
+
+**Category.** Speech recognition and action logic (a spoken doctor name is not
+confirmed with its specialty before booking).
+
+## KI-10 Spoken dates and times not normalised in forms (medium)
+
+**What happens.** Spoken dates and times reach the form in a shape it does
+not accept, so the slot stays empty and the bot asks again.
+
+**Examples.** `bilal_urdu_4`: "10:30" -> "1030" -> "I didn't recognize that
+time."; "14/01/2027" -> "14 slash 0 1 slash 2027" -> "That date doesn't look
+right".
+
+**Category.** Action logic (form validation).

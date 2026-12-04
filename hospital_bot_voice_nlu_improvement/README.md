@@ -264,6 +264,22 @@ is in its `SUMMARY.md`.
 | Round | Change | CV accuracy | CV macro F1 | CV weighted F1 | CV fallback rate | CV entity micro F1 | Test accuracy | Test macro F1 | Test weighted F1 | Test fallback rate | Test entity micro F1 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | [round_0](results/round_0/SUMMARY.md) | Baseline (voice bot as shipped, `random_seed: 42` added) | 0.710 | 0.630 | 0.705 | 0.163 | 0.763 | 0.714 | 0.598 | 0.683 | 0.079 | 0.806 |
+| [round_1](results/round_1/SUMMARY.md) | 176 training sentences from simulated users | 0.772 | 0.733 | 0.770 | 0.082 | 0.845 | 0.746 | 0.658 | 0.746 | 0.048 | 0.806 |
+
+The CV columns are measured on different sentences, because round_1 also
+tests the new ones. On the 245 original sentences that both rounds tested, CV
+accuracy rose from 0.710 to 0.804.
+
+**Simulated-user test sets** (never trained on; made in round 1, and round 0 was
+scored on them afterwards):
+
+| Round | Typed: accuracy | Typed: macro F1 | Typed: entity F1 | Typed: fallback rate | Voice: accuracy | Voice: macro F1 | Voice: entity F1 | Voice: fallback rate |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| round_0 | 0.667 | 0.597 | 0.769 | 0.152 | 0.593 | 0.527 | 0.377 | 0.148 |
+| round_1 | 0.758 | 0.721 | 0.833 | 0.030 | 0.630 | 0.569 | 0.667 | 0.093 |
+
+The typed set has 33 sentences and the voice set 54; 29 of the voice
+transcripts are unreadable or have a misheard doctor's name.
 
 ## 8. User feedback collection
 
@@ -317,8 +333,7 @@ specialty picker never get them.
 ## 9. Simulated users (instead of a user study)
 
 There is **no study with real users** in this project. Usage and feedback data
-come from **simulated users** plus a small developer-testing session by the
-owner, and every file says which is which.
+come from **simulated users**, and every file says so.
 
 - `sim/personas.yml`: 20 invented personas (English, Roman Urdu,
   code-switching, typos, very short messages, chatty, elderly/polite,
@@ -358,3 +373,15 @@ fixed yet, so later rounds can show what each fix changes. The same scenarios
 can be rerun against any later model with
 `scripts/simulate_users.py --results-dir results/simulation/<model>`.
 
+## 10. Data sources
+
+- **Original data:** the hand-written examples in `data/nlu.yml` and
+  `eval/test_nlu.yml`.
+- **Simulated users:** invented personas with scripted ground-truth labels,
+  automatic 👍/👎, and spoken turns made with text-to-speech and speech
+  recognition (section 9). Training: `data/nlu_simulated.yml`; test:
+  `eval/sim_test.yml` and `eval/voice_test.yml`.
+- **Label review of the simulated turns:** rule-based verdicts from explicit
+  written criteria, without a manual spot-check. Criteria and counts:
+  [`results/round_1/review_summary.md`](results/round_1/review_summary.md).
+- **No external real-user study was run.**

@@ -219,8 +219,20 @@ rasa_env\Scripts\python.exe scripts\evaluate.py round_0
 rasa_env\Scripts\python.exe scripts\evaluate.py round_1 --config path\to\config.yml
 ```
 
-The script refuses to overwrite an existing `results\<round>\` folder unless
-`--force` is given.
+The script refuses to overwrite existing results in `results\<round>\` unless
+`--force` is given. It also tests on `eval/sim_test.yml` and
+`eval/voice_test.yml`.
+
+```powershell
+# score an old round on test sets that were added later
+rasa_env\Scripts\python.exe scripts\evaluate.py round_0 --add-sets-from 1649dde
+
+# simulated turns -> review CSV -> rule-based verdicts -> training and test data
+rasa_env\Scripts\python.exe scripts\export_for_review.py
+rasa_env\Scripts\python.exe scripts\fill_review.py
+rasa_env\Scripts\python.exe scripts\import_reviewed.py --dry-run
+rasa_env\Scripts\python.exe scripts\import_reviewed.py
+```
 
 ## Unit tests
 

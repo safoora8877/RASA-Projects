@@ -1,0 +1,90 @@
+[
+  {
+    "text": "Am I chatting with an actual person right now or is this automated?",
+    "intent": "bot_challenge",
+    "intent_prediction": {
+      "name": "describe_symptoms",
+      "confidence": 0.3907094895839691
+    }
+  },
+  {
+    "text": "I won't be able to make my dermatology visit",
+    "intent": "cancel_appointment",
+    "intent_prediction": {
+      "name": "find_doctor",
+      "confidence": 0.6086438894271851
+    }
+  },
+  {
+    "text": "Hiya! I booked something a while back and for the life of me I can't remember when it is, could you check for me?",
+    "intent": "check_appointment",
+    "intent_prediction": {
+      "name": "ask_available_slots",
+      "confidence": 0.45948439836502075
+    }
+  },
+  {
+    "text": "twisted my ankle playing football, kinda swollen",
+    "intent": "describe_symptoms",
+    "intent_prediction": {
+      "name": "out_of_scope",
+      "confidence": 0.5493847131729126
+    }
+  },
+  {
+    "text": "cya",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "confirm",
+      "confidence": 0.3854098916053772
+    }
+  },
+  {
+    "text": "Hi there! Hope you're having a good day, mine's been a bit rough honestly.",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "goodbye",
+      "confidence": 0.4631410539150238
+    }
+  },
+  {
+    "text": "Haha fair enough. Do you know a good place for biryani near the hospital?",
+    "intent": "out_of_scope",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.21212460100650787
+    }
+  },
+  {
+    "text": "sat 9am",
+    "intent": "select_time",
+    "intent_prediction": {
+      "name": "goodbye",
+      "confidence": 0.19178135693073273
+    }
+  },
+  {
+    "text": "Worth a try! Thanks anyway, you've been sweet.",
+    "intent": "thank_you",
+    "intent_prediction": {
+      "name": "goodbye",
+      "confidence": 0.40520161390304565
+    }
+  },
+  {
+    "text": "Perfect, you're the best!",
+    "intent": "thank_you",
+    "intent_prediction": {
+      "name": "find_doctor",
+      "confidence": 0.4650386571884155
+    }
+  },
+  {
+    "text": "thx",
+    "intent": "thank_you",
+    "intent_prediction": {
+      "name": "select_option",
+      "confidence": 0.9736452102661133
+    }
+  }
+]

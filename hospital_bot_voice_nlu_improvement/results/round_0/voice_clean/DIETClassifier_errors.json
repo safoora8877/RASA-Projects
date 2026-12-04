@@ -1,0 +1,249 @@
+[
+  {
+    "text": "Dr. Zara Key Slots Cab Cab available Hain is weak.",
+    "entities": [
+      {
+        "start": 0,
+        "end": 8,
+        "value": "Dr. Zara",
+        "entity": "doctor_name"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 0,
+        "end": 2,
+        "confidence_entity": 0.998794674873352,
+        "value": "Dr",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 4,
+        "end": 8,
+        "confidence_entity": 0.9971277117729187,
+        "value": "Zara",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 19,
+        "end": 26,
+        "confidence_entity": 0.5122222304344177,
+        "value": "Cab Cab",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "symptom",
+        "start": 37,
+        "end": 41,
+        "confidence_entity": 0.6647213101387024,
+        "value": "Hain",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Got to cancel my APT exams clash.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "appointment_id",
+        "start": 17,
+        "end": 20,
+        "confidence_entity": 0.7856593132019043,
+        "value": "APT",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "symptom",
+        "start": 27,
+        "end": 32,
+        "confidence_entity": 0.8870570063591003,
+        "value": "clash",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "APT 1",
+    "entities": [
+      {
+        "start": 0,
+        "end": 5,
+        "value": "APT 1",
+        "entity": "appointment_id"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "APT 7 High",
+    "entities": [
+      {
+        "start": 0,
+        "end": 5,
+        "value": "APT 7",
+        "entity": "appointment_id"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_time",
+        "start": 4,
+        "end": 5,
+        "confidence_entity": 0.7518184781074524,
+        "value": "7",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "symptom",
+        "start": 6,
+        "end": 10,
+        "confidence_entity": 0.9786269068717957,
+        "value": "High",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Let's see if you can actually do anything cancel APT 31.",
+    "entities": [
+      {
+        "start": 49,
+        "end": 55,
+        "value": "APT 31",
+        "entity": "appointment_id"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "My knees have been aching terribly for a few weeks now and the stairs are getting very hard for me.",
+    "entities": [
+      {
+        "start": 3,
+        "end": 25,
+        "value": "knees have been aching",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 3,
+        "end": 8,
+        "confidence_entity": 0.9904618859291077,
+        "value": "knees",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Nafsiati Massail Key Liai Psychiatrist",
+    "entities": [
+      {
+        "start": 26,
+        "end": 38,
+        "value": "Psychiatrist",
+        "entity": "specialty"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 9,
+        "end": 16,
+        "confidence_entity": 0.8811874985694885,
+        "value": "Massail",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "specialty",
+        "start": 26,
+        "end": 38,
+        "confidence_entity": 0.9955110549926758,
+        "value": "Psychiatrist",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Good morning, I hope I am typing in the right place.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "appointment_time",
+        "start": 23,
+        "end": 25,
+        "confidence_entity": 0.8831194043159485,
+        "value": "am",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Thursday at 11 in the morning would be lovely.",
+    "entities": [
+      {
+        "start": 0,
+        "end": 8,
+        "value": "Thursday",
+        "entity": "appointment_date"
+      },
+      {
+        "start": 12,
+        "end": 29,
+        "value": "11 in the morning",
+        "entity": "appointment_time"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_date",
+        "start": 0,
+        "end": 8,
+        "confidence_entity": 0.9972042441368103,
+        "value": "Thursday",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 12,
+        "end": 14,
+        "confidence_entity": 0.9330520033836365,
+        "value": "11",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "appointment_time",
+        "start": 22,
+        "end": 29,
+        "confidence_entity": 0.6008206605911255,
+        "value": "morning",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Shukriya Bata",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 9,
+        "end": 13,
+        "confidence_entity": 0.9764332175254822,
+        "value": "Bata",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  }
+]

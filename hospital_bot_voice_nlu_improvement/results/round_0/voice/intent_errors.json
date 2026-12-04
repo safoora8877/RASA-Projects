@@ -1,0 +1,178 @@
+[
+  {
+    "text": "APT 1",
+    "intent": "cancel_appointment",
+    "intent_prediction": {
+      "name": "select_option",
+      "confidence": 0.5892332196235657
+    }
+  },
+  {
+    "text": "APT 7 High",
+    "intent": "cancel_appointment",
+    "intent_prediction": {
+      "name": "select_option",
+      "confidence": 0.5421987771987915
+    }
+  },
+  {
+    "text": "Could you tell me when my mother's next checkup is?",
+    "intent": "check_appointment",
+    "intent_prediction": {
+      "name": "ask_available_slots",
+      "confidence": 0.5825076103210449
+    }
+  },
+  {
+    "text": "Good morning, I hope I am typing in the right place.",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "find_doctor",
+      "confidence": 0.4869256019592285
+    }
+  },
+  {
+    "text": "I think Dr. Hassan would be best if that is alright.",
+    "intent": "select_doctor",
+    "intent_prediction": {
+      "name": "goodbye",
+      "confidence": 0.5068550705909729
+    }
+  },
+  {
+    "text": "Good afternoon, kindly book me in with Dr. Sara.",
+    "intent": "book_appointment",
+    "intent_prediction": {
+      "name": "greet",
+      "confidence": 0.5786164999008179
+    }
+  },
+  {
+    "text": "Mary appointment, Katam Kar-Dain, Naha Asakta.",
+    "intent": "cancel_appointment",
+    "intent_prediction": {
+      "name": "book_appointment",
+      "confidence": 0.9100742936134338
+    }
+  },
+  {
+    "text": "Chihan",
+    "intent": "confirm",
+    "intent_prediction": {
+      "name": "deny",
+      "confidence": 0.20834548771381378
+    }
+  },
+  {
+    "text": "Jai Han Kar Dijai",
+    "intent": "confirm",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.5076484680175781
+    }
+  },
+  {
+    "text": "Sarmybdht.hesubhusi.",
+    "intent": "describe_symptoms",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.17146341502666473
+    }
+  },
+  {
+    "text": "Kimke, Dr. Konkon, see Hynup Kipaz.",
+    "intent": "find_doctor",
+    "intent_prediction": {
+      "name": "book_appointment",
+      "confidence": 0.4124508798122406
+    }
+  },
+  {
+    "text": "Koi Dr. Duntanahai",
+    "intent": "find_doctor",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.8838805556297302
+    }
+  },
+  {
+    "text": "Yeah, and Hattie and Kadok are gone high.",
+    "intent": "find_doctor",
+    "intent_prediction": {
+      "name": "describe_symptoms",
+      "confidence": 0.5936038494110107
+    }
+  },
+  {
+    "text": "Thic high bass at Nahai.",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "describe_symptoms",
+      "confidence": 0.9754887223243713
+    }
+  },
+  {
+    "text": "A Chasikai, main bod, main bulk cardahoon.",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "describe_symptoms",
+      "confidence": 0.4077721834182739
+    }
+  },
+  {
+    "text": "Sell them.",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.35671189427375793
+    }
+  },
+  {
+    "text": "Jai Doctor, F-Commit Key Pause.",
+    "intent": "select_doctor",
+    "intent_prediction": {
+      "name": "find_doctor",
+      "confidence": 0.40802544355392456
+    }
+  },
+  {
+    "text": "Deuce Rawala",
+    "intent": "select_option",
+    "intent_prediction": {
+      "name": "greet",
+      "confidence": 0.5589300990104675
+    }
+  },
+  {
+    "text": "Some vars sub-adass page.",
+    "intent": "select_time",
+    "intent_prediction": {
+      "name": "describe_symptoms",
+      "confidence": 0.7063199877738953
+    }
+  },
+  {
+    "text": "CHX",
+    "intent": "thank_you",
+    "intent_prediction": {
+      "name": "select_option",
+      "confidence": 0.7354055643081665
+    }
+  },
+  {
+    "text": "Chakra, bye.",
+    "intent": "thank_you",
+    "intent_prediction": {
+      "name": "goodbye",
+      "confidence": 0.997797966003418
+    }
+  },
+  {
+    "text": "Cheetah Rahul Beta, Shokriya.",
+    "intent": "thank_you",
+    "intent_prediction": {
+      "name": "goodbye",
+      "confidence": 0.3804132640361786
+    }
+  }
+]

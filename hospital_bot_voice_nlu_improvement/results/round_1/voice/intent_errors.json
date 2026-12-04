@@ -1,0 +1,162 @@
+[
+  {
+    "text": "Could you tell me when my mother's next checkup is?",
+    "intent": "check_appointment",
+    "intent_prediction": {
+      "name": "ask_available_slots",
+      "confidence": 0.9971433281898499
+    }
+  },
+  {
+    "text": "Good morning, I hope I am typing in the right place.",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "describe_symptoms",
+      "confidence": 0.5382517576217651
+    }
+  },
+  {
+    "text": "Thank you so much, dear, you have been very helpful.",
+    "intent": "thank_you",
+    "intent_prediction": {
+      "name": "out_of_scope",
+      "confidence": 0.8375368118286133
+    }
+  },
+  {
+    "text": "MJHia, point and chai.",
+    "intent": "book_appointment",
+    "intent_prediction": {
+      "name": "describe_symptoms",
+      "confidence": 0.39660143852233887
+    }
+  },
+  {
+    "text": "Good afternoon, kindly book me in with Dr. Sara.",
+    "intent": "book_appointment",
+    "intent_prediction": {
+      "name": "greet",
+      "confidence": 0.8990286588668823
+    }
+  },
+  {
+    "text": "Mary appointment, Katam Kar-Dain, Naha Asakta.",
+    "intent": "cancel_appointment",
+    "intent_prediction": {
+      "name": "book_appointment",
+      "confidence": 0.7349196672439575
+    }
+  },
+  {
+    "text": "Chihan",
+    "intent": "confirm",
+    "intent_prediction": {
+      "name": "thank_you",
+      "confidence": 0.4262571334838867
+    }
+  },
+  {
+    "text": "Jai Han Kar Dijai",
+    "intent": "confirm",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.848160445690155
+    }
+  },
+  {
+    "text": "Sarmybdht.hesubhusi.",
+    "intent": "describe_symptoms",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.5673741698265076
+    }
+  },
+  {
+    "text": "Kimke, Dr. Konkon, see Hynup Kipaz.",
+    "intent": "find_doctor",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.7767648100852966
+    }
+  },
+  {
+    "text": "Koi Dr. Duntanahai",
+    "intent": "find_doctor",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.9993009567260742
+    }
+  },
+  {
+    "text": "Yeah, and Hattie and Kadok are gone high.",
+    "intent": "find_doctor",
+    "intent_prediction": {
+      "name": "describe_symptoms",
+      "confidence": 0.49714964628219604
+    }
+  },
+  {
+    "text": "Thic high bass at Nahai.",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "describe_symptoms",
+      "confidence": 0.8897112607955933
+    }
+  },
+  {
+    "text": "A Chasikai, main bod, main bulk cardahoon.",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "describe_symptoms",
+      "confidence": 0.8759428858757019
+    }
+  },
+  {
+    "text": "Thanks, Kuta Haffers.",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "thank_you",
+      "confidence": 0.7451193928718567
+    }
+  },
+  {
+    "text": "Sell them.",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.34852418303489685
+    }
+  },
+  {
+    "text": "Jai Doctor, F-Commit Key Pause.",
+    "intent": "select_doctor",
+    "intent_prediction": {
+      "name": "describe_symptoms",
+      "confidence": 0.8396794199943542
+    }
+  },
+  {
+    "text": "Some vars sub-adass page.",
+    "intent": "select_time",
+    "intent_prediction": {
+      "name": "describe_symptoms",
+      "confidence": 0.3290543556213379
+    }
+  },
+  {
+    "text": "Chakra, bye.",
+    "intent": "thank_you",
+    "intent_prediction": {
+      "name": "goodbye",
+      "confidence": 0.9996045231819153
+    }
+  },
+  {
+    "text": "Cheetah Rahul Beta, Shokriya.",
+    "intent": "thank_you",
+    "intent_prediction": {
+      "name": "check_appointment",
+      "confidence": 0.9468696713447571
+    }
+  }
+]

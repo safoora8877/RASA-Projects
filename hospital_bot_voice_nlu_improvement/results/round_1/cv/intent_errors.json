@@ -1,0 +1,778 @@
+[
+  {
+    "text": "hi",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "book_appointment",
+      "confidence": 0.2734745144844055
+    }
+  },
+  {
+    "text": "definitely",
+    "intent": "confirm",
+    "intent_prediction": {
+      "name": "thank_you",
+      "confidence": 0.23955807089805603
+    }
+  },
+  {
+    "text": "correct",
+    "intent": "confirm",
+    "intent_prediction": {
+      "name": "select_option",
+      "confidence": 0.41490939259529114
+    }
+  },
+  {
+    "text": "hold on",
+    "intent": "deny",
+    "intent_prediction": {
+      "name": "ask_available_doctors",
+      "confidence": 0.5447430610656738
+    }
+  },
+  {
+    "text": "how does this work",
+    "intent": "ask_bot_capabilities",
+    "intent_prediction": {
+      "name": "ask_available_slots",
+      "confidence": 0.9447965025901794
+    }
+  },
+  {
+    "text": "play some music",
+    "intent": "out_of_scope",
+    "intent_prediction": {
+      "name": "select_time",
+      "confidence": 0.83237624168396
+    }
+  },
+  {
+    "text": "Hey so I was just wondering like what time's doctor, Aisha has opened.",
+    "intent": "ask_available_slots",
+    "intent_prediction": {
+      "name": "book_appointment",
+      "confidence": 0.3107486069202423
+    }
+  },
+  {
+    "text": "Book Dr. Hassan on 12/02/2027 at 09:00.",
+    "intent": "book_appointment",
+    "intent_prediction": {
+      "name": "select_time",
+      "confidence": 0.9478323459625244
+    }
+  },
+  {
+    "text": "I need to book my son in, he has a red rash all over his back that came up this morning",
+    "intent": "book_appointment",
+    "intent_prediction": {
+      "name": "describe_symptoms",
+      "confidence": 0.9223877191543579
+    }
+  },
+  {
+    "text": "beta meri appointment kab hai zara dekh ke batao",
+    "intent": "check_appointment",
+    "intent_prediction": {
+      "name": "book_appointment",
+      "confidence": 0.3494284749031067
+    }
+  },
+  {
+    "text": "yes I think so, okay",
+    "intent": "confirm",
+    "intent_prediction": {
+      "name": "ask_bot_capabilities",
+      "confidence": 0.4671564996242523
+    }
+  },
+  {
+    "text": "depresion k liye",
+    "intent": "describe_symptoms",
+    "intent_prediction": {
+      "name": "goodbye",
+      "confidence": 0.742396354675293
+    }
+  },
+  {
+    "text": "what's the weather going to be like tomorrow",
+    "intent": "out_of_scope",
+    "intent_prediction": {
+      "name": "ask_bot_capabilities",
+      "confidence": 0.6964470744132996
+    }
+  },
+  {
+    "text": "Can you recommend a good gym near me?",
+    "intent": "out_of_scope",
+    "intent_prediction": {
+      "name": "find_doctor",
+      "confidence": 0.8878026008605957
+    }
+  },
+  {
+    "text": "Dr. Aisha available hain? unhi ko dikhana hai",
+    "intent": "select_doctor",
+    "intent_prediction": {
+      "name": "book_appointment",
+      "confidence": 0.8091042637825012
+    }
+  },
+  {
+    "text": "hmm actually no, can I switch to Dr. Nida instead?",
+    "intent": "select_doctor",
+    "intent_prediction": {
+      "name": "bot_challenge",
+      "confidence": 0.3394913077354431
+    }
+  },
+  {
+    "text": "good morning",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "select_time",
+      "confidence": 0.729637622833252
+    }
+  },
+  {
+    "text": "what's up",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "ask_bot_capabilities",
+      "confidence": 0.5969417691230774
+    }
+  },
+  {
+    "text": "gotta go",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "confirm",
+      "confidence": 0.8278573155403137
+    }
+  },
+  {
+    "text": "I can't see properly",
+    "intent": "describe_symptoms",
+    "intent_prediction": {
+      "name": "confirm",
+      "confidence": 0.5252278447151184
+    }
+  },
+  {
+    "text": "I'll take doctor Ahmed",
+    "intent": "select_doctor",
+    "intent_prediction": {
+      "name": "cancel_appointment",
+      "confidence": 0.3479977250099182
+    }
+  },
+  {
+    "text": "ok",
+    "intent": "confirm",
+    "intent_prediction": {
+      "name": "thank_you",
+      "confidence": 0.39214202761650085
+    }
+  },
+  {
+    "text": "that works for me",
+    "intent": "confirm",
+    "intent_prediction": {
+      "name": "ask_bot_capabilities",
+      "confidence": 0.545096755027771
+    }
+  },
+  {
+    "text": "don't book it",
+    "intent": "deny",
+    "intent_prediction": {
+      "name": "confirm",
+      "confidence": 0.8602621555328369
+    }
+  },
+  {
+    "text": "what doctors do you have",
+    "intent": "ask_available_doctors",
+    "intent_prediction": {
+      "name": "find_doctor",
+      "confidence": 0.6248262524604797
+    }
+  },
+  {
+    "text": "what times does Dr. Ahmed have",
+    "intent": "ask_available_slots",
+    "intent_prediction": {
+      "name": "ask_bot_capabilities",
+      "confidence": 0.7048656344413757
+    }
+  },
+  {
+    "text": "show me your doctors",
+    "intent": "find_doctor",
+    "intent_prediction": {
+      "name": "ask_available_doctors",
+      "confidence": 0.9516897201538086
+    }
+  },
+  {
+    "text": "Okay I'm sure now, book Friday 2pm with doctor, Bilal.",
+    "intent": "book_appointment",
+    "intent_prediction": {
+      "name": "select_time",
+      "confidence": 0.7920367121696472
+    }
+  },
+  {
+    "text": "aap insaan hain ya machine?",
+    "intent": "bot_challenge",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.20677176117897034
+    }
+  },
+  {
+    "text": "Assalam Oalaikum, I'm booking for my mother, she's diabetic, and her sugar has been all over the place.",
+    "intent": "describe_symptoms",
+    "intent_prediction": {
+      "name": "goodbye",
+      "confidence": 0.47285813093185425
+    }
+  },
+  {
+    "text": "Acne Breakout again, Nida Doctor.",
+    "intent": "describe_symptoms",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.5472732186317444
+    }
+  },
+  {
+    "text": "heart doctor",
+    "intent": "find_doctor",
+    "intent_prediction": {
+      "name": "book_appointment",
+      "confidence": 0.48366212844848633
+    }
+  },
+  {
+    "text": "I've been feeling really anxious and can't sleep, is that a psychiatrist?",
+    "intent": "find_doctor",
+    "intent_prediction": {
+      "name": "describe_symptoms",
+      "confidence": 0.999537467956543
+    }
+  },
+  {
+    "text": "can u help me with my assignment lol",
+    "intent": "out_of_scope",
+    "intent_prediction": {
+      "name": "ask_bot_capabilities",
+      "confidence": 0.8599118590354919
+    }
+  },
+  {
+    "text": "Thank you kindly, I shall ring my son and decide.",
+    "intent": "thank_you",
+    "intent_prediction": {
+      "name": "ask_available_slots",
+      "confidence": 0.8674017786979675
+    }
+  },
+  {
+    "text": "that's all",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "confirm",
+      "confidence": 0.7786625623703003
+    }
+  },
+  {
+    "text": "I'm not okay",
+    "intent": "describe_symptoms",
+    "intent_prediction": {
+      "name": "deny",
+      "confidence": 0.8360850811004639
+    }
+  },
+  {
+    "text": "something's wrong with me",
+    "intent": "describe_symptoms",
+    "intent_prediction": {
+      "name": "book_appointment",
+      "confidence": 0.9154149293899536
+    }
+  },
+  {
+    "text": "the morning slot",
+    "intent": "select_time",
+    "intent_prediction": {
+      "name": "greet",
+      "confidence": 0.7676866054534912
+    }
+  },
+  {
+    "text": "how about Wednesday",
+    "intent": "select_time",
+    "intent_prediction": {
+      "name": "goodbye",
+      "confidence": 0.6445297598838806
+    }
+  },
+  {
+    "text": "six",
+    "intent": "select_option",
+    "intent_prediction": {
+      "name": "confirm",
+      "confidence": 0.22078043222427368
+    }
+  },
+  {
+    "text": "seven",
+    "intent": "select_option",
+    "intent_prediction": {
+      "name": "greet",
+      "confidence": 0.9189144372940063
+    }
+  },
+  {
+    "text": "book it",
+    "intent": "confirm",
+    "intent_prediction": {
+      "name": "deny",
+      "confidence": 0.7608755230903625
+    }
+  },
+  {
+    "text": "please proceed",
+    "intent": "confirm",
+    "intent_prediction": {
+      "name": "select_option",
+      "confidence": 0.603007435798645
+    }
+  },
+  {
+    "text": "maybe later",
+    "intent": "deny",
+    "intent_prediction": {
+      "name": "goodbye",
+      "confidence": 0.586550772190094
+    }
+  },
+  {
+    "text": "no cancel that",
+    "intent": "deny",
+    "intent_prediction": {
+      "name": "cancel_appointment",
+      "confidence": 0.9970773458480835
+    }
+  },
+  {
+    "text": "who can I see",
+    "intent": "ask_available_doctors",
+    "intent_prediction": {
+      "name": "describe_symptoms",
+      "confidence": 0.4751276671886444
+    }
+  },
+  {
+    "text": "show me Dr. Hassan's availability",
+    "intent": "ask_available_slots",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.7124695777893066
+    }
+  },
+  {
+    "text": "help",
+    "intent": "ask_bot_capabilities",
+    "intent_prediction": {
+      "name": "greet",
+      "confidence": 0.8238528370857239
+    }
+  },
+  {
+    "text": "what's the meaning of life",
+    "intent": "out_of_scope",
+    "intent_prediction": {
+      "name": "ask_available_doctors",
+      "confidence": 0.8303079009056091
+    }
+  },
+  {
+    "text": "can you order me pizza",
+    "intent": "out_of_scope",
+    "intent_prediction": {
+      "name": "find_doctor",
+      "confidence": 0.20620882511138916
+    }
+  },
+  {
+    "text": "remove my appointment",
+    "intent": "cancel_appointment",
+    "intent_prediction": {
+      "name": "book_appointment",
+      "confidence": 0.7307126522064209
+    }
+  },
+  {
+    "text": "who is the best general physician available",
+    "intent": "find_doctor",
+    "intent_prediction": {
+      "name": "ask_available_doctors",
+      "confidence": 0.7337794899940491
+    }
+  },
+  {
+    "text": "hassan timings?",
+    "intent": "ask_available_slots",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.7771303653717041
+    }
+  },
+  {
+    "text": "aap kya kya kar sakte hain mere liye",
+    "intent": "ask_bot_capabilities",
+    "intent_prediction": {
+      "name": "bot_challenge",
+      "confidence": 0.6455391049385071
+    }
+  },
+  {
+    "text": "Hello, I believe I made an appointment some time ago but I have forgotten the day.",
+    "intent": "check_appointment",
+    "intent_prediction": {
+      "name": "book_appointment",
+      "confidence": 0.5802455544471741
+    }
+  },
+  {
+    "text": "my heart kind of races sometimes for no reason, like palpitations",
+    "intent": "describe_symptoms",
+    "intent_prediction": {
+      "name": "ask_available_doctors",
+      "confidence": 0.45620235800743103
+    }
+  },
+  {
+    "text": "I want to see a doctor for my cough, it's been a week",
+    "intent": "describe_symptoms",
+    "intent_prediction": {
+      "name": "ask_available_slots",
+      "confidence": 0.3803166151046753
+    }
+  },
+  {
+    "text": "pehla wala",
+    "intent": "select_option",
+    "intent_prediction": {
+      "name": "ask_available_doctors",
+      "confidence": 0.2143147587776184
+    }
+  },
+  {
+    "text": "Any of them.",
+    "intent": "select_option",
+    "intent_prediction": {
+      "name": "goodbye",
+      "confidence": 0.9946001768112183
+    }
+  },
+  {
+    "text": "k thx",
+    "intent": "thank_you",
+    "intent_prediction": {
+      "name": "confirm",
+      "confidence": 0.777940034866333
+    }
+  },
+  {
+    "text": "meherbani",
+    "intent": "thank_you",
+    "intent_prediction": {
+      "name": "greet",
+      "confidence": 0.3563094139099121
+    }
+  },
+  {
+    "text": "yo",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "confirm",
+      "confidence": 0.5512187480926514
+    }
+  },
+  {
+    "text": "I'm done",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "describe_symptoms",
+      "confidence": 0.4733738601207733
+    }
+  },
+  {
+    "text": "have a good day",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "describe_symptoms",
+      "confidence": 0.9499898552894592
+    }
+  },
+  {
+    "text": "I changed my mind",
+    "intent": "deny",
+    "intent_prediction": {
+      "name": "thank_you",
+      "confidence": 0.3204500079154968
+    }
+  },
+  {
+    "text": "nah",
+    "intent": "deny",
+    "intent_prediction": {
+      "name": "confirm",
+      "confidence": 0.3869396448135376
+    }
+  },
+  {
+    "text": "free slots for Dr. Sara",
+    "intent": "ask_available_slots",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.6933884024620056
+    }
+  },
+  {
+    "text": "tell me a joke",
+    "intent": "out_of_scope",
+    "intent_prediction": {
+      "name": "describe_symptoms",
+      "confidence": 0.2636796534061432
+    }
+  },
+  {
+    "text": "I won't be able to make it, please cancel",
+    "intent": "cancel_appointment",
+    "intent_prediction": {
+      "name": "select_option",
+      "confidence": 0.3949662446975708
+    }
+  },
+  {
+    "text": "How do I know when a doctor is free, like doctor? Nida for example.",
+    "intent": "ask_available_slots",
+    "intent_prediction": {
+      "name": "find_doctor",
+      "confidence": 0.5433573126792908
+    }
+  },
+  {
+    "text": "I'd like to book a heart checkup",
+    "intent": "book_appointment",
+    "intent_prediction": {
+      "name": "out_of_scope",
+      "confidence": 0.19013440608978271
+    }
+  },
+  {
+    "text": "BACK PAIN. NEED DOCTOR TODAY.",
+    "intent": "describe_symptoms",
+    "intent_prediction": {
+      "name": "goodbye",
+      "confidence": 0.9160019159317017
+    }
+  },
+  {
+    "text": "Hello, my son is 8 and he's had a high fever since last night, he's also complaining his stomach hurts.",
+    "intent": "describe_symptoms",
+    "intent_prediction": {
+      "name": "bot_challenge",
+      "confidence": 0.7590318322181702
+    }
+  },
+  {
+    "text": "flu",
+    "intent": "describe_symptoms",
+    "intent_prediction": {
+      "name": "greet",
+      "confidence": 0.6223480701446533
+    }
+  },
+  {
+    "text": "I get really anxious and I can't sleep at night",
+    "intent": "describe_symptoms",
+    "intent_prediction": {
+      "name": "find_doctor",
+      "confidence": 0.9415566921234131
+    }
+  },
+  {
+    "text": "do u hav an orthopedc doctor",
+    "intent": "find_doctor",
+    "intent_prediction": {
+      "name": "book_appointment",
+      "confidence": 0.510317325592041
+    }
+  },
+  {
+    "text": "can you get me a refund for my last visit",
+    "intent": "out_of_scope",
+    "intent_prediction": {
+      "name": "cancel_appointment",
+      "confidence": 0.3871365189552307
+    }
+  },
+  {
+    "text": "just give me Kamran",
+    "intent": "select_doctor",
+    "intent_prediction": {
+      "name": "select_option",
+      "confidence": 0.4914339780807495
+    }
+  },
+  {
+    "text": "the first time is fine",
+    "intent": "select_option",
+    "intent_prediction": {
+      "name": "thank_you",
+      "confidence": 0.792848527431488
+    }
+  },
+  {
+    "text": "Okay, thank you, that helps.",
+    "intent": "thank_you",
+    "intent_prediction": {
+      "name": "ask_bot_capabilities",
+      "confidence": 0.6121223568916321
+    }
+  },
+  {
+    "text": "set me up with Dr. Nida",
+    "intent": "book_appointment",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.9928746223449707
+    }
+  },
+  {
+    "text": "that's right",
+    "intent": "confirm",
+    "intent_prediction": {
+      "name": "goodbye",
+      "confidence": 0.5186340808868408
+    }
+  },
+  {
+    "text": "stop",
+    "intent": "deny",
+    "intent_prediction": {
+      "name": "confirm",
+      "confidence": 0.3195691704750061
+    }
+  },
+  {
+    "text": "is this a real person",
+    "intent": "bot_challenge",
+    "intent_prediction": {
+      "name": "book_appointment",
+      "confidence": 0.7147519588470459
+    }
+  },
+  {
+    "text": "who is the president",
+    "intent": "out_of_scope",
+    "intent_prediction": {
+      "name": "ask_available_doctors",
+      "confidence": 0.7684140801429749
+    }
+  },
+  {
+    "text": "which doctors do you have",
+    "intent": "find_doctor",
+    "intent_prediction": {
+      "name": "ask_available_doctors",
+      "confidence": 0.9835687279701233
+    }
+  },
+  {
+    "text": "Could you kindly tell me which days Dr. Nida is seeing patients?",
+    "intent": "ask_available_slots",
+    "intent_prediction": {
+      "name": "out_of_scope",
+      "confidence": 0.3677319288253784
+    }
+  },
+  {
+    "text": "Hey yum is this like a real person or?",
+    "intent": "bot_challenge",
+    "intent_prediction": {
+      "name": "book_appointment",
+      "confidence": 0.5236796736717224
+    }
+  },
+  {
+    "text": "wait no, sorry. I already have one, I actually need to cancel it",
+    "intent": "cancel_appointment",
+    "intent_prediction": {
+      "name": "deny",
+      "confidence": 0.9341477751731873
+    }
+  },
+  {
+    "text": "Hi, I just want to make sure the booking for my son actually went through",
+    "intent": "check_appointment",
+    "intent_prediction": {
+      "name": "book_appointment",
+      "confidence": 0.9328877925872803
+    }
+  },
+  {
+    "text": "Wait, will it be booked now? Okay, yes.",
+    "intent": "confirm",
+    "intent_prediction": {
+      "name": "deny",
+      "confidence": 0.34755414724349976
+    }
+  },
+  {
+    "text": "do din se bukhar hai aur gala bhi kharab hai",
+    "intent": "describe_symptoms",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.9312945604324341
+    }
+  },
+  {
+    "text": "I keep feeling dizzy when I stand up, not sure what it is.",
+    "intent": "describe_symptoms",
+    "intent_prediction": {
+      "name": "ask_available_slots",
+      "confidence": 0.341789186000824
+    }
+  },
+  {
+    "text": "Okay, I'll book one of them later today.",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.3007461428642273
+    }
+  },
+  {
+    "text": "do you guys sell medicines online",
+    "intent": "out_of_scope",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.5924044847488403
+    }
+  },
+  {
+    "text": "aight ty",
+    "intent": "thank_you",
+    "intent_prediction": {
+      "name": "ask_available_slots",
+      "confidence": 0.5007328391075134
+    }
+  }
+]

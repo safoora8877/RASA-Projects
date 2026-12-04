@@ -1,0 +1,130 @@
+[
+  {
+    "text": "how do I book an appointment",
+    "intent": "ask_bot_capabilities",
+    "intent_prediction": {
+      "name": "book_appointment",
+      "confidence": 0.999800980091095
+    }
+  },
+  {
+    "text": "what time is it",
+    "intent": "out_of_scope",
+    "intent_prediction": {
+      "name": "ask_available_slots",
+      "confidence": 0.885555624961853
+    }
+  },
+  {
+    "text": "who is available today",
+    "intent": "ask_available_doctors",
+    "intent_prediction": {
+      "name": "ask_available_slots",
+      "confidence": 0.6340885162353516
+    }
+  },
+  {
+    "text": "what specialists are there",
+    "intent": "ask_available_doctors",
+    "intent_prediction": {
+      "name": "find_doctor",
+      "confidence": 0.9714899659156799
+    }
+  },
+  {
+    "text": "take care",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "select_option",
+      "confidence": 0.9899703860282898
+    }
+  },
+  {
+    "text": "when is my next appointment",
+    "intent": "check_appointment",
+    "intent_prediction": {
+      "name": "ask_available_slots",
+      "confidence": 0.669623851776123
+    }
+  },
+  {
+    "text": "do I have anything booked",
+    "intent": "check_appointment",
+    "intent_prediction": {
+      "name": "describe_symptoms",
+      "confidence": 0.6139103770256042
+    }
+  },
+  {
+    "text": "howdy",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "out_of_scope",
+      "confidence": 0.34997648000717163
+    }
+  },
+  {
+    "text": "cancel",
+    "intent": "deny",
+    "intent_prediction": {
+      "name": "cancel_appointment",
+      "confidence": 0.9954849481582642
+    }
+  },
+  {
+    "text": "show me available Orthopedic doctors",
+    "intent": "find_doctor",
+    "intent_prediction": {
+      "name": "ask_available_doctors",
+      "confidence": 0.9005914926528931
+    }
+  },
+  {
+    "text": "I want to visit the hospital",
+    "intent": "book_appointment",
+    "intent_prediction": {
+      "name": "out_of_scope",
+      "confidence": 0.9695725440979004
+    }
+  },
+  {
+    "text": "can you book me in",
+    "intent": "book_appointment",
+    "intent_prediction": {
+      "name": "ask_bot_capabilities",
+      "confidence": 0.7089550495147705
+    }
+  },
+  {
+    "text": "I'd like to see Dr. Sara",
+    "intent": "book_appointment",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.9927754402160645
+    }
+  },
+  {
+    "text": "I prefer 2pm",
+    "intent": "select_time",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.6245723366737366
+    }
+  },
+  {
+    "text": "tomorrow afternoon",
+    "intent": "select_time",
+    "intent_prediction": {
+      "name": "out_of_scope",
+      "confidence": 0.9408798217773438
+    }
+  },
+  {
+    "text": "sounds good",
+    "intent": "confirm",
+    "intent_prediction": {
+      "name": "greet",
+      "confidence": 0.8780622482299805
+    }
+  }
+]

@@ -1,0 +1,684 @@
+[
+  {
+    "text": "Dr. Zara Key Slots Cab Cab available Hain is weak.",
+    "entities": [
+      {
+        "start": 0,
+        "end": 8,
+        "value": "Dr. Zara",
+        "entity": "doctor_name"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 0,
+        "end": 2,
+        "confidence_entity": 0.998794674873352,
+        "value": "Dr",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 4,
+        "end": 8,
+        "confidence_entity": 0.9971277117729187,
+        "value": "Zara",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 19,
+        "end": 26,
+        "confidence_entity": 0.5122222304344177,
+        "value": "Cab Cab",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "symptom",
+        "start": 37,
+        "end": 41,
+        "confidence_entity": 0.6647213101387024,
+        "value": "Hain",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Got to cancel my APT exams clash.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "appointment_id",
+        "start": 17,
+        "end": 20,
+        "confidence_entity": 0.7856593132019043,
+        "value": "APT",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "symptom",
+        "start": 27,
+        "end": 32,
+        "confidence_entity": 0.8870570063591003,
+        "value": "clash",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "APT 1",
+    "entities": [
+      {
+        "start": 0,
+        "end": 5,
+        "value": "APT 1",
+        "entity": "appointment_id"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "APT 7 High",
+    "entities": [
+      {
+        "start": 0,
+        "end": 5,
+        "value": "APT 7",
+        "entity": "appointment_id"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_time",
+        "start": 4,
+        "end": 5,
+        "confidence_entity": 0.7518184781074524,
+        "value": "7",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "symptom",
+        "start": 6,
+        "end": 10,
+        "confidence_entity": 0.9786269068717957,
+        "value": "High",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Let's see if you can actually do anything cancel APT 31.",
+    "entities": [
+      {
+        "start": 49,
+        "end": 55,
+        "value": "APT 31",
+        "entity": "appointment_id"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "My knees have been aching terribly for a few weeks now and the stairs are getting very hard for me.",
+    "entities": [
+      {
+        "start": 3,
+        "end": 25,
+        "value": "knees have been aching",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 3,
+        "end": 8,
+        "confidence_entity": 0.9904618859291077,
+        "value": "knees",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Nafsiati Massail Key Liai Psychiatrist",
+    "entities": [
+      {
+        "start": 26,
+        "end": 38,
+        "value": "Psychiatrist",
+        "entity": "specialty"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 9,
+        "end": 16,
+        "confidence_entity": 0.8811874985694885,
+        "value": "Massail",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "specialty",
+        "start": 26,
+        "end": 38,
+        "confidence_entity": 0.9955110549926758,
+        "value": "Psychiatrist",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Good morning, I hope I am typing in the right place.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "appointment_time",
+        "start": 23,
+        "end": 25,
+        "confidence_entity": 0.8831194043159485,
+        "value": "am",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Thursday at 11 in the morning would be lovely.",
+    "entities": [
+      {
+        "start": 0,
+        "end": 8,
+        "value": "Thursday",
+        "entity": "appointment_date"
+      },
+      {
+        "start": 12,
+        "end": 29,
+        "value": "11 in the morning",
+        "entity": "appointment_time"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_date",
+        "start": 0,
+        "end": 8,
+        "confidence_entity": 0.9972042441368103,
+        "value": "Thursday",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 12,
+        "end": 14,
+        "confidence_entity": 0.9330520033836365,
+        "value": "11",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "appointment_time",
+        "start": 22,
+        "end": 29,
+        "confidence_entity": 0.6008206605911255,
+        "value": "morning",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Shukriya Bata",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 9,
+        "end": 13,
+        "confidence_entity": 0.9764332175254822,
+        "value": "Bata",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Good afternoon, kindly book me in with Dr. Sara.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 39,
+        "end": 41,
+        "confidence_entity": 0.9984943866729736,
+        "value": "Dr",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 43,
+        "end": 47,
+        "confidence_entity": 0.9990898370742798,
+        "value": "Sara",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Mary appointment, Katam Kar-Dain, Naha Asakta.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 18,
+        "end": 32,
+        "confidence_entity": 0.36652863025665283,
+        "value": "Katam Kar-Dain",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 34,
+        "end": 45,
+        "confidence_entity": 0.9611964821815491,
+        "value": "Naha Asakta",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Jai Han Kar Dijai",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 4,
+        "end": 17,
+        "confidence_entity": 0.6680272221565247,
+        "value": "Han Kar Dijai",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Mirror-blood pressure bowhat-high-reta-high-age-cal, Dr. Kodakanahai.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 0,
+        "end": 21,
+        "confidence_entity": 0.9643604755401611,
+        "value": "Mirror-blood pressure",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "symptom",
+        "start": 22,
+        "end": 51,
+        "confidence_entity": 0.5716806650161743,
+        "value": "bowhat-high-reta-high-age-cal",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 53,
+        "end": 55,
+        "confidence_entity": 0.9991463422775269,
+        "value": "Dr",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 57,
+        "end": 68,
+        "confidence_entity": 0.992962658405304,
+        "value": "Kodakanahai",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Kimke, Dr. Konkon, see Hynup Kipaz.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 7,
+        "end": 9,
+        "confidence_entity": 0.9968439340591431,
+        "value": "Dr",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 11,
+        "end": 17,
+        "confidence_entity": 0.46241486072540283,
+        "value": "Konkon",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 29,
+        "end": 34,
+        "confidence_entity": 0.9917995929718018,
+        "value": "Kipaz",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Koi Dr. Duntanahai",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 4,
+        "end": 6,
+        "confidence_entity": 0.9967525005340576,
+        "value": "Dr",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 8,
+        "end": 18,
+        "confidence_entity": 0.9611920118331909,
+        "value": "Duntanahai",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Yeah, and Hattie and Kadok are gone high.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 36,
+        "end": 40,
+        "confidence_entity": 0.991154134273529,
+        "value": "high",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Thic high bass at Nahai.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 5,
+        "end": 9,
+        "confidence_entity": 0.9920899868011475,
+        "value": "high",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "symptom",
+        "start": 10,
+        "end": 14,
+        "confidence_entity": 0.9165336489677429,
+        "value": "bass",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "A Chasikai, main bod, main bulk cardahoon.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "specialty",
+        "start": 32,
+        "end": 41,
+        "confidence_entity": 0.538147509098053,
+        "value": "cardahoon",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Could I please see Dr. Karen?",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 19,
+        "end": 21,
+        "confidence_entity": 0.9991080164909363,
+        "value": "Dr",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 23,
+        "end": 28,
+        "confidence_entity": 0.9917858242988586,
+        "value": "Karen",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "I'm so like doctor, Sara I guess.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 20,
+        "end": 24,
+        "confidence_entity": 0.9859567880630493,
+        "value": "Sara",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Dr. Sara, please.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 0,
+        "end": 2,
+        "confidence_entity": 0.9984384179115295,
+        "value": "Dr",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 4,
+        "end": 8,
+        "confidence_entity": 0.9988085031509399,
+        "value": "Sara",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Jai Doctor, F-Commit Key Pause.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 25,
+        "end": 30,
+        "confidence_entity": 0.5516483783721924,
+        "value": "Pause",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Jai Doctor, Hassan Ki Paz Lik De Jai.",
+    "entities": [
+      {
+        "start": 12,
+        "end": 18,
+        "value": "Hassan",
+        "entity": "doctor_name"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 12,
+        "end": 18,
+        "confidence_entity": 0.9992607235908508,
+        "value": "Hassan",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 22,
+        "end": 25,
+        "confidence_entity": 0.5346503853797913,
+        "value": "Paz",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 30,
+        "end": 36,
+        "confidence_entity": 0.6808369755744934,
+        "value": "De Jai",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Jai Doctor, Hassan Kipha's Lick Dijai.",
+    "entities": [
+      {
+        "start": 12,
+        "end": 18,
+        "value": "Hassan",
+        "entity": "doctor_name"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 12,
+        "end": 24,
+        "confidence_entity": 0.981631875038147,
+        "value": "Hassan Kipha",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 32,
+        "end": 37,
+        "confidence_entity": 0.9180325865745544,
+        "value": "Dijai",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Jai Doctor, Hassan Ki Paz-Lik Dijai",
+    "entities": [
+      {
+        "start": 12,
+        "end": 18,
+        "value": "Hassan",
+        "entity": "doctor_name"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 12,
+        "end": 35,
+        "confidence_entity": 0.37380459904670715,
+        "value": "Hassan Ki Paz-Lik Dijai",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Jai doctor, Hassan Kipha's lick to jai.",
+    "entities": [
+      {
+        "start": 12,
+        "end": 18,
+        "value": "Hassan",
+        "entity": "doctor_name"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 12,
+        "end": 24,
+        "confidence_entity": 0.9676377177238464,
+        "value": "Hassan Kipha",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Jai Doctor, Hassan Kipaz Lik De Jai.",
+    "entities": [
+      {
+        "start": 12,
+        "end": 18,
+        "value": "Hassan",
+        "entity": "doctor_name"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 12,
+        "end": 24,
+        "confidence_entity": 0.780485987663269,
+        "value": "Hassan Kipaz",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 29,
+        "end": 35,
+        "confidence_entity": 0.7532037496566772,
+        "value": "De Jai",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Some vars sub-adass page.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 10,
+        "end": 24,
+        "confidence_entity": 0.3054234981536865,
+        "value": "sub-adass page",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Cheetah Rahul Beta, Shokriya.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 8,
+        "end": 18,
+        "confidence_entity": 0.43012574315071106,
+        "value": "Rahul Beta",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  }
+]

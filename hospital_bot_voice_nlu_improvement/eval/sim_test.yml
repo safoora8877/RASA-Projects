@@ -1,0 +1,77 @@
+# Test set, typed turns from SIMULATED users (results/simulation/round_0_model), made by scripts/import_reviewed.py.
+# Never train on this file.
+
+version: "3.1"
+
+nlu:
+  - intent: ask_available_doctors
+    examples: |
+      - list all the doctors working there
+
+  - intent: bot_challenge
+    examples: |
+      - Am I chatting with an actual person right now or is this automated?
+
+  - intent: cancel_appointment
+    examples: |
+      - Something came up, please cancel [APT-5](appointment_id) for me.
+      - I won't be able to make my [dermatology](specialty) visit
+      - [APT-6](appointment_id)
+      - And could you double check it's gone? cancel [APT-6](appointment_id) again
+      - cancle my apointmnt pls
+      - [APT-34](appointment_id)
+
+  - intent: check_appointment
+    examples: |
+      - Can you look up my bookings? Patient ID [P1001](patient_id).
+      - Hiya! I booked something a while back and for the life of me I can't remember when it is, could you check for me?
+      - Please confirm whether I have any upcoming appointments.
+
+  - intent: confirm
+    examples: |
+      - ya do it
+      - Yes, absolutely, please book that for me!
+
+  - intent: describe_symptoms
+    examples: |
+      - [twisted my ankle](symptom) playing football, kinda swollen
+      - So I've had this pounding [headache](symptom) since yesterday and I think I'm [running a temperature](symptom) too, and my sister said I should get it checked before the weekend.
+
+  - intent: find_doctor
+    examples: |
+      - which of them is a [general physician](specialty)
+
+  - intent: goodbye
+    examples: |
+      - cya
+      - Okay bye now, take care!
+      - That is all. Goodbye.
+
+  - intent: greet
+    examples: |
+      - Hi there! Hope you're having a good day, mine's been a bit rough honestly.
+      - Hello hello! Quick question before anything else.
+
+  - intent: out_of_scope
+    examples: |
+      - Haha fair enough. Do you know a good place for biryani near the hospital?
+
+  - intent: select_doctor
+    examples: |
+      - [kamran](doctor_name)
+      - [Kamran](doctor_name) pls
+      - My friend saw [Dr. Nida](doctor_name) last month and loved her, can I get her please?
+      - Oh I've heard good things about [Dr. Nida](doctor_name), let's go with them please!
+
+  - intent: select_time
+    examples: |
+      - [sat](appointment_date) [9am](appointment_time)
+      - [Friday](appointment_date) morning at [nine](appointment_time) would be perfect since I work from home that day.
+      - Hmm let me think... [Friday](appointment_date) at [9:00am](appointment_time) works, I'm free then.
+
+  - intent: thank_you
+    examples: |
+      - You're a lifesaver, thank you so so much!
+      - Worth a try! Thanks anyway, you've been sweet.
+      - Perfect, you're the best!
+      - thx

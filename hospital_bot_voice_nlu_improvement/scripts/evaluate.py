@@ -11,9 +11,16 @@ Steps:
   2. Train an NLU model on data/ (into a temporary folder, deleted afterwards).
   3. Test it on eval/test_nlu.yml                  -> results/<round>/test/
   4. 5-fold cross-validation on data/              -> results/<round>/cv/
-  5. If they exist, test on eval/voice_test.yml    -> results/<round>/voice/
+  5. If they exist, test on eval/sim_test.yml      -> results/<round>/sim_test/
+     eval/voice_test.yml                           -> results/<round>/voice/
+     the same without its asr_garbled examples     -> results/<round>/voice_clean/
      and eval/voice_test_synthetic.yml             -> results/<round>/voice_synthetic/
   6. Write results/<round>/metrics.json.
+
+Score an old round on eval sets that were added later (data/ and config.yml are
+taken from that commit into a temporary folder; existing results are kept):
+
+    rasa_env\\Scripts\\python.exe scripts\\evaluate.py round_0 --add-sets-from 1649dde
 
 Rasa's reports, error lists, confusion matrices and histograms are kept.
 Model archives (*.tar.gz) are never kept in results/.
@@ -35,6 +42,7 @@ import shutil
 import string
 import subprocess
 import sys
+import tarfile
 import tempfile
 from pathlib import Path
 
@@ -45,10 +53,13 @@ RUNNER = Path(__file__).resolve().parent / "rasa_eval_runner.py"
 EVAL_DIR = ROOT / "eval"
 DATA_DIR = ROOT / "data"
 TEST_SET = EVAL_DIR / "test_nlu.yml"
-VOICE_SETS = {
+EXTRA_SETS = {
+    "sim_test": EVAL_DIR / "sim_test.yml",
     "voice": EVAL_DIR / "voice_test.yml",
+    "voice_clean": EVAL_DIR / "voice_test.yml",  # without the asr_garbled examples
     "voice_synthetic": EVAL_DIR / "voice_test_synthetic.yml",
 }
+GENERATED = ["metrics.json", "cv", "test", *EXTRA_SETS]
 SEED = 42  # must match SEED in rasa_eval_runner.py
 FALLBACK_FILE = "fallback_predictions.json"
 REPORT_SUMMARY_KEYS = {"accuracy", "macro avg", "weighted avg", "micro avg"}
@@ -174,6 +185,32 @@ def intent_metrics(folder):
     }
 
 
+def cv_accuracy_by_file(folder, excluded):
+    """CV errors per data file and intent, so that rounds with different
+    training data can be compared on the same sentences."""
+    def plain(text):
+        return ANNOTATION.sub(r"\1", text).strip('"')
+
+    errors = load_json(folder / "intent_errors.json") or []
+    wrong = {(e["intent"], plain(e["text"])) for e in errors}
+    result = {}
+    for path in sorted(DATA_DIR.rglob("*.yml")):
+        # Rasa drops exact duplicates
+        examples = {(i, plain(t)) for i, t in nlu_examples(path) if i not in excluded}
+        if not examples:
+            continue
+        bad = collections.Counter(i for i, _ in examples & wrong)
+        total = collections.Counter(i for i, _ in examples)
+        result[rel(path)] = {
+            "examples": len(examples), "errors": sum(bad.values()),
+            "accuracy": 1 - sum(bad.values()) / len(examples),
+            "per_intent": {i: {"examples": n, "errors": bad[i]} for i, n in sorted(total.items())},
+        }
+    if sum(r["errors"] for r in result.values()) != len(errors):
+        sys.exit("cv_accuracy_by_file: errors per file do not add up to Rasa's error list")
+    return result
+
+
 def entity_metrics(folder):
     reports = sorted(folder.glob("*Classifier_report.json")) + sorted(
         folder.glob("*Extractor_report.json")
@@ -215,12 +252,88 @@ def git(*args):
 
 # ------------------------------------------------------------------------ main
 
+def test_extra_sets(model, out, tmp):
+    """Test the model on every set in EXTRA_SETS that exists."""
+    tested = {}
+    for name, path in EXTRA_SETS.items():
+        if not path.exists():
+            continue
+        source, label = rel(path), rel(path)
+        if name == "voice_clean":
+            content = yaml.safe_load(path.read_text(encoding="utf-8"))
+            content["nlu"] = [i for i in content["nlu"]
+                              if not (i.get("metadata") or {}).get("asr_garbled")]
+            clean = Path(tmp) / "voice_clean.yml"
+            clean.write_text(yaml.safe_dump(content, allow_unicode=True),
+                             encoding="utf-8")
+            source, label = str(clean), label + " without asr_garbled examples"
+        run(["test", "nlu", "--model", str(model), "--nlu", source,
+             "--out", rel(out / name)], out_dir=out / name)
+        tested[name] = label
+    return tested
+
+
+def set_metrics(out, sets_tested):
+    return {
+        name: {"source": sets_tested[name], "intents": intent_metrics(out / name),
+               "entities": entity_metrics(out / name)}
+        for name in ["cv", "test", *EXTRA_SETS]
+        if name in sets_tested and (out / name).exists()
+    }
+
+
+def print_metrics(sets):
+    for name, values in sets.items():
+        i = values["intents"]
+        print(f"  {name}: accuracy {i['accuracy']}, macro F1 {i['macro_f1']}, "
+              f"weighted F1 {i['weighted_f1']}, fallback rate {i['fallback_rate']}")
+
+
+def add_sets(out, commit):
+    """Retrain an old round from its commit and test it on the extra eval sets."""
+    metrics_file = out / "metrics.json"
+    metrics = load_json(metrics_file)
+    if metrics is None:
+        sys.exit(f"{rel(out)} has no metrics.json")
+    with tempfile.TemporaryDirectory(prefix="nlu_eval_") as tmp:
+        tmp = Path(tmp)
+        archive = tmp / "source.tar"
+        subprocess.run(["git", "archive", "-o", str(archive), commit, "data", "config.yml"],
+                       cwd=ROOT, check=True)
+        with tarfile.open(archive) as tar:
+            tar.extractall(tmp / "source")
+        run(["train", "nlu", "--config", str(tmp / "source" / "config.yml"),
+             "--nlu", str(tmp / "source" / "data"),
+             "--out", str(tmp), "--fixed-model-name", "eval_model"])
+        model = tmp / "eval_model.tar.gz"
+        # The retrained model must give the saved test-set result again.
+        run(["test", "nlu", "--model", str(model), "--nlu", rel(TEST_SET),
+             "--out", str(tmp / "test")], out_dir=tmp / "test")
+        saved = metrics["sets"]["test"]["intents"]
+        again = intent_metrics(tmp / "test")
+        same = all(saved[k] == again[k] for k in ("accuracy", "macro_f1", "fallback_count"))
+        tested = test_extra_sets(model, out, tmp)
+    added = set_metrics(out, tested)
+    metrics["sets"].update(added)
+    metrics["sets_added_later"] = {
+        "created": datetime.datetime.now().isoformat(timespec="seconds"),
+        "data_and_config_from_commit": commit,
+        "sets": list(added),
+        "retrained_model_reproduces_saved_test_result": same,
+    }
+    metrics_file.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+    print(f"\nRetrained model reproduces the saved test-set result: {same}")
+    print_metrics(added)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("round_name", help="e.g. round_0")
     parser.add_argument("--config", default="config.yml", help="pipeline config (default config.yml)")
     parser.add_argument("--folds", type=int, default=5, help="cross-validation folds (default 5)")
-    parser.add_argument("--force", action="store_true", help="overwrite results/<round_name>")
+    parser.add_argument("--force", action="store_true", help="overwrite the results of this round (hand-written .md files are kept)")
+    parser.add_argument("--add-sets-from", metavar="COMMIT",
+                        help="only test on the extra eval sets, with data and config from this commit")
     args = parser.parse_args()
 
     if not re.fullmatch(r"[A-Za-z0-9_.-]+", args.round_name):
@@ -232,10 +345,15 @@ def main():
         sys.exit(f"Test set not found: {TEST_SET}")
 
     out = ROOT / "results" / args.round_name
-    if out.exists():
+    if args.add_sets_from:
+        add_sets(out, args.add_sets_from)
+        return
+    old = [out / name for name in GENERATED if (out / name).exists()]
+    if old:
         if not args.force:
-            sys.exit(f"{rel(out)} already exists. Use --force to overwrite it.")
-        shutil.rmtree(out)
+            sys.exit(f"{rel(out)} already has results. Use --force to overwrite them.")
+        for path in old:
+            shutil.rmtree(path) if path.is_dir() else path.unlink()
 
     print("Leakage check: eval/*.yml against data/ ...")
     leaks = leakage_check()
@@ -246,7 +364,7 @@ def main():
         sys.exit(1)
     print("Leakage check passed.")
 
-    out.mkdir(parents=True)
+    out.mkdir(parents=True, exist_ok=True)
     started = datetime.datetime.now()
     sets_tested = {}
 
@@ -261,11 +379,7 @@ def main():
              "--out", rel(out / "test")], out_dir=out / "test")
         sets_tested["test"] = rel(TEST_SET)
 
-        for name, path in VOICE_SETS.items():
-            if path.exists():
-                run(["test", "nlu", "--model", str(model), "--nlu", rel(path),
-                     "--out", rel(out / name)], out_dir=out / name)
-                sets_tested[name] = rel(path)
+        sets_tested.update(test_extra_sets(model, out, tmp))
 
     run(["test", "nlu", "--nlu", "data", "--config", str(config),
          "--cross-validation", "--folds", str(args.folds), "--out", rel(out / "cv")],
@@ -298,23 +412,13 @@ def main():
                              "answer nlu_fallback (recorded by rasa_eval_runner.py, "
                              "listed in fallback_predictions.json)",
         },
-        "sets": {},
+        "cv_accuracy_by_file": cv_accuracy_by_file(out / "cv", intents_below(args.folds)),
+        "sets": set_metrics(out, sets_tested),
     }
-    for name in ["cv", "test", "voice", "voice_synthetic"]:
-        folder = out / name
-        if name in sets_tested and folder.exists():
-            metrics["sets"][name] = {
-                "source": sets_tested[name],
-                "intents": intent_metrics(folder),
-                "entities": entity_metrics(folder),
-            }
 
     (out / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     print(f"\nWrote {rel(out / 'metrics.json')}")
-    for name, values in metrics["sets"].items():
-        i = values["intents"]
-        print(f"  {name}: accuracy {i['accuracy']}, macro F1 {i['macro_f1']}, "
-              f"weighted F1 {i['weighted_f1']}, fallback rate {i['fallback_rate']}")
+    print_metrics(metrics["sets"])
 
 
 if __name__ == "__main__":

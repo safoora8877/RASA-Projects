@@ -4,9 +4,7 @@
 users. The personas and scenarios are invented test users written by the
 developer; `scripts/simulate_users.py` plays them against the real running bot
 and records how well the bot understood them. Results go to
-`results/simulation/<run>/` and are labelled as simulated there too. A small
-developer-testing session by the owner is the only other source of
-conversations, and it is reported separately.
+`results/simulation/<run>/` and are labelled as simulated there too.
 
 The personas and scenarios were written **without opening `data/` or
 `eval/`**, so their wording is independent of the bot's training data. Only

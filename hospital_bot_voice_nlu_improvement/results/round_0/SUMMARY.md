@@ -13,6 +13,10 @@ is `random_seed: 42` in `config.yml`, so the numbers can be reproduced.
   `DIETClassifier_confusion_matrix.png`, `DIETClassifier_histogram.png` in
   both folders.
 
+**Added in round 1:** this model was also scored on the new simulated-user test
+sets (`sim_test/`, `voice/`, `voice_clean/`). Those results are in the
+[round 1 summary](../round_1/SUMMARY.md).
+
 ## How to read the two columns
 
 - **CV (cross-validation)** – the training data in `data/` is cut into 5
