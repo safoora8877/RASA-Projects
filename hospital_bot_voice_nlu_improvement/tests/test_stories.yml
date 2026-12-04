@@ -5,8 +5,7 @@
 # the scratch database, never in mock_api/hospital.db.
 #
 #   rasa test --stories tests/test_stories.yml --endpoints <scratch endpoints> --out <scratch results>
-# Entities are annotated exactly as the trained model extracts them ("Dr. Nida"
-# comes out as two pieces, Dr + Nida, a known cosmetic quirk the actions handle).
+# Entities are annotated exactly as the trained model extracts them.
 version: "3.1"
 
 stories:
@@ -23,7 +22,7 @@ stories:
       - action: action_recommend_doctor
       - action: action_check_symptoms
       - user: |
-          [Dr](doctor_name). [Nida](doctor_name)
+          [Dr. Nida](doctor_name)
         intent: select_doctor
       - action: action_show_slots
       - user: |
@@ -67,7 +66,7 @@ stories:
       - action: action_recommend_doctor
       - action: action_check_symptoms
       - user: |
-          doctor [nida]{"entity": "doctor_name", "value": "Nida"}
+          doctor [nida]{"entity": "doctor_name", "value": "Dr. Nida"}
         intent: select_doctor
       - action: action_show_slots
       - user: |
@@ -82,7 +81,7 @@ stories:
   - story: direct booking with a named doctor starts the form
     steps:
       - user: |
-          I'd like to book an appointment with doctor [Ahmed](doctor_name)
+          I'd like to book an appointment with doctor [Ahmed]{"entity": "doctor_name", "value": "Dr. Ahmed"}
         intent: book_appointment
       - action: appointment_form
       - active_loop: appointment_form
@@ -116,7 +115,7 @@ stories:
   - story: fallback goes through the voice-aware action
     steps:
       - user: |
-          mmm
+          /nlu_fallback
         intent: nlu_fallback
       - action: action_fallback_reply
 

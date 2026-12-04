@@ -538,3 +538,18 @@ nlu:
     examples: |
       - at [ten](appointment_time) on [saturday](appointment_date)
       - [thursday](appointment_date) at [eleven](appointment_time)
+
+  # ── Filler sounds and gibberish ──
+  # Never a yes: "hmm" after "Shall I confirm?" must not book the appointment.
+  - intent: out_of_scope
+    examples: |
+      - hmm
+      - umm
+      - uhh
+      - er
+      - hmm hmm
+      - hmmmm
+      - uh um
+      - asdfgh
+      - blah blah blah
+      - qwerty
