@@ -354,3 +354,140 @@ nlu:
       - my patient id is [P1001](patient_id)
       - appointments for [P2210](patient_id)
       - [P3054](patient_id)
+
+  # ── Intents with few examples ──
+  - intent: thank_you
+    examples: |
+      - ty
+      - tysm
+      - thx a lot
+      - many thanks
+      - bohat shukriya
+      - jazakallah
+      - thanks doc
+      - thnx for helping me
+      - okay thats great thank you
+      - thanks that was useful
+
+  - intent: goodbye
+    examples: |
+      - k bye
+      - see ya
+      - ttyl
+      - gtg
+      - byee
+      - bye for now
+      - i have to go now
+      - talk to you another time
+      - good night
+      - bas itna hi tha
+      - chalta hoon
+
+  - intent: bot_challenge
+    examples: |
+      - are you a real human
+      - am i chatting with a person
+      - is this an ai
+      - are you a machine or a person
+      - r u human
+      - u a robot?
+      - are u real
+      - bot ho kya
+      - kya aap robot hain
+      - insaan se baat ho rahi hai kya
+      - is anyone real on the other side
+      - you sound like a robot
+      - who am i talking to
+      - wait so you're not a person
+      - did a computer write that
+
+  - intent: ask_bot_capabilities
+    examples: |
+      - what are you able to do
+      - what services do you offer
+      - how can you help
+      - wat can u do
+      - tell me what you can do
+      - how do i use this
+      - what can i ask you
+      - kya madad kar sakte ho
+      - ye kaise kaam karta hai
+      - show me the menu
+      - what kind of help do you give
+      - i need help using this chat
+      - aap kis kis cheez mein madad karte hain
+
+  - intent: out_of_scope
+    examples: |
+      - where can i park my car
+      - parking kahan hai
+      - which bus goes to the hospital
+      - bus kitne baje aati hai
+      - can i order my medicines online
+      - i want my money back
+      - how do i get a refund for my bill
+      - do you accept health insurance
+      - what are the visiting hours
+      - is there a canteen in the hospital
+      - are you hiring nurses
+      - how much does an x-ray cost
+      - email me my lab report
+      - what is the capital of france
+      - what should i cook tonight
+      - sing me a song
+      - aaj mausam kaisa hai
+      - recommend a good movie
+      - book me a flight to dubai
+      - translate this sentence for me
+      - who is the richest man in the world
+
+  - intent: ask_available_slots
+    examples: |
+      - what time is [Dr. Bilal](doctor_name) free
+      - does [Dr. Zara](doctor_name) have any openings
+      - [Dr. Aisha](doctor_name) schedule please
+      - which days does [Dr. Sara](doctor_name) come in
+      - [dr kamran](doctor_name) kab available hain
+      - show me the free slots
+      - what times are open on [Friday](appointment_date)
+      - is [Dr. Hassan](doctor_name) free on [monday](appointment_date)
+      - [Dr. Nida](doctor_name) ka time kya hai
+      - when does [zara](doctor_name) see patients
+      - available timings for [Dr. Kamran](doctor_name)
+      - how early can [Dr. Ahmed](doctor_name) see me
+      - koi khali slot hai
+      - does [Dr. Bilal](doctor_name) work in the [evening](appointment_time)
+      - [ahmed](doctor_name) availability
+
+  - intent: check_appointment
+    examples: |
+      - whats my appt time
+      - appt status pls
+      - when am i supposed to come in
+      - have I got anything booked
+      - meri booking confirm hai ya nahi
+      - zara meri booking dekh lein
+      - what day is my visit
+      - do i have an apointment this week
+      - remind me when my appointment is
+
+  - intent: deny
+    examples: |
+      - wait, hold on a second
+      - no, don't confirm
+      - don't book that one
+      - please don't book it yet
+      - ji nahi
+      - no leave it
+      - nah skip it
+      - actually I've changed my mind
+      - no stop
+      - no I don't want that
+      - rehne do
+      - wrong one, no
+
+  - intent: cancel_appointment
+    examples: |
+      - meri appointment cancel karni hai
+      - cancel karna hai
+      - please remove my booking
