@@ -116,9 +116,9 @@ nlu:
     examples: |
       - [Monday](appointment_date) at [10am](appointment_time)
       - [Wednesday](appointment_date) [2pm](appointment_time)
-      - [Friday](appointment_date) morning
+      - [Friday](appointment_date) [morning](appointment_time)
       - the [morning](appointment_time) slot
-      - [Monday 10am](appointment_date) works for me
+      - [Monday](appointment_date) [10am](appointment_time) works for me
       - how about [Wednesday](appointment_date)
       - [Friday](appointment_date) at [11am](appointment_time)
       - let's do [Monday](appointment_date) at [10am](appointment_time)

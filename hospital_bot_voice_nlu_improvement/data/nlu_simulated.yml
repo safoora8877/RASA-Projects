@@ -10,7 +10,7 @@ nlu:
       - Could you kindly tell me which days [Dr. Nida](doctor_name) is seeing patients?
       - Available time slots for doctor, [Bilal](doctor_name).
       - Hey so I was just wondering like what time's doctor, [Aisha](doctor_name) has opened.
-      - When is [Dr. Hassan](doctor_name) available? Ammi prefers mornings.
+      - When is [Dr. Hassan](doctor_name) available? Ammi prefers [mornings](appointment_time).
       - [hassan](doctor_name) timings?
       - How do I know when a doctor is free, like doctor? [Nida](doctor_name) for example.
 

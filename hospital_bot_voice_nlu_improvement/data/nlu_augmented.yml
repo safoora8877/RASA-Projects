@@ -112,3 +112,70 @@ nlu:
       - my [skin feels itchy](symptom) all over
       - my [bones ache](symptom) when it gets cold
       - there is a sharp [pain in my bone](symptom) below the elbow
+
+  # ── Dates and times ──
+  # Parts of the day ("morning") are appointment_time. Numeric dates are
+  # appointment_date, clock times appointment_time.
+  - synonym: Monday
+    examples: |
+      - somvar
+      - peer
+  - synonym: Tuesday
+    examples: |
+      - mangal
+  - synonym: Wednesday
+    examples: |
+      - budh
+  - synonym: Thursday
+    examples: |
+      - jumerat
+  - synonym: Friday
+    examples: |
+      - jumma
+  - synonym: Saturday
+    examples: |
+      - hafta
+  - synonym: Sunday
+    examples: |
+      - itwar
+
+  - intent: select_time
+    examples: |
+      - [25/01/2027](appointment_date) at [10:30](appointment_time)
+      - [03/03/2027](appointment_date) please
+      - [14-02-2027](appointment_date) [15:00](appointment_time)
+      - [08/04/2027](appointment_date) [9:30 am](appointment_time) is good
+      - [10:30](appointment_time)
+      - [14:15](appointment_time) works
+      - [09:00](appointment_time) please
+      - [sat](appointment_date) [10am](appointment_time)
+      - [mon](appointment_date) at [9](appointment_time)
+      - [fri](appointment_date) [afternoon](appointment_time)
+      - [thu](appointment_date) [3:30 pm](appointment_time)
+      - [saturday](appointment_date) [evening](appointment_time)
+      - an [afternoon](appointment_time) time would suit me
+      - [somvar](appointment_date) [subah das baje](appointment_time)
+      - [jumma](appointment_date) ko [do baje](appointment_time)
+      - [mangal](appointment_date) [gyarah baje](appointment_time) theek rahega
+      - [budh](appointment_date) ko [dopahar](appointment_time) mein
+      - [jumerat](appointment_date) [subah](appointment_time)
+      - [wednesday](appointment_date) [half past two](appointment_time)
+      - [monday](appointment_date) [eleven am](appointment_time)
+      - [tuesday](appointment_date) [two pm](appointment_time)
+      - [10 o'clock](appointment_time) on [tuesday](appointment_date)
+
+  - intent: book_appointment
+    examples: |
+      - book an appointment for [Tuesday](appointment_date) [morning](appointment_time)
+      - I need an appointment on [18/01/2027](appointment_date)
+      - [somvar](appointment_date) ko appointment chahiye
+      - can I book a visit for [sat](appointment_date) at [11:00](appointment_time)
+      - schedule an appointment with [Dr. Sara](doctor_name) for [22/02/2027](appointment_date) at [16:00](appointment_time)
+      - appointment with [Dr. Aisha](doctor_name) on [thursday](appointment_date) at [3pm](appointment_time)
+
+  - intent: greet
+    examples: |
+      - morning
+      - good morning doctor sahab
+      - good evening, anyone there
+      - subah bakhair
