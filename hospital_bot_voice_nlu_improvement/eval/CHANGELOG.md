@@ -51,3 +51,16 @@ applied to `data/` and to this test set, and logged here.
 | thank_you | 25 | 4 | 6 |
 
 Test scenarios: `ali_student_2`, `ali_student_4`, `ayesha_elderly_1`, `ayesha_returning_1`, `ayesha_returning_2`, `ayesha_returning_3`, `bilal_urdu_1`, `bilal_urdu_3`, `bilal_urdu_4`, `fatima_chatty_1`, `fatima_chatty_2`, `fatima_chatty_4`, `hamza_mix_3`, `hira_rambler_1`, `kiran_urdu_typos_2`, `maryam_caregiver_2`, `nadia_formal_2`, `nadia_formal_3`, `omar_terse_5`, `raza_skeptic_3`, `raza_skeptic_4`, `sana_typos_4`, `tariq_elderly_urdu_1`, `tariq_elderly_urdu_4`
+
+## round_2: intent changes approved by the owner
+
+2026-12-04. Only labels changed, no sentence was added, removed or edited. In
+`data/` the first change was made too; it had no bare `cancel`.
+
+| Change | `test_nlu.yml` | `sim_test.yml` | `voice_test.yml` |
+|---|---:|---:|---:|
+| `ask_available_doctors` → `find_doctor` (merged) | 2 | 1 | 0 |
+| bare `cancel`: `deny` → `cancel_appointment` | 1 | 0 | 0 |
+
+Scores of earlier rounds are recomputed with the same mapping in
+`results/round_2/comparison.json`, so the rounds can be compared.

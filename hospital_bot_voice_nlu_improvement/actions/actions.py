@@ -686,34 +686,13 @@ class ActionRecommendDoctor(Action):
             domain: dict) -> list:
 
         symptom = tracker.get_slot("symptom")
-        latest_intent = tracker.latest_message.get("intent", {}).get("name")
 
         if not symptom:
-            if latest_intent == "ask_available_doctors":
-                # User asked for the doctor list directly, with no symptom
-                # mentioned yet — show the full directory instead of just
-                # repeating "tell me your symptoms".
-                if is_telegram(tracker):
-                    # Single newlines only - one Telegram message, not three.
-                    dispatcher.utter_message(
-                        text="Here's our full list of doctors:\n"
-                             f"{format_doctor_directory(indent='')}\n"
-                             "Tell me your symptoms and I can recommend the right one, "
-                             "or just tell me which doctor you'd like to see."
-                    )
-                else:
-                    dispatcher.utter_message(
-                        text="Here's our full list of doctors:\n\n"
-                             f"{format_doctor_directory()}\n\n"
-                             "Tell me your symptoms and I can recommend the right one, "
-                             "or just tell me which doctor you'd like to see."
-                    )
-            else:
-                dispatcher.utter_message(
-                    text="I'm sorry to hear you're not feeling well. Could you tell me "
-                         "a bit more - for example, do you have a fever, chest pain, "
-                         "a headache, or something else?"
-                )
+            dispatcher.utter_message(
+                text="I'm sorry to hear you're not feeling well. Could you tell me "
+                     "a bit more - for example, do you have a fever, chest pain, "
+                     "a headache, or something else?"
+            )
             return []
 
         # Match symptom to specialty
@@ -795,7 +774,7 @@ class ActionShowSlots(Action):
         # than doing a raw dict lookup, which used to throw KeyError for any
         # case/punctuation difference and then claim (misleadingly) that the
         # doctor had no slots, when really the doctor just wasn't found at
-        # all. select_doctor/ask_available_doctors already showed the user a
+        # all. action_recommend_doctor already showed the user a
         # real list a moment earlier, so an exact match is the fast path.
         specialty_doctors = DOCTORS.get(specialty, {})
         canonical_name = (
@@ -1012,7 +991,7 @@ def _clear_entity_filled_slots(tracker: Tracker) -> list:
 # in the domain) with the freshly extracted values applied; returning the
 # previous value reverts the overwrite.
 _DOCTOR_CHOICE_INTENTS = {
-    "select_doctor", "book_appointment", "ask_available_slots", "ask_available_doctors",
+    "select_doctor", "book_appointment", "ask_available_slots",
     "cancel_appointment", "find_doctor",
 }
 
@@ -1588,11 +1567,16 @@ class ActionFindDoctor(Action):
             domain: dict) -> List[Dict[str, Any]]:
 
         specialty = tracker.get_slot("specialty")
+        message = tracker.latest_message or {}
+        if (message.get("intent") or {}).get("name") == "find_doctor" and not any(
+            e.get("entity") == "specialty" for e in message.get("entities") or []
+        ):
+            specialty = None  # named earlier, not in this request
         telegram = is_telegram(tracker)
         bullet = "• " if telegram else "  • "
         if not specialty:
-            # "find me a doctor" with no specialty (every channel, fix
-            # 2026-11-14): offer the specialties as buttons. The
+            # "find me a doctor" or "which doctors are available", no specialty
+            # named: show the full list and offer the specialties as buttons. The
             # "/find_doctor{...}" payloads set the specialty entity directly,
             # no NLU guess. Longest is 45 bytes, under Telegram's 64-byte limit.
             # Voice channels speak the titles ("You can say: Cardiologist, ...").
@@ -1601,8 +1585,11 @@ class ActionFindDoctor(Action):
                 payload = f'/find_doctor{{"specialty":"{spec}"}}'
                 if len(payload.encode("utf-8")) <= TELEGRAM_CALLBACK_DATA_LIMIT:
                     buttons.append({"title": spec, "payload": payload})
+            gap = "\n" if telegram else "\n\n"  # Telegram splits at blank lines
             dispatcher.utter_message(
-                text="What specialty are you looking for? Tap one below or type it.",
+                text=f"Here's our full list of doctors:{gap}"
+                     f"{format_doctor_directory(indent='' if telegram else '  ')}{gap}"
+                     "What specialty are you looking for? Tap one below or type it.",
                 buttons=buttons,
                 button_type="vertical",
             )

@@ -24,7 +24,7 @@ nlu:
   examples: |
     - what's the weather today
     - what time is it
-- intent: ask_available_doctors
+- intent: find_doctor
   examples: |
     - who is available today
     - what specialists are there
@@ -45,6 +45,7 @@ nlu:
     - doctor [Hassan](doctor_name) please
 - intent: cancel_appointment
   examples: |
+    - cancel
     - I need to cancel my booking
     - cancel appointment number [A9081](appointment_id)
     - I want to cancel my visit
@@ -56,7 +57,6 @@ nlu:
 - intent: deny
   examples: |
     - nope not that
-    - cancel
     - nahi
     - not now
 - intent: find_doctor

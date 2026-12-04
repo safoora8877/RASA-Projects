@@ -15,7 +15,6 @@ intents:
   - select_option
   - confirm
   - deny
-  - ask_available_doctors
   - ask_available_slots
   - thank_you
   - ask_bot_capabilities

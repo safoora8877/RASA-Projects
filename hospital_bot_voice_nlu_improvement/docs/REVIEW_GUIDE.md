@@ -91,7 +91,7 @@ doctor_name=Dr. Ahmed; appointment_date=Monday
 
 Intent names you can use in `correct_intent`: `greet`, `goodbye`,
 `book_appointment`, `describe_symptoms`, `select_doctor`, `select_time`,
-`select_option`, `confirm`, `deny`, `ask_available_doctors`,
+`select_option`, `confirm`, `deny`,
 `ask_available_slots`, `thank_you`, `ask_bot_capabilities`,
 `bot_challenge`, `out_of_scope`, `cancel_appointment`,
 `check_appointment`, `find_doctor`.

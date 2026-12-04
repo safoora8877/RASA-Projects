@@ -99,13 +99,29 @@ def scenario_set_hash():
     return h.hexdigest()
 
 
+# Intents merged after the scenarios were written (the scenarios stay unchanged).
+RENAMED_INTENTS = {"ask_available_doctors": "find_doctor"}
+
+
+def rename_intents(node):
+    if isinstance(node, dict):
+        if node.get("intent") in RENAMED_INTENTS:
+            node["intent"] = RENAMED_INTENTS[node["intent"]]
+        node = list(node.values())
+    if isinstance(node, list):
+        for item in node:
+            rename_intents(item)
+
+
 def load_all():
     personas_file = load_yaml(SIM / "personas.yml")
+    rename_intents(personas_file)
     personas = {p["id"]: p for p in personas_file["personas"]}
     defaults = personas_file.get("defaults") or {}
     scenarios = []
     for path in scenario_files()[1:]:
         doc = load_yaml(path)
+        rename_intents(doc)
         for sc in doc["scenarios"]:
             sc["persona"] = doc["persona"]
             sc["file"] = path.name

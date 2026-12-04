@@ -202,7 +202,7 @@ nlu:
       - no cancel that
       - no thanks not that one
 
-  - intent: ask_available_doctors
+  - intent: find_doctor
     examples: |
       - which doctors are available
       - who can I see

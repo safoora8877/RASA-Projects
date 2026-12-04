@@ -49,11 +49,6 @@ rules:
       # triggered by the same bare intent would be a hard Rasa rule conflict.
       - action: action_check_symptoms
 
-  - rule: Recommend doctor list on direct request
-    steps:
-      - intent: ask_available_doctors
-      - action: action_recommend_doctor
-
   - rule: Show slots after doctor selected
     steps:
       - intent: select_doctor

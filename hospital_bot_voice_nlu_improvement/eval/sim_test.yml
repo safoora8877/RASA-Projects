@@ -4,7 +4,7 @@
 version: "3.1"
 
 nlu:
-  - intent: ask_available_doctors
+  - intent: find_doctor
     examples: |
       - list all the doctors working there
 

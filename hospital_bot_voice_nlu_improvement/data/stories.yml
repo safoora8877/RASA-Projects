@@ -42,8 +42,8 @@ stories:
     steps:
       - intent: greet
       - action: utter_greet
-      - intent: ask_available_doctors
-      - action: action_recommend_doctor
+      - intent: find_doctor
+      - action: action_find_doctor
       - intent: select_doctor
       - action: action_show_slots
 

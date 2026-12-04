@@ -491,3 +491,50 @@ nlu:
       - meri appointment cancel karni hai
       - cancel karna hai
       - please remove my booking
+
+  # ── Overlapping intents ──
+  # find_doctor also covers "which doctors are available" (ask_available_doctors
+  # was merged into it in round 2).
+  - intent: find_doctor
+    examples: |
+      - doctors ki list dikhao
+      - which doctors are in today
+      - show the doctors
+
+  # An appointment, visit, date or time is mentioned: book_appointment.
+  # Only choosing a doctor: select_doctor.
+  - intent: book_appointment
+    examples: |
+      - make an appointment with [Dr. Zara](doctor_name)
+      - I want to schedule a visit with [Dr. Sara](doctor_name)
+      - set up an appointment with [Dr. Bilal](doctor_name) for my mother
+      - [Dr. Kamran](doctor_name) ke saath appointment book karein
+      - I need an appointment with doctor [Nida](doctor_name)
+  - intent: select_doctor
+    examples: |
+      - [Dr. Hassan](doctor_name) sounds good
+      - I'd rather have [Dr. Nida](doctor_name)
+      - put me with [Dr. Aisha](doctor_name)
+      - give me [Dr. Ahmed](doctor_name)
+      - [Dr. Kamran](doctor_name) instead please
+
+  # "book it" answers "Shall I confirm?".
+  - intent: confirm
+    examples: |
+      - book it please
+      - okay book it for me
+      - haan book kar dein
+      - perfect, book that one
+
+  # A bare number is an option; with a day or "at" it is a time.
+  - intent: select_option
+    examples: |
+      - number ten
+      - option four
+      - choice 3
+      - the fourth one
+      - doosra wala
+  - intent: select_time
+    examples: |
+      - at [ten](appointment_time) on [saturday](appointment_date)
+      - [thursday](appointment_date) at [eleven](appointment_time)
