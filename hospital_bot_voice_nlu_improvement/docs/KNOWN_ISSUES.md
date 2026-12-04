@@ -8,6 +8,7 @@ the effect of each fix. KI-1 to KI-7 have a detector in `scripts/simulate_users.
 that run's `stats.json` (`known_issues`) and `SUMMARY.md`, the individual
 cases in `known_issues.json`. KI-8 to KI-10 were found while reviewing the
 round 0 turns and have no detector; they were counted by hand in `turns.jsonl`.
+KI-11 was found after the KI-2 fix, so it has no round 0 count.
 
 Counts below: `results/simulation/round_0_model/` (model
 `20261203-164258-atomic-bandwidth`, 81 simulated scenarios, 28 of them
@@ -25,6 +26,7 @@ spoken). Simulated users only; no real users took part.
 | KI-8 | Spoken Roman Urdu is not transcribed | speech recognition | medium | at least 24 (0 / 24) | 8 |
 | KI-9 | Misheard name matches a different real doctor (Zara -> Sara) | speech recognition + action logic | **high** | 6 (0 / 6) | 2 |
 | KI-10 | Spoken dates and times not normalised in forms | action logic (form validation) | medium | 6 (0 / 6) | 2 |
+| KI-11 | Urgent reply appears next to the normal reply instead of replacing it | action logic (triage) | **high** | not counted | – |
 
 Spoken results vary between runs (speech synthesis and recognition differ
 slightly each time), so the voice counts can change on a rerun of the same
@@ -64,9 +66,18 @@ English or Roman Urdu, now always get the urgent reply (emergency room or
 before the `/triage` API is asked, so the API can no longer call them mild.
 `ValidateSlotMappings` sends the same reply when the model misreads the message
 as something else (for example "falij ka attack" as `goodbye`) or a form is open.
-A phrase missing from the patterns is still not caught.
-Tests: `tests/test_triage.py`. The rest of this section describes the bot
-before the fix.
+Tests: `tests/test_triage.py`. Still open: KI-11.
+
+Limits of the fix:
+
+- **Phrase list.** Only wordings covered by the patterns are caught. A serious
+  symptom described in other words, or misheard by speech recognition, does not
+  get the urgent reply from this check.
+- **Negation is ignored on purpose.** "I don't have chest pain" also gets the
+  urgent reply. Safety comes first: an unneeded warning is better than a missed
+  emergency.
+
+The rest of this section describes the bot before the fix.
 
 **What happens.** Chest pain described in Roman Urdu is not recognised as
 "chest pain": the bot recommends a General Physician and the triage message
@@ -188,3 +199,19 @@ time."; "14/01/2027" -> "14 slash 0 1 slash 2027" -> "That date doesn't look
 right".
 
 **Category.** Action logic (form validation).
+
+## KI-11 Urgent reply does not replace the normal reply (high)
+
+**What happens.** When the urgent triage reply is sent, the normal reply for
+that message still appears next to it. The urgent reply should be the only one.
+
+**Examples.** "I have chest pain": the doctor list to book from, then "URGENT:
+... go to the nearest emergency room or call 1122". A serious symptom misread as
+`goodbye` ("falij ka attack"): the urgent reply, then "Take care".
+
+**Why high.** Medical safety: the normal reply distracts from the emergency
+advice or makes it look less serious.
+
+**Category.** Action logic. `action_recommend_doctor` runs before
+`action_check_symptoms` in the same rule, and `ValidateSlotMappings` can add a
+message but does not stop the reply that the policies choose.
