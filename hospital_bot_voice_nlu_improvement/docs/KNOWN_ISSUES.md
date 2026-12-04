@@ -1,9 +1,9 @@
-# Known bot issues (not fixed yet)
+# Known bot issues
 
 Found while building and running the **simulated-user** test
-(`scripts/simulate_users.py`, `sim/`). These are **not fixed on purpose**:
-round 0 records the bot as it is, so later rounds can show the effect of each
-fix. KI-1 to KI-7 have a detector in `scripts/simulate_users.py`
+(`scripts/simulate_users.py`, `sim/`). **KI-2 is fixed**; the others are **not
+fixed on purpose**: round 0 records the bot as it is, so later rounds can show
+the effect of each fix. KI-1 to KI-7 have a detector in `scripts/simulate_users.py`
 (`detect_issues`), so each simulation run counts them again; the counts are in
 that run's `stats.json` (`known_issues`) and `SUMMARY.md`, the individual
 cases in `known_issues.json`. KI-8 to KI-10 were found while reviewing the
@@ -16,7 +16,7 @@ spoken). Simulated users only; no real users took part.
 | ID | Issue | Category | Severity | Times seen in round_0_model (text / voice) | Scenarios |
 |---|---|---|---|---:|---:|
 | KI-1 | Booking confirmed with a doctor who does not exist | action logic (triggered by speech recognition) | **high** | 0 (0 / 0) | 0 |
-| KI-2 | Urgent symptom answered with "Your symptoms sound mild" | NLU (symptom entity) + action logic (triage) | **high** | 2 (2 / 0) | 1 |
+| KI-2 | **Fixed:** urgent symptom answered with "Your symptoms sound mild" | NLU (symptom entity) + action logic (triage) | **high** | 2 (2 / 0) | 1 |
 | KI-3 | Yes-answer to "Shall I confirm?" not understood as confirm | NLU | medium | 2 (2 / 0) | 1 |
 | KI-4 | Symptom sent to the wrong specialty | NLU (symptom entity) + action logic (symptom map) | medium | 9 (8 / 1) | 7 |
 | KI-5 | Spoken name transcribed wrongly | speech recognition | medium | 10 (0 / 10) | 10 |
@@ -55,7 +55,18 @@ is never acceptable.
 only book a doctor from the directory; clear `doctor_name` when it is
 rejected.
 
-## KI-2 Urgent symptom answered with "Your symptoms sound mild" (high)
+## KI-2 Urgent symptom answered with "Your symptoms sound mild" (high, fixed)
+
+**Fixed** in the commit "Fix KI-2: urgent triage for serious symptoms". Chest
+pain, shortness of breath, fainting, severe bleeding and stroke signs, in
+English or Roman Urdu, now always get the urgent reply (emergency room or
+1122). `is_urgent_symptom` in `actions/actions.py` checks the whole message
+before the `/triage` API is asked, so the API can no longer call them mild.
+`ValidateSlotMappings` sends the same reply when the model misreads the message
+as something else (for example "falij ka attack" as `goodbye`) or a form is open.
+A phrase missing from the patterns is still not caught.
+Tests: `tests/test_triage.py`. The rest of this section describes the bot
+before the fix.
 
 **What happens.** Chest pain described in Roman Urdu is not recognised as
 "chest pain": the bot recommends a General Physician and the triage message

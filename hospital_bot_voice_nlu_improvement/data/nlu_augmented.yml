@@ -194,6 +194,7 @@ nlu:
       - high temperature
       - vision is blurry
       - back is hurting
+      - seene mein dard
       - kamar mein dard
       - neend nahi aati
       - blurred vision
@@ -282,6 +283,12 @@ nlu:
   - synonym: dizzy
     examples: |
       - chakkar
+  - synonym: chest pain
+    examples: |
+      - seene mein dard
+      - seenay mein dard
+      - seene me dard
+      - chest mein dard
 
   - intent: describe_symptoms
     examples: |
@@ -301,6 +308,19 @@ nlu:
       - i think i have an [infection](symptom)
       - caught the [flu](symptom) from my brother
       - i really feel unwell today
+
+  # Chest pain in Roman Urdu, left out of round 2 until the triage reply was
+  # fixed (KI-2 in docs/KNOWN_ISSUES.md).
+  - intent: describe_symptoms
+    examples: |
+      - [seene mein dard](symptom) hai
+      - mujhe subah se [seene mein dard](symptom) ho raha hai
+      - abbu ko [seene mein dard](symptom) hai
+      - [seenay mein dard](symptom) uth raha hai
+      - [seene me dard](symptom) aur ghabrahat ho rahi hai
+      - raat ko [seene mein dard](symptom) shuru hua tha
+      - mere [chest mein dard](symptom) hai
+      - kaam karte hue [chest mein dard](symptom) hota hai
 
   # Words that were wrongly tagged as symptoms (back, through, hain, paas, acha,
   # can, proceed), used here with another meaning.

@@ -1006,8 +1006,31 @@ def _previous_slot_value(tracker: Tracker, slot_name: str) -> Any:
     return None
 
 
+def _urgent_reply_sent_this_turn(tracker: Tracker) -> bool:
+    for event in reversed(tracker.events):
+        if event.get("event") == "user":
+            return False
+        if event.get("event") == "bot" and (event.get("metadata") or {}).get("utter_action") == "utter_triage_urgent":
+            return True
+    return False
+
+
 class ValidateSlotMappings(ValidationAction):
-    """Runs after slot extraction on every turn; only doctor_name is checked."""
+    """Runs after slot extraction on every turn; only doctor_name is checked.
+
+    Also sends the urgent reply when a message names a serious symptom but
+    action_check_symptoms will not run for it (KI-2).
+    """
+
+    async def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: Dict) -> List[Dict[str, Any]]:
+        message = tracker.latest_message
+        intent = (message.get("intent") or {}).get("name")
+        triage_runs = intent == "describe_symptoms" and not (tracker.active_loop or {}).get("name")
+        # This action runs a second time in the turn that opens a form.
+        if (not triage_runs and is_urgent_symptom(message.get("text"))
+                and not _urgent_reply_sent_this_turn(tracker)):
+            dispatcher.utter_message(response="utter_triage_urgent")
+        return await super().run(dispatcher, tracker, domain)
 
     async def required_slots(self, domain_slots: List[Text], dispatcher: CollectingDispatcher,
                              tracker: Tracker, domain: Dict) -> List[Text]:
@@ -1308,8 +1331,10 @@ class ActionConfirmBooking(Action):
 #   ActionCheckSymptoms       reads: symptoms (falls back to the legacy
 #                                    `symptom` slot, then the raw message)
 #                             sets:  symptom_severity (low/medium/high)
-#                             POST /triage ; falls back to a local keyword
-#                             heuristic if the API call fails. Dispatches
+#                             Serious symptoms (is_urgent_symptom) are always
+#                             high. Everything else: POST /triage ; falls back
+#                             to a local keyword heuristic if the API call
+#                             fails. Dispatches
 #                             utter_triage_urgent/schedule/homecare based on
 #                             the result.
 #
@@ -1323,10 +1348,9 @@ class ActionConfirmBooking(Action):
 #                             patient_name/doctor_name.
 # ══════════════════════════════════════════════════════════════════
 
-# Symptom keywords used by ActionCheckSymptoms's local fallback heuristic,
-# only consulted if the /triage API call fails. Deliberately conservative:
-# anything that isn't recognizably urgent or "needs scheduling" defaults to
-# home-care advice, not the other way around.
+# Urgent keywords and patterns are checked before the /triage API call, so the
+# API can never call a serious symptom mild (KI-2). SCHEDULE_SYMPTOM_KEYWORDS
+# are only consulted if that call fails.
 URGENT_SYMPTOM_KEYWORDS = [
     "chest pain", "can't breathe", "cannot breathe", "difficulty breathing",
     "severe bleeding", "heavy bleeding", "unconscious", "unresponsive",
@@ -1337,6 +1361,65 @@ SCHEDULE_SYMPTOM_KEYWORDS = [
     "fever", "persistent", "days", "weeks", "worsening", "won't go away",
     "keeps coming back", "infection", "rash", "migraine", "recurring",
 ]
+
+# Serious symptoms in free text, English and Roman Urdu. Matched against
+# lowercase words without punctuation or apostrophes ("can't" -> "cant").
+# _GAP allows up to three words in between: "seene mein bohat tez dard".
+_GAP = r" (?:\w+ ){0,3}"
+_CHEST = r"(?:chest|s(?:ee|i)n(?:e|a|ay|ey)|ch+a+ti)"
+_CHEST_PAIN = (r"(?:pains?|painful|hurts?|hurting|ach(?:e|es|ing)|tight\w*|pressure|heav(?:y|iness)"
+               r"|dard|takl[ie]+f|dabao|bojh|ghutan)")
+_BREATH = r"(?:breath|breathe|breathing)"
+_SAANS = r"(?:sa+ns|sans)"
+_HARD = r"(?:mushk[ia]l|takl[ie]+f|dushwari|dikkat|masla|problem)"
+_NOT = r"(?:nahi|nahin|nai|nhi)"
+_BLOOD = r"(?:khoon|khon|khun)"
+_WEAK = r"(?:numb\w*|weak\w*|paraly\w*|droop\w*|sunn?|kamzor\w*)"
+_ONE_SIDE = r"(?:(?:one|left|right) (?:side|arm|leg)|(?:ek|aik) (?:taraf|hissa|side|ba+zu|ha+th))"
+
+URGENT_SYMPTOM_PATTERNS = [re.compile(r"\b(?:" + p + r")\b") for p in (
+    # chest pain
+    _CHEST + _GAP + _CHEST_PAIN,
+    _CHEST_PAIN + _GAP + _CHEST,
+    r"dil ka (?:daura|dora)",
+    # shortness of breath
+    r"short(?:ness)? of breath|breathless\w*|gasping|dam ghut\w*",
+    r"(?:trouble|difficult|difficulty|problems?|hard|struggling|unable|cant|cannot|can not|not able)"
+    + _GAP + _BREATH,
+    r"breathing" + _GAP + r"(?:problems?|difficult|difficulty|trouble|issues?)",
+    _SAANS + _GAP + r"(?:" + _HARD + r"|" + _NOT + r"|ph(?:oo|u)l\w*|ruk\w*|band|atak\w*|ghut\w*)",
+    _HARD + _GAP + _SAANS,
+    r"saa?s lene" + _GAP + _HARD,
+    # fainting
+    r"fainted|fainting|faints|(?:feel|feeling|felt|to|will|i) faint",
+    r"(?:pass|passed|passing|black|blacked|blacking) out|collapsed",
+    r"(?:lost|lose|losing|loss of) consciousness",
+    r"(?:be|bay) ?hosh\w*",
+    # severe bleeding
+    r"(?:severe|severely|heavy|heavily|badly|profusely|lot|lots|cant stop|too much)" + _GAP + r"bleed(?:ing)?",
+    r"bleeding" + _GAP + r"(?:heavily|badly|profusely|severely|lot|too much|wont stop|not stopping|nonstop)",
+    r"(?:lost|losing|vomiting|coughing)" + _GAP + r"blood|blood loss|blood" + _GAP + r"(?:not stopping|wont stop)",
+    _BLOOD + _GAP + r"(?:beh|bah|nikal|ruk)\w*(?: " + _NOT + r")?|" + _BLOOD + r" ki ulti\w*",
+    r"bleeding" + _GAP + r"ruk\w*",
+    # stroke signs
+    r"(?:face|mouth)" + _GAP + r"droop\w*|droop(?:y|ing)" + _GAP + r"(?:face|mouth)",
+    r"slurr(?:ed|ing)|(?:cant|cannot|trouble|difficulty) (?:speak|speaking)",
+    _ONE_SIDE + _GAP + _WEAK,
+    _WEAK + _GAP + _ONE_SIDE,
+    r"(?:cant|cannot) (?:feel|move)" + _GAP + _ONE_SIDE,
+    r"paralysis|paralysed|paralyzed|fa+lij|la[kq]wa",
+    r"(?:chehra|mu+n?h|moo?nh)" + _GAP + r"(?:te[rd]+h?a|latak\w*)",
+    r"z[ua]ba+n" + _GAP + r"(?:la[rd]+kh?a\w*)|bola " + _NOT + r" ja\w*",
+)]
+
+
+def is_urgent_symptom(text: str) -> bool:
+    """True if the text names a symptom that needs emergency care."""
+    lowered = (text or "").lower().replace("\u2019", "'")
+    if any(keyword in lowered for keyword in URGENT_SYMPTOM_KEYWORDS):
+        return True
+    words = " ".join(re.sub(r"[^\w\s]", " ", lowered.replace("'", "")).split())
+    return any(pattern.search(words) for pattern in URGENT_SYMPTOM_PATTERNS)
 
 
 class ActionCheckAppointment(Action):
@@ -1679,20 +1762,23 @@ class ActionCheckSymptoms(Action):
             # right before this in the same rule) already asked for details.
             return []
 
-        result = api_post("/triage", {"symptoms": symptoms_text})
         severity = None
-        if result is not None and isinstance(result, dict):
-            candidate = str(result.get("severity", "")).lower()
-            if candidate in ("low", "medium", "high"):
-                severity = candidate
+        if is_urgent_symptom(symptoms_text):
+            severity = "high"  # never left to the API (KI-2)
+        else:
+            result = api_post("/triage", {"symptoms": symptoms_text})
+            if result is not None and isinstance(result, dict):
+                candidate = str(result.get("severity", "")).lower()
+                if candidate in ("low", "medium", "high"):
+                    severity = candidate
 
-        if severity is None:
-            if result is None:
-                logger.warning(
-                    "action_check_symptoms: /triage API unavailable, "
-                    "using local keyword heuristic"
-                )
-            severity = self._local_triage(symptoms_text)
+            if severity is None:
+                if result is None:
+                    logger.warning(
+                        "action_check_symptoms: /triage API unavailable, "
+                        "using local keyword heuristic"
+                    )
+                severity = self._local_triage(symptoms_text)
 
         if severity == "high":
             dispatcher.utter_message(response="utter_triage_urgent")
@@ -1712,7 +1798,7 @@ class ActionCheckSymptoms(Action):
     @staticmethod
     def _local_triage(symptoms_text: str) -> str:
         text = symptoms_text.lower()
-        if any(keyword in text for keyword in URGENT_SYMPTOM_KEYWORDS):
+        if is_urgent_symptom(text):
             return "high"
         if any(keyword in text for keyword in SCHEDULE_SYMPTOM_KEYWORDS):
             return "medium"

@@ -390,7 +390,7 @@ Booking ID: {appointment_id} (keep it to check or cancel later)."
 
   # ── Symptom triage, based on symptom_severity ──
   utter_triage_urgent:
-    - text: "URGENT: Based on what you've described, this sounds serious. Please go to the nearest emergency room or call emergency services right away."
+    - text: "URGENT: Based on what you've described, this sounds serious. Please go to the nearest emergency room or call 1122 right away."
 
   utter_triage_schedule:
     - text: "Based on your symptoms, it's best to schedule an appointment with a doctor soon. Would you like me to help you book one?"
