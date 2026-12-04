@@ -1,0 +1,286 @@
+[
+  {
+    "text": "Got to cancel my APT exams clash.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "appointment_id",
+        "start": 17,
+        "end": 20,
+        "confidence_entity": 0.9594175815582275,
+        "value": "APT",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "My knees have been aching terribly for a few weeks now and the stairs are getting very hard for me.",
+    "entities": [
+      {
+        "start": 3,
+        "end": 25,
+        "value": "knees have been aching",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 3,
+        "end": 8,
+        "confidence_entity": 0.9847805500030518,
+        "value": "knees",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Thursday at 11 in the morning would be lovely.",
+    "entities": [
+      {
+        "start": 0,
+        "end": 8,
+        "value": "Thursday",
+        "entity": "appointment_date"
+      },
+      {
+        "start": 12,
+        "end": 29,
+        "value": "11 in the morning",
+        "entity": "appointment_time"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_date",
+        "start": 0,
+        "end": 8,
+        "confidence_entity": 0.99996018409729,
+        "value": "Thursday",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 12,
+        "end": 14,
+        "confidence_entity": 0.9659537672996521,
+        "value": "11",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 22,
+        "end": 29,
+        "confidence_entity": 0.9996656179428101,
+        "value": "morning",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Friday Waller.",
+    "entities": [
+      {
+        "start": 0,
+        "end": 6,
+        "value": "Friday",
+        "entity": "appointment_date"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_date",
+        "start": 0,
+        "end": 6,
+        "confidence_entity": 0.9999014139175415,
+        "value": "Friday",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 7,
+        "end": 13,
+        "confidence_entity": 0.909352719783783,
+        "value": "Waller",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "MJHia, point and chai.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 7,
+        "end": 12,
+        "confidence_entity": 0.8256233334541321,
+        "value": "point",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Good afternoon, kindly book me in with Dr. Sara.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 39,
+        "end": 47,
+        "confidence_entity": 0.9998583793640137,
+        "value": "Dr. Sara",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Sarmybdht.hesubhusi.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "appointment_date",
+        "start": 0,
+        "end": 19,
+        "confidence_entity": 0.6979559063911438,
+        "value": "Sarmybdht.hesubhusi",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Mirror-blood pressure bowhat-high-reta-high-age-cal, Dr. Kodakanahai.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 0,
+        "end": 21,
+        "confidence_entity": 0.995886504650116,
+        "value": "Mirror-blood pressure",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "symptom",
+        "start": 22,
+        "end": 51,
+        "confidence_entity": 0.9876489043235779,
+        "value": "bowhat-high-reta-high-age-cal",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 53,
+        "end": 55,
+        "confidence_entity": 0.9999270439147949,
+        "value": "Dr",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Kimke, Dr. Konkon, see Hynup Kipaz.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 7,
+        "end": 9,
+        "confidence_entity": 0.9998685121536255,
+        "value": "Dr",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Koi Dr. Duntanahai",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 4,
+        "end": 6,
+        "confidence_entity": 0.9998332262039185,
+        "value": "Dr",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Could I please see Dr. Karen?",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 19,
+        "end": 21,
+        "confidence_entity": 0.9998552799224854,
+        "value": "Dr",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "I'm so like doctor, Sara I guess.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 20,
+        "end": 24,
+        "confidence_entity": 0.9966526627540588,
+        "value": "Dr. Sara",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Dr. Sara, please.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 0,
+        "end": 8,
+        "confidence_entity": 0.9998414516448975,
+        "value": "Dr. Sara",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Some vars sub-adass page.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "appointment_time",
+        "start": 10,
+        "end": 19,
+        "confidence_entity": 0.6460485458374023,
+        "value": "sub-adass",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  }
+]

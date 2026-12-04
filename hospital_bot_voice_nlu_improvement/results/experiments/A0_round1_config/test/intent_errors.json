@@ -1,0 +1,74 @@
+[
+  {
+    "text": "how do I book an appointment",
+    "intent": "ask_bot_capabilities",
+    "intent_prediction": {
+      "name": "book_appointment",
+      "confidence": 0.9996689558029175
+    }
+  },
+  {
+    "text": "what time is it",
+    "intent": "out_of_scope",
+    "intent_prediction": {
+      "name": "ask_available_slots",
+      "confidence": 0.6906386613845825
+    }
+  },
+  {
+    "text": "take care",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "select_option",
+      "confidence": 0.6401240825653076
+    }
+  },
+  {
+    "text": "I want to visit the hospital",
+    "intent": "book_appointment",
+    "intent_prediction": {
+      "name": "out_of_scope",
+      "confidence": 0.9948410391807556
+    }
+  },
+  {
+    "text": "can you book me in",
+    "intent": "book_appointment",
+    "intent_prediction": {
+      "name": "ask_bot_capabilities",
+      "confidence": 0.7700963020324707
+    }
+  },
+  {
+    "text": "I'd like to see Dr. Sara",
+    "intent": "book_appointment",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.9994268417358398
+    }
+  },
+  {
+    "text": "tomorrow afternoon",
+    "intent": "select_time",
+    "intent_prediction": {
+      "name": "greet",
+      "confidence": 0.9015910029411316
+    }
+  },
+  {
+    "text": "sounds good",
+    "intent": "confirm",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.8855769038200378
+    }
+  },
+  {
+    "text": "absolutely",
+    "intent": "confirm",
+    "intent_prediction": {
+      "name": "thank_you",
+      "confidence": 0.5960751175880432
+    }
+  }
+]

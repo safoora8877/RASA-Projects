@@ -1,0 +1,179 @@
+[
+  {
+    "text": "Dr. Zara Key Slots Cab Cab available Hain is weak.",
+    "entities": [
+      {
+        "start": 0,
+        "end": 8,
+        "value": "Dr. Zara",
+        "entity": "doctor_name"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 0,
+        "end": 8,
+        "confidence_entity": 0.9843615293502808,
+        "value": "Dr. Zara",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "doctor_name",
+        "start": 23,
+        "end": 26,
+        "confidence_entity": 0.9532598853111267,
+        "value": "Cab",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Got to cancel my APT exams clash.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "appointment_id",
+        "start": 17,
+        "end": 20,
+        "confidence_entity": 0.9468269944190979,
+        "value": "APT",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "My knees have been aching terribly for a few weeks now and the stairs are getting very hard for me.",
+    "entities": [
+      {
+        "start": 3,
+        "end": 25,
+        "value": "knees have been aching",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "Nafsiati Massail Key Liai Psychiatrist",
+    "entities": [
+      {
+        "start": 26,
+        "end": 38,
+        "value": "Psychiatrist",
+        "entity": "specialty"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 0,
+        "end": 8,
+        "confidence_entity": 0.722777783870697,
+        "value": "Nafsiati",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "specialty",
+        "start": 26,
+        "end": 38,
+        "confidence_entity": 0.4415155053138733,
+        "value": "Psychiatrist",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Asalom Olekum Beta.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 14,
+        "end": 18,
+        "confidence_entity": 0.5864717960357666,
+        "value": "Beta",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Thursday at 11 in the morning would be lovely.",
+    "entities": [
+      {
+        "start": 0,
+        "end": 8,
+        "value": "Thursday",
+        "entity": "appointment_date"
+      },
+      {
+        "start": 12,
+        "end": 29,
+        "value": "11 in the morning",
+        "entity": "appointment_time"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_date",
+        "start": 0,
+        "end": 8,
+        "confidence_entity": 0.9995001554489136,
+        "value": "Thursday",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 12,
+        "end": 14,
+        "confidence_entity": 0.8001799583435059,
+        "value": "11",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Friday Waller.",
+    "entities": [
+      {
+        "start": 0,
+        "end": 6,
+        "value": "Friday",
+        "entity": "appointment_date"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_date",
+        "start": 0,
+        "end": 6,
+        "confidence_entity": 0.9898684024810791,
+        "value": "Friday",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 7,
+        "end": 13,
+        "confidence_entity": 0.7349634766578674,
+        "value": "Waller",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  }
+]

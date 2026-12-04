@@ -271,8 +271,21 @@ TensorFlow).
 ### Comparing rounds and doctor names
 
 ```powershell
-# all rounds with the current intent labels -> results\round_2\comparison.json
-rasa_env\Scripts\python.exe scripts\compare_rounds.py round_0 round_1 round_2
+# all rounds with the current intent labels -> results\round_3\comparison.json
+rasa_env\Scripts\python.exe scripts\compare_rounds.py round_0 round_1 round_2 round_3
 # after changing DOCTORS in actions/actions.py: lookup table and synonyms
 rasa_env\Scripts\python.exe scripts\make_doctor_data.py
 ```
+
+### Pipeline experiments
+
+```powershell
+# train every config in configs\ once and test it on the held-out sets
+rasa_env\Scripts\python.exe scripts\run_experiments.py screen
+# 5-fold cross-validation for the named configs only
+rasa_env\Scripts\python.exe scripts\run_experiments.py cv A_control F_symptom_lookup_extractor
+# comparison.json and the fallback threshold sweep of one config
+rasa_env\Scripts\python.exe scripts\compare_experiments.py --sweep F_symptom_lookup_extractor
+```
+
+Finished configs are skipped, so a stopped run can be started again.

@@ -32,10 +32,16 @@ pipeline:
   # nlu_fallback instead of confidently guessing the wrong intent
   # (e.g. a vague "im sick" getting misread as "confirm")
 - name: FallbackClassifier
-  threshold: 0.4
+  threshold: 0.6  # chosen in round 3 (results/experiments/SUMMARY.md)
   ambiguity_threshold: 0.1
 
-  # Entity extractor: pulls out key info (doctor names, symptoms, times)
+  # Also finds the symptoms in the lookup table, which DIET often cuts short
+  # or misses
+- name: addons.symptom_lookup_extractor.SymptomLookupExtractor
+  use_regexes: false
+  use_lookup_tables: true
+
+  # Turns different spellings into one value
 - name: EntitySynonymMapper
 - name: ResponseSelector
   epochs: 100

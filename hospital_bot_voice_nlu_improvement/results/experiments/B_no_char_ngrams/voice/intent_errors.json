@@ -1,0 +1,194 @@
+[
+  {
+    "text": "So I'm I've been really stressed lately like work stuff, and I can't sleep and I think I should talk to someone.",
+    "intent": "describe_symptoms",
+    "intent_prediction": {
+      "name": "find_doctor",
+      "confidence": 0.850462019443512
+    }
+  },
+  {
+    "text": "Nafsiati Massail Key Liai Psychiatrist",
+    "intent": "find_doctor",
+    "intent_prediction": {
+      "name": "cancel_appointment",
+      "confidence": 0.7894535064697266
+    }
+  },
+  {
+    "text": "Psychiatrist",
+    "intent": "find_doctor",
+    "intent_prediction": {
+      "name": "select_option",
+      "confidence": 0.929660975933075
+    }
+  },
+  {
+    "text": "Good morning, I hope I am typing in the right place.",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "check_appointment",
+      "confidence": 0.3524743914604187
+    }
+  },
+  {
+    "text": "Asalom Olekum Beta.",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "confirm",
+      "confidence": 0.6787405610084534
+    }
+  },
+  {
+    "text": "Chukria",
+    "intent": "thank_you",
+    "intent_prediction": {
+      "name": "select_option",
+      "confidence": 0.9448408484458923
+    }
+  },
+  {
+    "text": "MJHia, point and chai.",
+    "intent": "book_appointment",
+    "intent_prediction": {
+      "name": "deny",
+      "confidence": 0.42529669404029846
+    }
+  },
+  {
+    "text": "Mary appointment, Katam Kar-Dain, Naha Asakta.",
+    "intent": "cancel_appointment",
+    "intent_prediction": {
+      "name": "book_appointment",
+      "confidence": 0.8283894062042236
+    }
+  },
+  {
+    "text": "Chihan",
+    "intent": "confirm",
+    "intent_prediction": {
+      "name": "select_option",
+      "confidence": 0.9448408484458923
+    }
+  },
+  {
+    "text": "Sarmybdht.hesubhusi.",
+    "intent": "describe_symptoms",
+    "intent_prediction": {
+      "name": "select_option",
+      "confidence": 0.9817482829093933
+    }
+  },
+  {
+    "text": "Mirror-blood pressure bowhat-high-reta-high-age-cal, Dr. Kodakanahai.",
+    "intent": "describe_symptoms",
+    "intent_prediction": {
+      "name": "check_appointment",
+      "confidence": 0.7759804725646973
+    }
+  },
+  {
+    "text": "Kimke, Dr. Konkon, see Hynup Kipaz.",
+    "intent": "find_doctor",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.972082793712616
+    }
+  },
+  {
+    "text": "Koi Dr. Duntanahai",
+    "intent": "find_doctor",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.9936948418617249
+    }
+  },
+  {
+    "text": "Yeah, and Hattie and Kadok are gone high.",
+    "intent": "find_doctor",
+    "intent_prediction": {
+      "name": "bot_challenge",
+      "confidence": 0.5942118763923645
+    }
+  },
+  {
+    "text": "Thic high bass at Nahai.",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "select_time",
+      "confidence": 0.9971401691436768
+    }
+  },
+  {
+    "text": "A Chasikai, main bod, main bulk cardahoon.",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "out_of_scope",
+      "confidence": 0.8682137131690979
+    }
+  },
+  {
+    "text": "Thanks, Kuta Haffers.",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "thank_you",
+      "confidence": 0.9775181412696838
+    }
+  },
+  {
+    "text": "Achemmet worked by",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "select_time",
+      "confidence": 0.6963412165641785
+    }
+  },
+  {
+    "text": "Sell them.",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "select_option",
+      "confidence": 0.9995654225349426
+    }
+  },
+  {
+    "text": "Deuce Rawala",
+    "intent": "select_option",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.5354928970336914
+    }
+  },
+  {
+    "text": "Some vars sub-adass page.",
+    "intent": "select_time",
+    "intent_prediction": {
+      "name": "out_of_scope",
+      "confidence": 0.8566442131996155
+    }
+  },
+  {
+    "text": "CHX",
+    "intent": "thank_you",
+    "intent_prediction": {
+      "name": "cancel_appointment",
+      "confidence": 0.5146172642707825
+    }
+  },
+  {
+    "text": "Chakra, bye.",
+    "intent": "thank_you",
+    "intent_prediction": {
+      "name": "goodbye",
+      "confidence": 0.9997695088386536
+    }
+  },
+  {
+    "text": "Cheetah Rahul Beta, Shokriya.",
+    "intent": "thank_you",
+    "intent_prediction": {
+      "name": "confirm",
+      "confidence": 0.6456931829452515
+    }
+  }
+]

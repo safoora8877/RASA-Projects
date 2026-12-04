@@ -1,0 +1,391 @@
+{
+  "round": "experiments/C_epochs200",
+  "created": "2026-12-04T22:43:39",
+  "git_head_at_run": "da3a561",
+  "uncommitted_changes_at_run": true,
+  "config": "configs/C_epochs200.yml",
+  "config_sha256": "1455fbef89b9ba505765c4fbc323722057081a7775142cdad0395a37c232a3ed",
+  "train_data_sha256": {
+    "data/nlu.yml": "ef536b4285cfa0d2c9d6bd560f4a6bc7ece53f4104faf594a8767249fc10bcd2",
+    "data/nlu_augmented.yml": "1aa6273a16e5bf1e78afb1062c9eb6bfb0c26d79f6057df53ba8d8bc02776d49",
+    "data/nlu_doctors.yml": "f8917016d7376d18f7bf2e771a1642e0e5989635cb78222f07bbec78d4d986c1",
+    "data/nlu_simulated.yml": "030dfe20ff0d340ef67e4f26aad6359702aa56f7a6f5f881900635d70ab5ba18",
+    "data/rules.yml": "48adc97e5f27474be52e22f134963148ac2b58f63a967f39a1f4571de02322e0",
+    "data/stories.yml": "e46c4b40f79d81f9e9891c352f792c65cb2e7eec5aa8ce5b324129d1ec4b0492"
+  },
+  "test_set_sha256": "d014d7d7b012ce065ba4d0d3df551b91c441248d4d753039d766e0212b7dd449",
+  "train_seconds": 646.7754969999987,
+  "cv_folds": 5,
+  "cv_fold_seed": 42,
+  "cv_excluded_intents": {},
+  "notes": {
+    "macro_f1": "mean F1 over the intents that have examples in that set (macro_f1_intents says how many)",
+    "top_confused_pairs": "from intent_errors.json; Rasa scores the intent the classifier chose before any fallback",
+    "fallback_rate": "share of examples for which the FallbackClassifier would answer nlu_fallback (recorded by rasa_eval_runner.py, listed in fallback_predictions.json)"
+  },
+  "cv_accuracy_by_file": null,
+  "sets": {
+    "test": {
+      "source": "eval/test_nlu.yml",
+      "intents": {
+        "examples": 63,
+        "accuracy": 0.8253968253968254,
+        "macro_f1": 0.7602240896358543,
+        "macro_f1_intents": 17,
+        "rasa_report_macro_avg_f1": 0.7602240896358543,
+        "weighted_f1": 0.8175359032501889,
+        "per_intent_f1": {
+          "ask_bot_capabilities": 0.0,
+          "book_appointment": 0.5,
+          "confirm": 0.5,
+          "out_of_scope": 0.5,
+          "ask_available_slots": 0.6666666666666666,
+          "thank_you": 0.6666666666666666,
+          "select_time": 0.7499999999999999,
+          "greet": 0.7499999999999999,
+          "goodbye": 0.8,
+          "select_doctor": 0.8571428571428571,
+          "select_option": 0.9333333333333333,
+          "deny": 1.0,
+          "describe_symptoms": 1.0,
+          "bot_challenge": 1.0,
+          "find_doctor": 1.0,
+          "cancel_appointment": 1.0,
+          "check_appointment": 1.0
+        },
+        "per_intent_support": {
+          "ask_available_slots": 1,
+          "thank_you": 2,
+          "deny": 3,
+          "book_appointment": 5,
+          "select_time": 5,
+          "confirm": 5,
+          "describe_symptoms": 9,
+          "select_option": 7,
+          "out_of_scope": 2,
+          "bot_challenge": 2,
+          "greet": 3,
+          "goodbye": 3,
+          "ask_bot_capabilities": 1,
+          "find_doctor": 5,
+          "cancel_appointment": 4,
+          "check_appointment": 3,
+          "select_doctor": 3
+        },
+        "errors": 11,
+        "top_confused_pairs": [
+          {
+            "intent": "confirm",
+            "predicted": "thank_you",
+            "count": 2
+          },
+          {
+            "intent": "ask_bot_capabilities",
+            "predicted": "book_appointment",
+            "count": 1
+          },
+          {
+            "intent": "book_appointment",
+            "predicted": "ask_bot_capabilities",
+            "count": 1
+          },
+          {
+            "intent": "book_appointment",
+            "predicted": "out_of_scope",
+            "count": 1
+          },
+          {
+            "intent": "book_appointment",
+            "predicted": "select_doctor",
+            "count": 1
+          }
+        ],
+        "fallback_count": 0,
+        "fallback_rate": 0.0
+      },
+      "entities": {
+        "DIETClassifier": {
+          "micro_f1": 0.8695652173913043,
+          "macro_f1": 0.7177363699102829,
+          "weighted_f1": 0.8572547702982486,
+          "per_entity_f1": {
+            "appointment_id": 0.0,
+            "specialty": 0.6666666666666666,
+            "symptom": 0.782608695652174,
+            "appointment_date": 0.8571428571428571,
+            "appointment_time": 1.0,
+            "doctor_name": 1.0
+          },
+          "per_entity_support": {
+            "appointment_date": 4,
+            "specialty": 2,
+            "appointment_time": 6,
+            "appointment_id": 1,
+            "symptom": 14,
+            "doctor_name": 10
+          }
+        }
+      }
+    },
+    "sim_test": {
+      "source": "eval/sim_test.yml",
+      "intents": {
+        "examples": 33,
+        "accuracy": 0.7575757575757576,
+        "macro_f1": 0.766407203907204,
+        "macro_f1_intents": 12,
+        "rasa_report_macro_avg_f1": 0.766407203907204,
+        "weighted_f1": 0.7787989787989787,
+        "per_intent_f1": {
+          "describe_symptoms": 0.4,
+          "confirm": 0.4,
+          "greet": 0.6666666666666666,
+          "thank_you": 0.75,
+          "check_appointment": 0.8,
+          "goodbye": 0.8,
+          "select_time": 0.8,
+          "find_doctor": 0.8,
+          "select_doctor": 0.8571428571428571,
+          "cancel_appointment": 0.923076923076923,
+          "out_of_scope": 1.0,
+          "bot_challenge": 1.0
+        },
+        "per_intent_support": {
+          "out_of_scope": 1,
+          "bot_challenge": 1,
+          "check_appointment": 3,
+          "goodbye": 3,
+          "greet": 2,
+          "thank_you": 4,
+          "cancel_appointment": 6,
+          "describe_symptoms": 2,
+          "select_time": 3,
+          "find_doctor": 2,
+          "select_doctor": 4,
+          "confirm": 2
+        },
+        "errors": 8,
+        "top_confused_pairs": [
+          {
+            "intent": "check_appointment",
+            "predicted": "describe_symptoms",
+            "count": 1
+          },
+          {
+            "intent": "confirm",
+            "predicted": "ask_bot_capabilities",
+            "count": 1
+          },
+          {
+            "intent": "describe_symptoms",
+            "predicted": "find_doctor",
+            "count": 1
+          },
+          {
+            "intent": "goodbye",
+            "predicted": "thank_you",
+            "count": 1
+          },
+          {
+            "intent": "greet",
+            "predicted": "describe_symptoms",
+            "count": 1
+          }
+        ],
+        "fallback_count": 4,
+        "fallback_rate": 0.12121212121212122
+      },
+      "entities": {
+        "DIETClassifier": {
+          "micro_f1": 0.8076923076923077,
+          "macro_f1": 0.8571428571428571,
+          "weighted_f1": 0.7901234567901234,
+          "per_entity_f1": {
+            "symptom": 0.3333333333333333,
+            "appointment_time": 0.6666666666666666,
+            "patient_id": 1.0,
+            "appointment_id": 1.0,
+            "doctor_name": 1.0,
+            "appointment_date": 1.0,
+            "specialty": 1.0
+          },
+          "per_entity_support": {
+            "patient_id": 1,
+            "appointment_time": 3,
+            "appointment_id": 4,
+            "symptom": 7,
+            "doctor_name": 6,
+            "appointment_date": 3,
+            "specialty": 3
+          }
+        }
+      }
+    },
+    "voice": {
+      "source": "eval/voice_test.yml",
+      "intents": {
+        "examples": 54,
+        "accuracy": 0.6666666666666666,
+        "macro_f1": 0.6555722055722056,
+        "macro_f1_intents": 13,
+        "rasa_report_macro_avg_f1": 0.6555722055722056,
+        "weighted_f1": 0.6730185452407674,
+        "per_intent_f1": {
+          "book_appointment": 0.0,
+          "goodbye": 0.4,
+          "greet": 0.5,
+          "find_doctor": 0.5714285714285715,
+          "describe_symptoms": 0.6,
+          "check_appointment": 0.6666666666666666,
+          "thank_you": 0.7272727272727272,
+          "select_time": 0.75,
+          "select_option": 0.8,
+          "cancel_appointment": 0.8000000000000002,
+          "select_doctor": 0.8181818181818182,
+          "confirm": 0.888888888888889,
+          "ask_available_slots": 1.0
+        },
+        "per_intent_support": {
+          "cancel_appointment": 5,
+          "find_doctor": 5,
+          "select_option": 2,
+          "goodbye": 6,
+          "confirm": 4,
+          "select_doctor": 11,
+          "describe_symptoms": 4,
+          "select_time": 4,
+          "ask_available_slots": 1,
+          "thank_you": 6,
+          "book_appointment": 2,
+          "greet": 3,
+          "check_appointment": 1
+        },
+        "errors": 18,
+        "top_confused_pairs": [
+          {
+            "intent": "book_appointment",
+            "predicted": "describe_symptoms",
+            "count": 1
+          },
+          {
+            "intent": "book_appointment",
+            "predicted": "select_doctor",
+            "count": 1
+          },
+          {
+            "intent": "cancel_appointment",
+            "predicted": "book_appointment",
+            "count": 1
+          },
+          {
+            "intent": "describe_symptoms",
+            "predicted": "select_time",
+            "count": 1
+          },
+          {
+            "intent": "find_doctor",
+            "predicted": "ask_bot_capabilities",
+            "count": 1
+          }
+        ],
+        "fallback_count": 4,
+        "fallback_rate": 0.07407407407407407
+      },
+      "entities": {
+        "DIETClassifier": {
+          "micro_f1": 0.7027027027027026,
+          "macro_f1": 0.7389185527116561,
+          "weighted_f1": 0.7040201178132213,
+          "per_entity_f1": {
+            "symptom": 0.3636363636363636,
+            "appointment_time": 0.6,
+            "doctor_name": 0.6896551724137931,
+            "appointment_date": 0.8571428571428571,
+            "appointment_id": 0.923076923076923,
+            "specialty": 1.0
+          },
+          "per_entity_support": {
+            "appointment_time": 5,
+            "symptom": 5,
+            "specialty": 2,
+            "appointment_date": 3,
+            "appointment_id": 6,
+            "doctor_name": 10
+          }
+        }
+      }
+    },
+    "voice_clean": {
+      "source": "eval/voice_test.yml without asr_garbled examples",
+      "intents": {
+        "examples": 25,
+        "accuracy": 0.96,
+        "macro_f1": 0.9555555555555556,
+        "macro_f1_intents": 12,
+        "rasa_report_macro_avg_f1": 0.9555555555555556,
+        "weighted_f1": 0.9573333333333334,
+        "per_intent_f1": {
+          "greet": 0.6666666666666666,
+          "describe_symptoms": 0.8,
+          "cancel_appointment": 1.0,
+          "thank_you": 1.0,
+          "confirm": 1.0,
+          "select_option": 1.0,
+          "goodbye": 1.0,
+          "check_appointment": 1.0,
+          "select_doctor": 1.0,
+          "select_time": 1.0,
+          "find_doctor": 1.0,
+          "ask_available_slots": 1.0
+        },
+        "per_intent_support": {
+          "cancel_appointment": 4,
+          "thank_you": 3,
+          "confirm": 2,
+          "describe_symptoms": 2,
+          "select_option": 1,
+          "greet": 2,
+          "goodbye": 2,
+          "check_appointment": 1,
+          "select_doctor": 2,
+          "select_time": 3,
+          "find_doctor": 2,
+          "ask_available_slots": 1
+        },
+        "errors": 1,
+        "top_confused_pairs": [
+          {
+            "intent": "greet",
+            "predicted": "describe_symptoms",
+            "count": 1
+          }
+        ],
+        "fallback_count": 0,
+        "fallback_rate": 0.0
+      },
+      "entities": {
+        "DIETClassifier": {
+          "micro_f1": 0.8571428571428572,
+          "macro_f1": 0.8601953601953601,
+          "weighted_f1": 0.8357283741899125,
+          "per_entity_f1": {
+            "symptom": 0.5714285714285715,
+            "appointment_time": 0.6666666666666665,
+            "appointment_id": 0.923076923076923,
+            "doctor_name": 1.0,
+            "specialty": 1.0,
+            "appointment_date": 1.0
+          },
+          "per_entity_support": {
+            "doctor_name": 5,
+            "symptom": 5,
+            "appointment_id": 6,
+            "specialty": 2,
+            "appointment_date": 3,
+            "appointment_time": 5
+          }
+        }
+      }
+    }
+  }
+}

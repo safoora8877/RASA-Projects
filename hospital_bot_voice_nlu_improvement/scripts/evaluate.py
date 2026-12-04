@@ -44,6 +44,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 from pathlib import Path
 
 import yaml
@@ -120,10 +121,12 @@ def rel(path):
     return Path(path).resolve().relative_to(ROOT).as_posix()
 
 
-def run(args, out_dir=None):
+def run(args, out_dir=None, cache=None):
     """Run the Rasa CLI. With out_dir, run it through rasa_eval_runner.py and
     record the fallback decisions in out_dir/fallback_predictions.json."""
     env = dict(os.environ)
+    if cache:
+        env["RASA_CACHE_DIRECTORY"] = str(cache)
     if out_dir is None:
         cmd = [sys.executable, "-m", "rasa"] + args
     else:
@@ -326,6 +329,33 @@ def add_sets(out, commit):
     print_metrics(added)
 
 
+def cross_validate(out, config, folds):
+    run(["test", "nlu", "--nlu", "data", "--config", str(config),
+         "--cross-validation", "--folds", str(folds), "--out", rel(out / "cv")],
+        out_dir=out / "cv")
+    for archive in out.rglob("*.tar.gz"):
+        archive.unlink()
+
+
+def data_hashes():
+    return {rel(p): sha256(p) for p in sorted(DATA_DIR.rglob("*.yml"))}
+
+
+def add_cv(out, config, folds):
+    """Add cross-validation to results made with --skip-cv."""
+    metrics = load_json(out / "metrics.json")
+    if metrics is None:
+        sys.exit(f"{rel(out)} has no metrics.json")
+    if metrics["train_data_sha256"] != data_hashes() or metrics["config_sha256"] != sha256(config):
+        sys.exit("The training data or the config changed since these results were made")
+    cross_validate(out, config, folds)
+    metrics["sets"] = {**set_metrics(out, {"cv": f"data/ ({folds}-fold cross-validation)"}),
+                       **metrics["sets"]}
+    metrics["cv_accuracy_by_file"] = cv_accuracy_by_file(out / "cv", intents_below(folds))
+    (out / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+    print_metrics(metrics["sets"])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("round_name", help="e.g. round_0")
@@ -334,10 +364,13 @@ def main():
     parser.add_argument("--force", action="store_true", help="overwrite the results of this round (hand-written .md files are kept)")
     parser.add_argument("--add-sets-from", metavar="COMMIT",
                         help="only test on the extra eval sets, with data and config from this commit")
+    parser.add_argument("--skip-cv", action="store_true", help="no cross-validation")
+    parser.add_argument("--cv-only", action="store_true",
+                        help="add cross-validation to results made with --skip-cv")
     args = parser.parse_args()
 
-    if not re.fullmatch(r"[A-Za-z0-9_.-]+", args.round_name):
-        sys.exit("round_name may only contain letters, digits, '_', '.', '-'")
+    if not re.fullmatch(r"(experiments/)?[A-Za-z0-9_.-]+", args.round_name):
+        sys.exit("round_name may only contain letters, digits, '_', '.', '-' (after an optional 'experiments/')")
     config = (ROOT / args.config).resolve()
     if not config.exists():
         sys.exit(f"Config not found: {config}")
@@ -347,6 +380,9 @@ def main():
     out = ROOT / "results" / args.round_name
     if args.add_sets_from:
         add_sets(out, args.add_sets_from)
+        return
+    if args.cv_only:
+        add_cv(out, config, args.folds)
         return
     old = [out / name for name in GENERATED if (out / name).exists()]
     if old:
@@ -369,8 +405,11 @@ def main():
     sets_tested = {}
 
     with tempfile.TemporaryDirectory(prefix="nlu_eval_") as tmp:
+        # An empty cache, so that the training time is a full training.
+        train_started = time.perf_counter()
         run(["train", "nlu", "--config", str(config), "--nlu", "data",
-             "--out", tmp, "--fixed-model-name", "eval_model"])
+             "--out", tmp, "--fixed-model-name", "eval_model"], cache=Path(tmp) / "cache")
+        train_seconds = time.perf_counter() - train_started
         model = Path(tmp) / "eval_model.tar.gz"
         if not model.exists():
             sys.exit(f"Trained model not found at {model}")
@@ -381,13 +420,9 @@ def main():
 
         sets_tested.update(test_extra_sets(model, out, tmp))
 
-    run(["test", "nlu", "--nlu", "data", "--config", str(config),
-         "--cross-validation", "--folds", str(args.folds), "--out", rel(out / "cv")],
-        out_dir=out / "cv")
-    sets_tested["cv"] = f"data/ ({args.folds}-fold cross-validation)"
-
-    for archive in out.rglob("*.tar.gz"):
-        archive.unlink()
+    if not args.skip_cv:
+        cross_validate(out, config, args.folds)
+        sets_tested["cv"] = f"data/ ({args.folds}-fold cross-validation)"
 
     metrics = {
         "round": args.round_name,
@@ -396,8 +431,9 @@ def main():
         "uncommitted_changes_at_run": bool(git("status", "--porcelain", "--", ".")),
         "config": rel(config),
         "config_sha256": sha256(config),
-        "train_data_sha256": {rel(p): sha256(p) for p in sorted(DATA_DIR.rglob("*.yml"))},
+        "train_data_sha256": data_hashes(),
         "test_set_sha256": sha256(TEST_SET),
+        "train_seconds": train_seconds,  # one full training, including Rasa's start-up
         "cv_folds": args.folds,
         "cv_fold_seed": SEED,
         # Rasa's cross-validation drops intents with fewer examples than
@@ -412,7 +448,8 @@ def main():
                              "answer nlu_fallback (recorded by rasa_eval_runner.py, "
                              "listed in fallback_predictions.json)",
         },
-        "cv_accuracy_by_file": cv_accuracy_by_file(out / "cv", intents_below(args.folds)),
+        "cv_accuracy_by_file": None if args.skip_cv
+        else cv_accuracy_by_file(out / "cv", intents_below(args.folds)),
         "sets": set_metrics(out, sets_tested),
     }
 

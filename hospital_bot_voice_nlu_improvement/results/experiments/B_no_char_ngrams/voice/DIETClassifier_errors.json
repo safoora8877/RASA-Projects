@@ -1,0 +1,604 @@
+[
+  {
+    "text": "Dr. Zara Key Slots Cab Cab available Hain is weak.",
+    "entities": [
+      {
+        "start": 0,
+        "end": 8,
+        "value": "Dr. Zara",
+        "entity": "doctor_name"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 0,
+        "end": 8,
+        "confidence_entity": 0.9843615293502808,
+        "value": "Dr. Zara",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "doctor_name",
+        "start": 23,
+        "end": 26,
+        "confidence_entity": 0.9532598853111267,
+        "value": "Cab",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Got to cancel my APT exams clash.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "appointment_id",
+        "start": 17,
+        "end": 20,
+        "confidence_entity": 0.9468269944190979,
+        "value": "APT",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "My knees have been aching terribly for a few weeks now and the stairs are getting very hard for me.",
+    "entities": [
+      {
+        "start": 3,
+        "end": 25,
+        "value": "knees have been aching",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "Nafsiati Massail Key Liai Psychiatrist",
+    "entities": [
+      {
+        "start": 26,
+        "end": 38,
+        "value": "Psychiatrist",
+        "entity": "specialty"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 0,
+        "end": 8,
+        "confidence_entity": 0.722777783870697,
+        "value": "Nafsiati",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "specialty",
+        "start": 26,
+        "end": 38,
+        "confidence_entity": 0.4415155053138733,
+        "value": "Psychiatrist",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Asalom Olekum Beta.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 14,
+        "end": 18,
+        "confidence_entity": 0.5864717960357666,
+        "value": "Beta",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Thursday at 11 in the morning would be lovely.",
+    "entities": [
+      {
+        "start": 0,
+        "end": 8,
+        "value": "Thursday",
+        "entity": "appointment_date"
+      },
+      {
+        "start": 12,
+        "end": 29,
+        "value": "11 in the morning",
+        "entity": "appointment_time"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_date",
+        "start": 0,
+        "end": 8,
+        "confidence_entity": 0.9995001554489136,
+        "value": "Thursday",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 12,
+        "end": 14,
+        "confidence_entity": 0.8001799583435059,
+        "value": "11",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Friday Waller.",
+    "entities": [
+      {
+        "start": 0,
+        "end": 6,
+        "value": "Friday",
+        "entity": "appointment_date"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_date",
+        "start": 0,
+        "end": 6,
+        "confidence_entity": 0.9898684024810791,
+        "value": "Friday",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 7,
+        "end": 13,
+        "confidence_entity": 0.7349634766578674,
+        "value": "Waller",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Good afternoon, kindly book me in with Dr. Sara.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 39,
+        "end": 47,
+        "confidence_entity": 0.9995321035385132,
+        "value": "Dr. Sara",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Mary appointment, Katam Kar-Dain, Naha Asakta.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 39,
+        "end": 45,
+        "confidence_entity": 0.5623218417167664,
+        "value": "Asakta",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Jai Han Kar Dijai",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 12,
+        "end": 17,
+        "confidence_entity": 0.7530921101570129,
+        "value": "Dijai",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Mirror-blood pressure bowhat-high-reta-high-age-cal, Dr. Kodakanahai.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 53,
+        "end": 68,
+        "confidence_entity": 0.9868876338005066,
+        "value": "Dr. Kodakanahai",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Kimke, Dr. Konkon, see Hynup Kipaz.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 0,
+        "end": 5,
+        "confidence_entity": 0.669454038143158,
+        "value": "Kimke",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 7,
+        "end": 17,
+        "confidence_entity": 0.9790405035018921,
+        "value": "Dr. Konkon",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 23,
+        "end": 34,
+        "confidence_entity": 0.9101165533065796,
+        "value": "Hynup Kipaz",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Koi Dr. Duntanahai",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 4,
+        "end": 18,
+        "confidence_entity": 0.9834369421005249,
+        "value": "Dr. Duntanahai",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Thic high bass at Nahai.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "appointment_date",
+        "start": 0,
+        "end": 4,
+        "confidence_entity": 0.8138826489448547,
+        "value": "Thic",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "appointment_date",
+        "start": 18,
+        "end": 23,
+        "confidence_entity": 0.8102160096168518,
+        "value": "Nahai",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Could I please see Dr. Karen?",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 19,
+        "end": 28,
+        "confidence_entity": 0.996819257736206,
+        "value": "Dr. Karen",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "I'm so like doctor, Sara I guess.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 20,
+        "end": 24,
+        "confidence_entity": 0.6961469054222107,
+        "value": "Dr. Sara",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Dr. Sara, please.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 0,
+        "end": 8,
+        "confidence_entity": 0.9993878602981567,
+        "value": "Dr. Sara",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Jai Doctor, F-Commit Key Pause.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 0,
+        "end": 3,
+        "confidence_entity": 0.7495846748352051,
+        "value": "Jai",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 25,
+        "end": 30,
+        "confidence_entity": 0.8643831610679626,
+        "value": "Pause",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Jai Doctor, Hassan Ki Paz Lik De Jai.",
+    "entities": [
+      {
+        "start": 12,
+        "end": 18,
+        "value": "Hassan",
+        "entity": "doctor_name"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 0,
+        "end": 3,
+        "confidence_entity": 0.8048650622367859,
+        "value": "Jai",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 12,
+        "end": 18,
+        "confidence_entity": 0.9445773363113403,
+        "value": "Dr. Hassan",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "doctor_name",
+        "start": 26,
+        "end": 29,
+        "confidence_entity": 0.4604874551296234,
+        "value": "Lik",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 30,
+        "end": 36,
+        "confidence_entity": 0.7524393796920776,
+        "value": "De Jai",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Jai Doctor, Hassan Kipha's Lick Dijai.",
+    "entities": [
+      {
+        "start": 12,
+        "end": 18,
+        "value": "Hassan",
+        "entity": "doctor_name"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 0,
+        "end": 3,
+        "confidence_entity": 0.8014105558395386,
+        "value": "Jai",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 12,
+        "end": 24,
+        "confidence_entity": 0.9167075157165527,
+        "value": "Hassan Kipha",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 27,
+        "end": 37,
+        "confidence_entity": 0.9532085657119751,
+        "value": "Lick Dijai",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Jai Doctor, Hassan Ki Paz-Lik Dijai",
+    "entities": [
+      {
+        "start": 12,
+        "end": 18,
+        "value": "Hassan",
+        "entity": "doctor_name"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 0,
+        "end": 3,
+        "confidence_entity": 0.947851300239563,
+        "value": "Jai",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 12,
+        "end": 18,
+        "confidence_entity": 0.9422216415405273,
+        "value": "Dr. Hassan",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "doctor_name",
+        "start": 22,
+        "end": 35,
+        "confidence_entity": 0.5897236466407776,
+        "value": "Paz-Lik Dijai",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Jai doctor, Hassan Kipha's lick to jai.",
+    "entities": [
+      {
+        "start": 12,
+        "end": 18,
+        "value": "Hassan",
+        "entity": "doctor_name"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 12,
+        "end": 24,
+        "confidence_entity": 0.5917447209358215,
+        "value": "Hassan Kipha",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Jai Doctor, Hassan Kipaz Lik De Jai.",
+    "entities": [
+      {
+        "start": 12,
+        "end": 18,
+        "value": "Hassan",
+        "entity": "doctor_name"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 0,
+        "end": 3,
+        "confidence_entity": 0.9319592118263245,
+        "value": "Jai",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 12,
+        "end": 18,
+        "confidence_entity": 0.9354199767112732,
+        "value": "Dr. Hassan",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "doctor_name",
+        "start": 19,
+        "end": 24,
+        "confidence_entity": 0.5584820508956909,
+        "value": "Kipaz",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 25,
+        "end": 28,
+        "confidence_entity": 0.581179141998291,
+        "value": "Lik",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 29,
+        "end": 35,
+        "confidence_entity": 0.7591728568077087,
+        "value": "De Jai",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Deuce Rawala",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 6,
+        "end": 12,
+        "confidence_entity": 0.6642146706581116,
+        "value": "Rawala",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Cheetah Rahul Beta, Shokriya.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 20,
+        "end": 28,
+        "confidence_entity": 0.7559371590614319,
+        "value": "Shokriya",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  }
+]

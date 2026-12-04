@@ -241,7 +241,7 @@ Rasa recommends at least 10–15 varied examples per intent. Below that:
 
 Each round is run with `scripts/evaluate.py <round>` (see
 [`docs/RUNNING.md`](docs/RUNNING.md)) and writes `results/<round>/`. The
-numbers below come from [`results/round_2/comparison.json`](results/round_2/comparison.json)
+numbers below come from [`results/round_3/comparison.json`](results/round_3/comparison.json)
 (shown with 3 decimals). The explanation of each round
 is in its `SUMMARY.md`.
 
@@ -266,6 +266,7 @@ is in its `SUMMARY.md`.
 | [round_0](results/round_0/SUMMARY.md) | Baseline (voice bot as shipped, `random_seed: 42` added) | 0.731 | 0.648 | 0.724 | 0.163 | 0.763 | 0.762 | 0.640 | 0.728 | 0.079 | 0.806 |
 | [round_1](results/round_1/SUMMARY.md) | 176 training sentences from simulated users | 0.781 | 0.743 | 0.777 | 0.082 | 0.845 | 0.794 | 0.727 | 0.800 | 0.048 | 0.806 |
 | [round_2](results/round_2/SUMMARY.md) | Training data fixes | 0.795 | 0.783 | 0.793 | 0.051 | 0.848 | 0.825 | 0.768 | 0.828 | 0.016 | 0.870 |
+| [round_3](results/round_3/SUMMARY.md) | Pipeline experiments: symptom lookup extractor, fallback threshold 0.6 | 0.788 | 0.770 | 0.784 | 0.100 | 0.896 | 0.857 | 0.800 | 0.861 | 0.095 | 0.959 |
 
 `ask_available_doctors` was merged into `find_doctor` in round_2, so rounds 0 and 1
 were scored again with the new labels. Their numbers differ a little from their own
@@ -273,7 +274,13 @@ summaries.
 
 The CV columns are measured on different sentences, because the training data grew.
 On the 241 original sentences that every round tested, CV accuracy went
-0.726 → 0.817 → 0.855.
+0.726 → 0.817 → 0.855 → 0.859.
+
+**Round 3** compared seven pipeline configs on the same data
+([`results/experiments/SUMMARY.md`](results/experiments/SUMMARY.md)). None recognised intents
+better than the round 2 config. The chosen one recognises symptoms better. The higher
+fallback rate is intended: the bot asks again instead of acting on an unsure guess. The
+intent scores differ from round 2 only because of examples added to the training data in between.
 
 **Simulated-user test sets** (never trained on; made in round 1, and round 0 was
 scored on them afterwards. "Readable voice" leaves out the unreadable transcripts):
@@ -283,6 +290,7 @@ scored on them afterwards. "Readable voice" leaves out the unreadable transcript
 | round_0 | 0.667 | 0.578 | 0.769 | 0.152 | 0.593 | 0.527 | 0.377 | 0.148 | 0.800 | 0.731 | 0.588 | 0.040 |
 | round_1 | 0.758 | 0.709 | 0.833 | 0.030 | 0.630 | 0.569 | 0.667 | 0.093 | 0.880 | 0.828 | 0.766 | 0.000 |
 | round_2 | 0.818 | 0.830 | 0.824 | 0.061 | 0.685 | 0.632 | 0.696 | 0.056 | 0.960 | 0.956 | 0.792 | 0.000 |
+| round_3 | 0.818 | 0.837 | 0.800 | 0.182 | 0.722 | 0.720 | 0.754 | 0.185 | 0.960 | 0.956 | 0.857 | 0.000 |
 
 The typed set has 33 sentences and the voice set 54; 29 of the voice
 transcripts are unreadable or have a misheard doctor's name.

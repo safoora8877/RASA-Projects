@@ -1,9 +1,10 @@
-"""Compare evaluation rounds with one set of intent labels.
+r"""Compare evaluation rounds with one set of intent labels.
 
 Rounds before round_2 were scored with the old labels. This script rebuilds
 each round's intent confusion counts from results/<round>/<set>/ and applies
 the changes logged in eval/CHANGELOG.md, then writes
-results/<last round>/comparison.json. Entity scores are copied unchanged.
+results/<last round>/comparison.json. Entity scores are copied unchanged; from round_3 on
+they are computed over all entity extractors together (predictions.json).
 
     rasa_env\Scripts\python.exe scripts\compare_rounds.py round_0 round_1 round_2
 """
@@ -15,13 +16,14 @@ import sys
 
 import yaml
 
+from compare_experiments import entity_f1, has_entity_error
 from evaluate import ROOT, normalise
 
 SETS = ["cv", "test", "sim_test", "voice", "voice_clean"]
 MERGED = {"ask_available_doctors": "find_doctor"}
 RELABELLED_FROM = "round_2"  # first round scored with the new labels
 # Commit whose data/ each round was trained on (for the same-sentence CV comparison).
-DATA_COMMITS = {"round_0": "1649dde", "round_1": "6bbae25"}
+DATA_COMMITS = {"round_0": "1649dde", "round_1": "6bbae25", "round_2": "e02860e"}
 
 
 def load(path):
@@ -105,6 +107,8 @@ def main():
             if name < RELABELLED_FROM:
                 pairs = relabel(pairs, errors, s)
             entities = (saved["entities"] or {}).get("DIETClassifier") or {}
+            if (folder / s / "predictions.json").exists():
+                entities = entity_f1(load(folder / s / "predictions.json"))
             result["rounds"][name][s] = {
                 **scores(pairs), "fallback_rate": saved["intents"]["fallback_rate"],
                 "entity_micro_f1": entities.get("micro_f1"),
@@ -133,7 +137,11 @@ def main():
         # ("missed") or wrongly added ("extra") entity of each type.
         counts = {}
         for name in last:
-            errors = load(ROOT / "results" / name / "cv" / "DIETClassifier_errors.json")
+            cv = ROOT / "results" / name / "cv"
+            if (cv / "predictions.json").exists():
+                errors = [p for p in load(cv / "predictions.json") if has_entity_error(p)]
+            else:
+                errors = load(cv / "DIETClassifier_errors.json")
             c = collections.defaultdict(lambda: {"missed": 0, "extra": 0})
             for e in errors:
                 if normalise(e["text"]) not in both:

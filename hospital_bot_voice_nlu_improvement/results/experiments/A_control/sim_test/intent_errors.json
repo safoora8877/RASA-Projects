@@ -1,0 +1,50 @@
+[
+  {
+    "text": "cancle my apointmnt pls",
+    "intent": "cancel_appointment",
+    "intent_prediction": {
+      "name": "check_appointment",
+      "confidence": 0.5577245950698853
+    }
+  },
+  {
+    "text": "twisted my ankle playing football, kinda swollen",
+    "intent": "describe_symptoms",
+    "intent_prediction": {
+      "name": "cancel_appointment",
+      "confidence": 0.4435324966907501
+    }
+  },
+  {
+    "text": "cya",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "thank_you",
+      "confidence": 0.4503733813762665
+    }
+  },
+  {
+    "text": "Hi there! Hope you're having a good day, mine's been a bit rough honestly.",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "ask_bot_capabilities",
+      "confidence": 0.4732934236526489
+    }
+  },
+  {
+    "text": "Friday morning at nine would be perfect since I work from home that day.",
+    "intent": "select_time",
+    "intent_prediction": {
+      "name": "confirm",
+      "confidence": 0.9124173521995544
+    }
+  },
+  {
+    "text": "Perfect, you're the best!",
+    "intent": "thank_you",
+    "intent_prediction": {
+      "name": "confirm",
+      "confidence": 0.9860391616821289
+    }
+  }
+]

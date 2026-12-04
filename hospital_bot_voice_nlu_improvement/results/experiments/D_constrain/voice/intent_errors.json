@@ -1,0 +1,122 @@
+[
+  {
+    "text": "Good morning, I hope I am typing in the right place.",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "describe_symptoms",
+      "confidence": 0.856354296207428
+    }
+  },
+  {
+    "text": "Mary appointment, Katam Kar-Dain, Naha Asakta.",
+    "intent": "cancel_appointment",
+    "intent_prediction": {
+      "name": "book_appointment",
+      "confidence": 0.8657089471817017
+    }
+  },
+  {
+    "text": "Jai Han Kar Dijai",
+    "intent": "confirm",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.3664160668849945
+    }
+  },
+  {
+    "text": "Sarmybdht.hesubhusi.",
+    "intent": "describe_symptoms",
+    "intent_prediction": {
+      "name": "out_of_scope",
+      "confidence": 0.4709896743297577
+    }
+  },
+  {
+    "text": "Kimke, Dr. Konkon, see Hynup Kipaz.",
+    "intent": "find_doctor",
+    "intent_prediction": {
+      "name": "ask_available_slots",
+      "confidence": 0.6455549597740173
+    }
+  },
+  {
+    "text": "Koi Dr. Duntanahai",
+    "intent": "find_doctor",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.9639760255813599
+    }
+  },
+  {
+    "text": "Yeah, and Hattie and Kadok are gone high.",
+    "intent": "find_doctor",
+    "intent_prediction": {
+      "name": "confirm",
+      "confidence": 0.2889414429664612
+    }
+  },
+  {
+    "text": "Thic high bass at Nahai.",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "describe_symptoms",
+      "confidence": 0.6472014784812927
+    }
+  },
+  {
+    "text": "A Chasikai, main bod, main bulk cardahoon.",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "describe_symptoms",
+      "confidence": 0.9989591836929321
+    }
+  },
+  {
+    "text": "Thanks, Kuta Haffers.",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "thank_you",
+      "confidence": 0.9939216375350952
+    }
+  },
+  {
+    "text": "Achemmet worked by",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "out_of_scope",
+      "confidence": 0.31055402755737305
+    }
+  },
+  {
+    "text": "Sell them.",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "select_option",
+      "confidence": 0.9457657337188721
+    }
+  },
+  {
+    "text": "Jai Doctor, F-Commit Key Pause.",
+    "intent": "select_doctor",
+    "intent_prediction": {
+      "name": "out_of_scope",
+      "confidence": 0.7940919399261475
+    }
+  },
+  {
+    "text": "Some vars sub-adass page.",
+    "intent": "select_time",
+    "intent_prediction": {
+      "name": "out_of_scope",
+      "confidence": 0.44494959712028503
+    }
+  },
+  {
+    "text": "Chakra, bye.",
+    "intent": "thank_you",
+    "intent_prediction": {
+      "name": "goodbye",
+      "confidence": 0.9989455342292786
+    }
+  }
+]

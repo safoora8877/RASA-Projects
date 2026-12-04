@@ -1,0 +1,49 @@
+[
+  {
+    "text": "what specialists are there",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "specialty",
+        "start": 5,
+        "end": 16,
+        "confidence_entity": 0.8728085160255432,
+        "value": "specialists",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "tomorrow afternoon",
+    "entities": [
+      {
+        "start": 0,
+        "end": 8,
+        "value": "tomorrow",
+        "entity": "appointment_date"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "I feel tired all the time",
+    "entities": [
+      {
+        "start": 7,
+        "end": 25,
+        "value": "tired all the time",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 7,
+        "end": 16,
+        "confidence_entity": 0.4865856468677521,
+        "value": "tired all",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  }
+]
