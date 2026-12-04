@@ -5,13 +5,13 @@
 # ══════════════════════════════════════════════════════════════════
 #
 # Original symptom-first booking flow:
-#   ActionRecommendDoctor   reads: symptom            sets: recommended_specialization,
+#   ActionRecommendDoctor   reads: symptom            sets: recommended_specialty,
 #                                                            doctor_options, awaiting_selection
 #   ActionShowSlots         reads: doctor_name,        sets: doctor_name (normalized to its
-#                                  recommended_specialization   canonical "Dr. <Name>" form),
+#                                  recommended_specialty   canonical "Dr. <Name>" form),
 #                                                            time_options, awaiting_selection
 #                           Resolves whatever the user typed ("dr nida", "Nida", "DR. HASSAN")
-#                           against DOCTORS[specialization] via resolve_doctor_name() before
+#                           against DOCTORS[specialty] via resolve_doctor_name() before
 #                           doing the slots lookup - a raw string match used to throw a
 #                           misleading "couldn't find slots" for any case/punctuation
 #                           difference from the stored "Dr. Nida"-style key, even though the
@@ -320,7 +320,7 @@ DOCTORS = {
     }
 }
 
-# ── Symptom → Specialization mapping ─────────────────────────────
+# ── Symptom → Specialty mapping ─────────────────────────────
 SYMPTOM_MAP = {
     "chest pain": "Cardiologist",
     "heart palpitations": "Cardiologist",
@@ -548,8 +548,8 @@ def _which_one_text(ambiguous: List[str], options: List[str]) -> str:
 
 def format_doctor_directory(indent: str = "  ") -> str:
     lines = []
-    for specialization, info in DOCTORS.items():
-        lines.append(f"{indent}• {specialization}: {', '.join(info['doctors'])}")
+    for specialty, info in DOCTORS.items():
+        lines.append(f"{indent}• {specialty}: {', '.join(info['doctors'])}")
     return "\n".join(lines)
 
 
@@ -634,14 +634,14 @@ def option_buttons(options: List[str], numbered: bool = False) -> List[Dict[str,
     return buttons
 
 
-def resolve_doctor_name(raw_name: str, specialization: str) -> Optional[str]:
+def resolve_doctor_name(raw_name: str, specialty: str) -> Optional[str]:
     """
     Match free-typed text like "dr nida", "Nida", "DR. HASSAN" against the
-    canonical "Dr. <Name>" keys DOCTORS[specialization] stores slots under.
-    Returns the canonical name, or None if nothing in that specialization's
+    canonical "Dr. <Name>" keys DOCTORS[specialty] stores slots under.
+    Returns the canonical name, or None if nothing in that specialty's
     list plausibly matches (a genuinely unknown/mistyped doctor).
     """
-    if not raw_name or specialization not in DOCTORS:
+    if not raw_name or specialty not in DOCTORS:
         return None
 
     def normalize(name: str) -> str:
@@ -652,7 +652,7 @@ def resolve_doctor_name(raw_name: str, specialization: str) -> Optional[str]:
     if not target:
         return None
 
-    for doctor in DOCTORS[specialization]["doctors"]:
+    for doctor in DOCTORS[specialty]["doctors"]:
         doctor_normalized = normalize(doctor)
         if target == doctor_normalized or target in doctor_normalized:
             return doctor
@@ -716,19 +716,19 @@ class ActionRecommendDoctor(Action):
                 )
             return []
 
-        # Match symptom to specialization
-        specialization = None
+        # Match symptom to specialty
+        specialty = None
         for key in SYMPTOM_MAP:
             if key.lower() in symptom.lower():
-                specialization = SYMPTOM_MAP[key]
+                specialty = SYMPTOM_MAP[key]
                 break
 
         # Default to General Physician if no match found
-        if not specialization:
-            specialization = "General Physician"
+        if not specialty:
+            specialty = "General Physician"
 
-        # Get list of available doctors for that specialization
-        available_doctors = DOCTORS[specialization]["doctors"]
+        # Get list of available doctors for that specialty
+        available_doctors = DOCTORS[specialty]["doctors"]
         doctors_list = "\n".join(
             [f"  {i+1}. {doc}" for i, doc in enumerate(available_doctors)]
         )
@@ -738,7 +738,7 @@ class ActionRecommendDoctor(Action):
             # so labels aren't truncated on a phone.
             dispatcher.utter_message(
                 text=f"I'm sorry to hear that. Based on your symptoms, I'd recommend seeing "
-                     f"a {specialization}.\n"
+                     f"a {specialty}.\n"
                      f"Which doctor would you prefer? Tap one below or type a name.",
                 buttons=option_buttons(available_doctors),
                 button_type="vertical",
@@ -746,14 +746,14 @@ class ActionRecommendDoctor(Action):
         else:
             dispatcher.utter_message(
                 text=f"I'm sorry to hear that. Based on your symptoms, I'd recommend seeing "
-                     f"a {specialization}.\n\n"
+                     f"a {specialty}.\n\n"
                      f"Available doctors:\n{doctors_list}\n\n"
                      f"Which doctor would you prefer? Tap one below, type a name, or just the number.",
                 buttons=option_buttons(available_doctors),
             )
 
         return [
-            SlotSet("recommended_specialization", specialization),
+            SlotSet("recommended_specialty", specialty),
             SlotSet("doctor_options", available_doctors),
             SlotSet("awaiting_selection", "doctor"),
         ]
@@ -770,7 +770,7 @@ class ActionShowSlots(Action):
             domain: dict) -> list:
 
         doctor_name = tracker.get_slot("doctor_name")
-        specialization = tracker.get_slot("recommended_specialization")
+        specialty = tracker.get_slot("recommended_specialty")
 
         # Spoken input can name two doctors from the list just shown ("Ahmed
         # or Aisha"); the entity extractor then picks one at random. Ask
@@ -783,7 +783,7 @@ class ActionShowSlots(Action):
                 dispatcher.utter_message(text=_which_one_text(ambiguous, doctor_options))
                 return [SlotSet("doctor_name", None), SlotSet("awaiting_selection", "doctor")]
 
-        if not doctor_name or not specialization:
+        if not doctor_name or not specialty:
             dispatcher.utter_message(
                 text="I couldn't quite catch which doctor you meant. Could you say the "
                      "doctor's name, or pick a number from the list I showed you?"
@@ -797,21 +797,21 @@ class ActionShowSlots(Action):
         # doctor had no slots, when really the doctor just wasn't found at
         # all. select_doctor/ask_available_doctors already showed the user a
         # real list a moment earlier, so an exact match is the fast path.
-        specialization_doctors = DOCTORS.get(specialization, {})
+        specialty_doctors = DOCTORS.get(specialty, {})
         canonical_name = (
-            doctor_name if doctor_name in specialization_doctors.get("slots", {})
-            else resolve_doctor_name(doctor_name, specialization)
+            doctor_name if doctor_name in specialty_doctors.get("slots", {})
+            else resolve_doctor_name(doctor_name, specialty)
         )
 
         if canonical_name is None:
-            available = ", ".join(specialization_doctors.get("doctors", []))
+            available = ", ".join(specialty_doctors.get("doctors", []))
             dispatcher.utter_message(
-                text=f"I don't have a doctor named \"{doctor_name}\" under {specialization}. "
+                text=f"I don't have a doctor named \"{doctor_name}\" under {specialty}. "
                      f"The doctors I have are: {available}."
             )
             return []
 
-        time_slots = specialization_doctors["slots"][canonical_name]
+        time_slots = specialty_doctors["slots"][canonical_name]
         slots_list = "\n".join(
             [f"  {i+1}. {slot}" for i, slot in enumerate(time_slots)]
         )
@@ -899,8 +899,8 @@ class ActionHandleSelection(Action):
                 return []
 
             doctor_name = selected
-            specialization = tracker.get_slot("recommended_specialization")
-            time_slots = DOCTORS.get(specialization, {}).get("slots", {}).get(doctor_name, [])
+            specialty = tracker.get_slot("recommended_specialty")
+            time_slots = DOCTORS.get(specialty, {}).get("slots", {}).get(doctor_name, [])
 
             dispatcher.utter_message(text=f"Great choice! You've selected {doctor_name}.")
 
@@ -1638,17 +1638,17 @@ class ActionFindDoctor(Action):
             "action_find_doctor: hospital API unavailable, "
             "falling back to local DOCTORS directory"
         )
-        matched_specialization = None
+        matched_specialty = None
         for key in DOCTORS:
             if key.lower() == specialty.lower() or specialty.lower() in key.lower():
-                matched_specialization = key
+                matched_specialty = key
                 break
 
-        if matched_specialization:
-            names = DOCTORS[matched_specialization]["doctors"]
+        if matched_specialty:
+            names = DOCTORS[matched_specialty]["doctors"]
             dispatcher.utter_message(
                 text="(Our live system is unreachable right now - showing offline results.)\n"
-                     f"Available {matched_specialization} doctors:\n"
+                     f"Available {matched_specialty} doctors:\n"
                      + "\n".join(f"{bullet}{n}" for n in names),
                 buttons=feedback,
             )

@@ -33,7 +33,6 @@ intents:
 entities:
   - symptom
   - doctor_name
-  - specialization
   - appointment_date
   - appointment_time
   - patient_id
@@ -87,7 +86,7 @@ slots:
           - active_loop: appointment_form
             requested_slot: appointment_time
 
-  recommended_specialization:
+  recommended_specialty:
     type: text
     mappings:
       - type: custom  # filled by our custom action, not directly from user
