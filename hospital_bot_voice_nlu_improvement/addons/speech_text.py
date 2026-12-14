@@ -49,6 +49,49 @@ def _apt_replacement(match: "re.Match") -> str:
     return "APT-" + _SPOKEN_NUMBERS.get(number, number)
 _SHORT_MESSAGE_WORDS = 3
 
+# Spoken dates and times as Whisper writes them (KI-10): "14 slash 0 1 slash
+# 2027", "0 3 slash 0 2 slash 2027", "1030", "15 0 0".
+_SLASH = r"\s*(?:slash|/)\s*"
+_SPOKEN_DATE_RE = re.compile(
+    r"\b(\d(?: ?\d)?)" + _SLASH + r"(\d(?: ?\d)?)" + _SLASH + r"(\d(?: ?\d){1,3})\b", re.IGNORECASE)
+# The whole message is a time: three or four digits, spaces allowed, an
+# optional "at" before and a.m./p.m. after. One or two digits stay as they
+# are ("2" is a list choice).
+_SPOKEN_TIME_RE = re.compile(
+    r"^(at\s+)?((?:\d\s*){3,4}?)\s*(a\.?\s?m\.?|p\.?\s?m\.?)?[.!?]*$", re.IGNORECASE)
+
+
+def _date_replacement(match: "re.Match") -> str:
+    day, month, year = (re.sub(r"\s", "", g) for g in match.groups())
+    if not (1 <= int(day) <= 31 and 1 <= int(month) <= 12):
+        return match.group(0)
+    return f"{int(day):02d}/{int(month):02d}/{year}"
+
+
+def normalise_spoken_date(text: Optional[Text]) -> Text:
+    """"14 slash 0 1 slash 2027" -> "14/01/2027"; other text unchanged."""
+    return _SPOKEN_DATE_RE.sub(_date_replacement, text or "")
+
+
+def normalise_spoken_time(text: Optional[Text]) -> Text:
+    """A message that is only a time: "1030" -> "10:30", "15 0 0" -> "15:00",
+    "930 p.m." -> "9:30 pm". Anything else is returned unchanged."""
+    text = (text or "").strip()
+    match = _SPOKEN_TIME_RE.match(text)
+    if not match:
+        return text
+    digits = re.sub(r"\s", "", match.group(2))
+    hour, minute = int(digits[:-2]), int(digits[-2:])
+    if hour > 23 or minute > 59:
+        return text
+    ampm = re.sub(r"[^ap]", "", (match.group(3) or "").lower())
+    return (match.group(1) or "") + f"{hour}:{minute:02d}" + (f" {ampm}m" if ampm else "")
+
+
+def normalise_spoken_numbers(text: Optional[Text]) -> Text:
+    """Spoken dates and times in the shape the forms accept (KI-10)."""
+    return normalise_spoken_time(normalise_spoken_date(text))
+
 
 def clean_transcript(text: Optional[Text], doctors: Optional[Iterable[Text]] = None) -> Text:
     """Normalises a spoken transcript so it reads like typed text.
@@ -60,12 +103,16 @@ def clean_transcript(text: Optional[Text], doctors: Optional[Iterable[Text]] = N
     - "doctor <name>" -> "Dr. <name>" when <name> is a known doctor
       ("doctor nida" -> "Dr. Nida"), so the NLU sees the form it was trained
       on; unknown names are left alone
+    - spoken dates and times: "14 slash 0 1 slash 2027" -> "14/01/2027",
+      "1030" -> "10:30", "15 0 0" -> "15:00" (normalise_spoken_numbers)
     """
     if not text:
         return ""
     original = text
     cleaned = " ".join(text.split())
 
+    # Spoken dates and times -> "14/01/2027", "10:30" (KI-10).
+    cleaned = normalise_spoken_numbers(cleaned)
     if len(cleaned.split()) <= _SHORT_MESSAGE_WORDS:
         cleaned = _TRAILING_PUNCT.sub("", cleaned).strip()
 

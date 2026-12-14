@@ -25,7 +25,7 @@ spoken). Simulated users only; no real users took part.
 | KI-7 | Choice by position ("the frist one", "the earliest one") not understood | action logic (option parsing) | low | 2 (1 / 1) | 2 | open |
 | KI-8 | Spoken Roman Urdu is not transcribed | speech recognition | medium | at least 24 (0 / 24) | 8 | open |
 | KI-9 | Misheard name matches a different real doctor (Zara -> Sara) | speech recognition + action logic | **high** | 6 (0 / 6) | 2 | **fixed** (bot fix) |
-| KI-10 | Spoken dates and times not normalised in forms | action logic (form validation) | medium | 6 (0 / 6) | 2 | open |
+| KI-10 | Spoken dates and times not normalised in forms | action logic (form validation) | medium | 6 (0 / 6) | 2 | **fixed** (bot fix) |
 | KI-11 | Urgent reply appears next to the normal reply instead of replacing it | action logic (triage) | **high** | not counted | – | **fixed** (bot fix) |
 
 Spoken results vary between runs (speech synthesis and recognition differ
@@ -267,7 +267,23 @@ specialty, and the confirmation looks normal.
 **Category.** Speech recognition and action logic (a spoken doctor name is not
 confirmed with its specialty before booking).
 
-## KI-10 Spoken dates and times not normalised in forms (medium)
+## KI-10 Spoken dates and times not normalised in forms (medium, fixed)
+
+**Fixed** in the commit "Fix KI-10: read spoken dates and times in forms".
+`addons/speech_text.py` has `normalise_spoken_numbers`, which rewrites spoken
+dates and times into the shape the form accepts: "14 slash 0 1 slash 2027" ->
+"14/01/2027", "0 3 slash 0 2 slash 2027" -> "03/02/2027", "1030" -> "10:30",
+"15 0 0" -> "15:00", "930 p.m." -> "9:30 pm". `clean_transcript` calls it
+(Telegram voice notes and Alexa). The web widget and the REST channel do not
+call `clean_transcript`, so `appointment_form` also applies it in
+`validate_appointment_date` and `validate_appointment_time` (`spoken_form_answer`),
+only for a voice answer to the question being asked. A message that is only
+one or two digits ("2") is left alone, because it can be a choice from a list.
+Typed answers are unchanged.
+Tests: `tests/test_spoken_date_time.py` and `test_clean_transcript` in
+`tests/test_selection.py`.
+
+The rest of this section describes the bot before the fix.
 
 **What happens.** Spoken dates and times reach the form in a shape it does
 not accept, so the slot stays empty and the bot asks again.

@@ -60,6 +60,8 @@ from rasa_sdk.executor import CollectingDispatcher
 from rasa_sdk.events import ActionExecutionRejected, SlotSet, FollowupAction
 from rasa_sdk.forms import FormValidationAction, ValidationAction
 
+from addons.speech_text import normalise_spoken_date, normalise_spoken_time
+
 logger = logging.getLogger(__name__)
 
 # ── External hospital API configuration ──────────────────────────
@@ -612,6 +614,29 @@ def input_mode(tracker: Tracker) -> str:
 
 def is_voice(tracker: Tracker) -> bool:
     return input_mode(tracker) == "voice"
+
+
+_SLASH_DATE_RE = re.compile(r"\b\d{2}/\d{2}/\d{4}\b")
+
+
+def spoken_form_answer(tracker: Tracker, slot: Text) -> Optional[Text]:
+    """
+    KI-10: a date or time the user SAID, as Whisper wrote it ("14 slash 0 1
+    slash 2027", "1030", "15 0 0"), in the shape the form reads
+    ("14/01/2027", "10:30", "15:00"). Only for a voice answer to that very
+    question; None when there is nothing to fix. Telegram and Alexa already
+    clean the transcript (clean_transcript); the web widget and REST do not.
+    """
+    if not is_voice(tracker) or tracker.get_slot("requested_slot") != slot:
+        return None
+    text = str((tracker.latest_message or {}).get("text") or "").strip()
+    if slot == "appointment_date":
+        found = _SLASH_DATE_RE.search(normalise_spoken_date(text))
+        return found.group(0) if found else None
+    normal = normalise_spoken_time(text)
+    if normal == text:
+        return None
+    return re.sub(r"^at\s+", "", normal, flags=re.IGNORECASE)
 
 
 def option_buttons(options: List[str], numbered: bool = False) -> List[Dict[str, str]]:
@@ -2288,6 +2313,9 @@ class ValidateAppointmentForm(UrgentFormMixin, FormValidationAction):
         tracker: Tracker,
         domain: dict,
     ) -> Dict[str, Any]:
+        # A spoken date ("14 slash 0 1 slash 2027") is read as the user meant
+        # it, whatever the entity extractor tagged (KI-10).
+        slot_value = spoken_form_answer(tracker, "appointment_date") or slot_value
         # Weekday names ("Thursday") become their next occurrence (today
         # included; the time check below rejects a time already gone today).
         resolved = resolve_appointment_date(slot_value)
@@ -2303,6 +2331,8 @@ class ValidateAppointmentForm(UrgentFormMixin, FormValidationAction):
         tracker: Tracker,
         domain: dict,
     ) -> Dict[str, Any]:
+        # A spoken time ("1030", "15 0 0") is read as the user meant it (KI-10).
+        slot_value = spoken_form_answer(tracker, "appointment_time") or slot_value
         parsed_time = _parse_time(str(slot_value))
         if parsed_time is None and tracker.get_slot("requested_slot") == "appointment_time":
             # The entity extractor sometimes tags only a piece of the time

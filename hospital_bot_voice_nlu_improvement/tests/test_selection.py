@@ -144,6 +144,20 @@ DOCS = ["Ahmed", "Aisha", "Sara", "Bilal", "Hassan", "Nida", "Kamran", "Zara"]
     ("Book an appointment with Dr. Nida.", "Book an appointment with Dr. Nida."),
     ("doctor who", "doctor who"),              # unknown name untouched
     ("Thursday at ten.", "Thursday at ten"),
+    # KI-10: spoken dates and times as Whisper writes them
+    ("1030", "10:30"),
+    ("15 0 0", "15:00"),
+    ("10 30.", "10:30"),
+    ("930 p.m.", "9:30 pm"),
+    ("14 slash 0 1 slash 2027", "14/01/2027"),
+    ("0 3 slash 0 2 slash 2027.", "03/02/2027"),
+    ("On 14 slash 0 1 slash 2027 please.", "On 14/01/2027 please"),  # now 3 words
+    ("2", "2"),                                # a list choice, not a time
+    ("12", "12"),
+    ("2560", "2560"),                          # not a valid time: untouched
+    ("99 slash 1 slash 2027", "99 slash 1 slash 2027"),
+    ("I have 2 kids", "I have 2 kids"),
+    ("P1001", "P1001"),
     ("", ""), (None, ""),
 ])
 def test_clean_transcript(text, expected):
