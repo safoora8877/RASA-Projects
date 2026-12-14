@@ -142,6 +142,24 @@ slots:
     mappings:
       - type: custom
 
+  # A spoken patient name is read back before it is used (KI-5):
+  # heard_name holds the name as transcribed, name_readback is true while the
+  # bot waits for "yes" (or a typed name). The name questions of the three
+  # forms have a variant for name_readback == true that reads heard_name back.
+  # Set by validate_name_answer; cleared by it and outside forms by
+  # action_validate_slot_mappings. They do not influence the dialogue.
+  heard_name:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+  name_readback:
+    type: bool
+    influence_conversation: false
+    mappings:
+      - type: custom
+
   # NOTE: these three used to also have a `from_text, intent: <trigger
   # intent>` mapping (e.g. from_text on intent: check_appointment). That
   # captured the ENTIRE triggering message as the slot value whenever that
@@ -339,6 +357,14 @@ I can help you book, check or cancel an appointment, or find the right doctor. W
 
   # ── appointment_form slot-request prompts ──
   utter_ask_patient_name:
+    - condition:
+        - type: slot
+          name: name_readback
+          value: true
+      text: "I heard your name as \"{heard_name}\". Shall I go ahead and book it under that name? Say yes, or type your name if it is spelled wrong."
+      buttons:
+        - title: "Yes, that's right"
+          payload: "/confirm"
     - text: "Can I get your full name for the booking?"
 
   utter_ask_doctor_name:
@@ -390,12 +416,28 @@ Booking ID: {appointment_id} (keep it to check or cancel later)."
   # utter_ask_patient_name (appointment_form's booking-flavored prompt)
   # while THIS form is active - same slot, different wording per context. ──
   utter_ask_check_appointment_form_patient_name:
+    - condition:
+        - type: slot
+          name: name_readback
+          value: true
+      text: "I heard your name as \"{heard_name}\". Shall I go ahead and look up that name? Say yes, or type your name if it is spelled wrong."
+      buttons:
+        - title: "Yes, that's right"
+          payload: "/confirm"
     - text: "Sure, what name did you book under? I'll pull up your appointments."
 
   # ── confirm_booking_form's own slot-request prompt - same pattern as
   # check_appointment_form above, for the legacy symptom-first flow's final
   # "confirm" step, which needs a name before it can actually book. ──
   utter_ask_confirm_booking_form_patient_name:
+    - condition:
+        - type: slot
+          name: name_readback
+          value: true
+      text: "I heard your name as \"{heard_name}\". Shall I go ahead and book it under that name? Say yes, or type your name if it is spelled wrong."
+      buttons:
+        - title: "Yes, that's right"
+          payload: "/confirm"
     - text: "Great! What name should I book this appointment under?"
 
   # ── Symptom triage, based on symptom_severity ──

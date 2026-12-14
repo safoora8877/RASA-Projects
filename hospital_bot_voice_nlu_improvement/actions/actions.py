@@ -1231,6 +1231,9 @@ class ValidateSlotMappings(ValidationAction):
             events.append(SlotSet("urgent_symptom", True))
         elif tracker.get_slot("urgent_symptom") is not None:
             events.append(SlotSet("urgent_symptom", None))
+        if tracker.get_slot("name_readback") and not (tracker.active_loop or {}).get("name"):
+            # A name read-back left open when its form stopped (KI-5).
+            events += [SlotSet("heard_name", None), SlotSet("name_readback", None)]
         return events
 
     async def required_slots(self, domain_slots: List[Text], dispatcher: CollectingDispatcher,
@@ -1314,7 +1317,11 @@ class ActionFallbackReply(Action):
 def _voice_name_hint(tracker: Tracker, appointment_id: str) -> str:
     """Names from speech are often misspelled. When the patient name was
     spoken, add one line telling the user how to fix it."""
-    spoken = is_voice(tracker) or tracker.get_slot("patient_name_input_mode") == "voice"
+    # How the name itself arrived (set by validate_name_answer); since the
+    # read-back (KI-5) the latest message can be a spoken "yes" after a
+    # typed name.
+    mode = tracker.get_slot("patient_name_input_mode")
+    spoken = mode == "voice" if mode else is_voice(tracker)
     if not spoken:
         return ""
     return (
@@ -1513,7 +1520,7 @@ class ActionConfirmBooking(Action):
         return [
             SlotSet("returning_patient", True),
             SlotSet("appointment_id", appointment_id),
-            SlotSet("patient_name_input_mode", input_mode(tracker)),
+            SlotSet("patient_name_input_mode", tracker.get_slot("patient_name_input_mode") or input_mode(tracker)),
             SlotSet("doctor_name", doctor),
             SlotSet("appointment_date", appointment_date),
             SlotSet("doctor_options", None),
@@ -2108,24 +2115,68 @@ def looks_like_yes_no(text: Any) -> bool:
     return bool(words) and all(w in _NOT_A_NAME_WORDS for w in words)
 
 
+_NO_WORDS = {"no", "nope", "nah", "not", "dont", "don't", "wrong", "cancel"}
+
+
+def is_yes_answer(text: Any) -> bool:
+    """"yes", "yeah that's right", the /confirm button."""
+    text = str(text or "").strip()
+    if text.startswith("/"):
+        return text == "/confirm"
+    words = re.findall(r"[a-z']+", text.lower())
+    return looks_like_yes_no(text) and not any(w in _NO_WORDS for w in words)
+
+
+def is_no_answer(text: Any) -> bool:
+    text = str(text or "").strip()
+    if text.startswith("/"):
+        return text == "/deny"
+    words = re.findall(r"[a-z']+", text.lower())
+    return (any(w in _NO_WORDS for w in words)
+            and all(w in _NOT_A_NAME_WORDS or w in _NO_WORDS for w in words))
+
+
+def _accepted_name(name: str, mode: str) -> Dict[str, Any]:
+    # Remember how the name arrived: utter_appointment_confirmed has a
+    # variant with a spelling hint for names that came from speech.
+    return {"patient_name": name, "patient_name_input_mode": mode,
+            "heard_name": None, "name_readback": None}
+
+
 def validate_name_answer(slot_value: Any, dispatcher: CollectingDispatcher,
                          tracker: Tracker) -> Dict[str, Any]:
-    """Shared patient_name check for the booking forms."""
-    if not slot_value or not str(slot_value).strip():
+    """Shared patient_name check for the three forms that ask for a name.
+
+    A spoken name is read back first (KI-5: "Hira Shah" was transcribed as
+    "Here are Shaw" and booked like that): the name goes to heard_name, and
+    the form's question becomes 'I heard your name as "...". Shall I go
+    ahead ...? Say yes, or type your name if it is spelled wrong.' Then a
+    yes keeps the heard name, a typed name replaces it, and the same name
+    spoken again is kept (some voice channels cannot type)."""
+    text = str(slot_value or "").strip()
+    heard = tracker.get_slot("heard_name") if tracker.get_slot("name_readback") else None
+    if heard:
+        if is_yes_answer(text):
+            return _accepted_name(heard, "voice")
+        if is_no_answer(text):
+            # The form then asks its normal name question again.
+            dispatcher.utter_message(text="No problem - please type your name, or say it again.")
+            return {"patient_name": None, "heard_name": None, "name_readback": None}
+    if not text:
         dispatcher.utter_message(
             text="I didn't catch a name - could you tell me your full name?"
         )
         return {"patient_name": None}
-    if looks_like_yes_no(slot_value):
+    if looks_like_yes_no(text) or text.startswith("/"):
         # The form asks for the name again right after this line.
         dispatcher.utter_message(text="That sounded like a yes or no, not a name.")
         return {"patient_name": None}
-    # Remember how the name arrived: utter_appointment_confirmed has a
-    # variant with a spelling hint for names that came from speech.
-    return {
-        "patient_name": str(slot_value).strip(),
-        "patient_name_input_mode": input_mode(tracker),
-    }
+    if is_voice(tracker):
+        name = text.strip(" .,!?")
+        if heard and _doctor_key(name) == _doctor_key(heard):
+            return _accepted_name(heard, "voice")  # the same name said again
+        return {"patient_name": None, "heard_name": name, "name_readback": True}
+    return _accepted_name(text, input_mode(tracker))
 
 
 class UrgentFormMixin:
@@ -2145,7 +2196,8 @@ class UrgentFormMixin:
                   domain: Dict) -> List[Dict[str, Any]]:
         if not tracker.get_slot("urgent_symptom"):
             return await super().run(dispatcher, tracker, domain)
-        events = [ActionExecutionRejected(self.form_name())]
+        events = [ActionExecutionRejected(self.form_name()),
+                  SlotSet("heard_name", None), SlotSet("name_readback", None)]
         form = (domain.get("forms") or {}).get(self.form_name()) or {}
         for slot in form.get("required_slots") or []:
             previous = _previous_slot_value(tracker, slot)
@@ -2157,6 +2209,10 @@ class UrgentFormMixin:
 class ValidateCheckAppointmentForm(UrgentFormMixin, FormValidationAction):
     def name(self) -> Text:
         return "validate_check_appointment_form"
+
+    def validate_patient_name(self, slot_value: Any, dispatcher: CollectingDispatcher,
+                              tracker: Tracker, domain: dict) -> Dict[str, Any]:
+        return validate_name_answer(slot_value, dispatcher, tracker)
 
 
 class ValidateFeedbackForm(UrgentFormMixin, FormValidationAction):

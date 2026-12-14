@@ -44,9 +44,11 @@ def test_form_reasks_on_yes_and_accepts_a_name(form):
         == {"patient_name": None}
     assert d.messages[0]["text"] == "That sounded like a yes or no, not a name."
 
+    # A typed name is taken as it is. (A spoken one is read back first,
+    # KI-5: tests/test_name_readback.py.)
     d = CollectingDispatcher()
-    assert form.validate_patient_name("Ayesha Khan", d, tracker("Ayesha Khan"), {}) == {
-        "patient_name": "Ayesha Khan", "patient_name_input_mode": "voice"}
+    assert form.validate_patient_name("Ayesha Khan", d, tracker("Ayesha Khan", mode="text"), {}) == {
+        "patient_name": "Ayesha Khan", "patient_name_input_mode": "text", "heard_name": None, "name_readback": None}
     assert d.messages == []
 
 

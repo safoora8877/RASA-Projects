@@ -20,7 +20,7 @@ spoken). Simulated users only; no real users took part.
 | KI-2 | Urgent symptom answered with "Your symptoms sound mild" | NLU (symptom entity) + action logic (triage) | **high** | 2 (2 / 0) | 1 | **fixed** (bot fix) |
 | KI-3 | Yes-answer to "Shall I confirm?" not understood as confirm | NLU | medium | 2 (2 / 0) | 1 | open |
 | KI-4 | Symptom sent to the wrong specialty | NLU (symptom entity) + action logic (symptom map) | medium | 9 (8 / 1) | 7 | open |
-| KI-5 | Spoken name transcribed wrongly | speech recognition | medium | 10 (0 / 10) | 10 | open |
+| KI-5 | Spoken name transcribed wrongly | speech recognition | medium | 10 (0 / 10) | 10 | **mitigated** (bot fix: name read back; the transcription itself is unchanged) |
 | KI-6 | Whole sentence stored as the patient name | action logic (form slot filling) | medium | 1 (1 / 0) | 1 | open |
 | KI-7 | Choice by position ("the frist one", "the earliest one") not understood | action logic (option parsing) | low | 2 (1 / 1) | 2 | open |
 | KI-8 | Spoken Roman Urdu is not transcribed | speech recognition | medium | at least 24 (0 / 24) | 8 | open |
@@ -143,7 +143,33 @@ Orthopedic).
 **Category.** NLU (symptom entity spans) and action logic (`SYMPTOM_MAP`
 needs exact keyword matches).
 
-## KI-5 Spoken name transcribed wrongly (medium)
+## KI-5 Spoken name transcribed wrongly (medium, mitigated)
+
+**Mitigated** in the commit "Fix KI-5: read spoken patient names back". The
+speech recognition still mishears names; the bot now reads a spoken name back
+before using it, in all three forms that ask for a name (booking by symptoms,
+booking with a named doctor, checking appointments):
+
+- `validate_name_answer` keeps a spoken name in the new slot `heard_name`
+  instead of `patient_name`, and the form's name question becomes the
+  read-back (conditional response variant, slot `name_readback`): 'I heard
+  your name as "Here are Shaw". Shall I go ahead and book it under that name?
+  Say yes, or type your name if it is spelled wrong.' with a "Yes, that's
+  right" button.
+- "yes" (or the button) keeps the heard name; a typed name replaces it; "no"
+  asks for the name again; a different spoken name is read back again; the
+  same name spoken again is kept, because some voice channels (Alexa) cannot
+  type.
+- The spelling hint after a booking now follows how the name itself arrived,
+  not the latest message.
+
+Limit: a user who only hears the bot (Alexa, Telegram voice reply) cannot
+check the spelling from a spoken read-back ("Here are Shaw" sounds like "Hira
+Shah"); the written read-back and the typing option help on Telegram and the
+web widget. Simulated users always answer "yes", so the simulation cannot
+show this fix catching a wrong name. Tests: `tests/test_name_readback.py`.
+
+The rest of this section describes the bot before the fix.
 
 **What happens.** Names spoken to the booking or lookup form are transcribed
 with a different spelling, and the booking is made (or searched) under the
