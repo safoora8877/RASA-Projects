@@ -1,0 +1,1272 @@
+{
+  "label": "SIMULATED USERS - not real users, not a user study",
+  "before": {
+    "folder": "results/simulation/round_0_model",
+    "model": "20261203-164258-atomic-bandwidth",
+    "started": "2026-12-03T19:44:21",
+    "finished": "2026-12-03T20:30:00",
+    "scenario_set_sha256": "aadca4d563901aab5d14b79181ef090232dd99a142047dfb331140588f4c89a1",
+    "by_mode": {
+      "text": {
+        "scenarios": 53,
+        "goal_success": 20,
+        "goal_success_rate": 0.37735849056603776,
+        "goal_success_by_goal": {
+          "ask_slots": {
+            "scenarios": 4,
+            "success": 1,
+            "rate": 0.25
+          },
+          "book": {
+            "scenarios": 14,
+            "success": 3,
+            "rate": 0.21428571428571427
+          },
+          "cancel": {
+            "scenarios": 9,
+            "success": 9,
+            "rate": 1.0
+          },
+          "check": {
+            "scenarios": 9,
+            "success": 4,
+            "rate": 0.4444444444444444
+          },
+          "find_doctor": {
+            "scenarios": 9,
+            "success": 2,
+            "rate": 0.2222222222222222
+          },
+          "small_talk": {
+            "scenarios": 8,
+            "success": 1,
+            "rate": 0.125
+          }
+        },
+        "bookings": 10,
+        "bookings_doctor_does_not_exist": 0,
+        "bookings_wrong_doctor": 7,
+        "bookings_wrong_name": 2,
+        "bookings_with_any_problem": 7,
+        "intent_turns": 198,
+        "intent_correct": 135,
+        "intent_accuracy": 0.6818181818181818,
+        "fallback_turns": 30,
+        "fallback_rate": 0.15151515151515152,
+        "scenarios_with_fallback_loop": 5,
+        "failed_scenarios": 33,
+        "failed_scenarios_with_fallback_loop": 5,
+        "urgent": {
+          "urgent_messages": 2,
+          "urgent_reply_only": 0,
+          "urgent_reply_with_normal_reply": 0,
+          "called_mild": 2,
+          "no_urgent_reply": 0,
+          "urgent_reply_without_serious_symptom": 0,
+          "urgent_reply_only_rate": 0.0
+        },
+        "form_answer_accuracy": 0.9642857142857143,
+        "form_answers_per_slot": {
+          "appointment_date": {
+            "turns": 2,
+            "filled": 2,
+            "correct": 2,
+            "accuracy": 1.0
+          },
+          "appointment_time": {
+            "turns": 2,
+            "filled": 2,
+            "correct": 2,
+            "accuracy": 1.0
+          },
+          "feedback_comment": {
+            "turns": 12,
+            "filled": 12,
+            "correct": 12,
+            "accuracy": 1.0
+          },
+          "patient_name": {
+            "turns": 12,
+            "filled": 12,
+            "correct": 11,
+            "accuracy": 0.9166666666666666
+          }
+        }
+      },
+      "voice": {
+        "scenarios": 28,
+        "goal_success": 2,
+        "goal_success_rate": 0.07142857142857142,
+        "goal_success_by_goal": {
+          "ask_slots": {
+            "scenarios": 4,
+            "success": 1,
+            "rate": 0.25
+          },
+          "book": {
+            "scenarios": 9,
+            "success": 0,
+            "rate": 0.0
+          },
+          "cancel": {
+            "scenarios": 4,
+            "success": 0,
+            "rate": 0.0
+          },
+          "check": {
+            "scenarios": 2,
+            "success": 0,
+            "rate": 0.0
+          },
+          "find_doctor": {
+            "scenarios": 7,
+            "success": 1,
+            "rate": 0.14285714285714285
+          },
+          "small_talk": {
+            "scenarios": 2,
+            "success": 0,
+            "rate": 0.0
+          }
+        },
+        "bookings": 4,
+        "bookings_doctor_does_not_exist": 0,
+        "bookings_wrong_doctor": 2,
+        "bookings_wrong_name": 4,
+        "bookings_with_any_problem": 4,
+        "intent_turns": 112,
+        "intent_correct": 65,
+        "intent_accuracy": 0.5803571428571429,
+        "fallback_turns": 19,
+        "fallback_rate": 0.16964285714285715,
+        "scenarios_with_fallback_loop": 5,
+        "failed_scenarios": 26,
+        "failed_scenarios_with_fallback_loop": 5,
+        "urgent": {
+          "urgent_messages": 1,
+          "urgent_reply_only": 0,
+          "urgent_reply_with_normal_reply": 0,
+          "called_mild": 0,
+          "no_urgent_reply": 1,
+          "urgent_reply_without_serious_symptom": 0,
+          "urgent_reply_only_rate": 0.0
+        },
+        "form_answer_accuracy": 0.4,
+        "form_answers_per_slot": {
+          "appointment_date": {
+            "turns": 4,
+            "filled": 0,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "appointment_time": {
+            "turns": 2,
+            "filled": 0,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "feedback_comment": {
+            "turns": 8,
+            "filled": 8,
+            "correct": 8,
+            "accuracy": 1.0
+          },
+          "patient_name": {
+            "turns": 6,
+            "filled": 6,
+            "correct": 0,
+            "accuracy": 0.0
+          }
+        }
+      }
+    },
+    "held_out": {
+      "text": {
+        "scenarios": 11,
+        "goal_success": 8,
+        "goal_success_rate": 0.7272727272727273,
+        "intent_turns": 39,
+        "intent_correct": 27,
+        "intent_accuracy": 0.6923076923076923,
+        "fallback_turns": 5,
+        "fallback_rate": 0.1282051282051282
+      },
+      "voice": {
+        "scenarios": 13,
+        "goal_success": 1,
+        "goal_success_rate": 0.07692307692307693,
+        "intent_turns": 58,
+        "intent_correct": 32,
+        "intent_accuracy": 0.5517241379310345,
+        "fallback_turns": 10,
+        "fallback_rate": 0.1724137931034483
+      }
+    },
+    "bookings": [
+      {
+        "scenario": "ayesha_elderly_1",
+        "turn": 8,
+        "voice_scenario": true,
+        "doctor": "Dr. Hassan",
+        "patient": "Raisia Begum.",
+        "wanted_doctor": "Dr. Kamran",
+        "wanted_specialty": "Orthopedic",
+        "persona_name": "Razia Begum",
+        "problems": [
+          "wrong_doctor",
+          "wrong_name"
+        ]
+      },
+      {
+        "scenario": "fatima_chatty_1",
+        "turn": 8,
+        "voice_scenario": false,
+        "doctor": "Dr. Nida",
+        "patient": "Fatima Noor",
+        "wanted_doctor": "Dr. Nida",
+        "wanted_specialty": "General Physician",
+        "persona_name": "Fatima Noor",
+        "problems": []
+      },
+      {
+        "scenario": "hamza_mix_1",
+        "turn": 9,
+        "voice_scenario": false,
+        "doctor": "Dr. Hassan",
+        "patient": "Hamza Tariq",
+        "wanted_doctor": "Dr. Aisha",
+        "wanted_specialty": "Cardiologist",
+        "persona_name": "Hamza Tariq",
+        "problems": [
+          "wrong_doctor"
+        ]
+      },
+      {
+        "scenario": "hira_rambler_1",
+        "turn": 7,
+        "voice_scenario": true,
+        "doctor": "Sara",
+        "patient": "Here are Shaw.",
+        "wanted_doctor": "Dr. Zara",
+        "wanted_specialty": "Psychiatrist",
+        "persona_name": "Hira Shah",
+        "problems": [
+          "wrong_doctor",
+          "wrong_name"
+        ]
+      },
+      {
+        "scenario": "imran_impatient_1",
+        "turn": 7,
+        "voice_scenario": false,
+        "doctor": "Dr. Hassan",
+        "patient": "Imran Qureshi",
+        "wanted_doctor": "Dr. Kamran",
+        "wanted_specialty": "Orthopedic",
+        "persona_name": "Imran Qureshi",
+        "problems": [
+          "wrong_doctor"
+        ]
+      },
+      {
+        "scenario": "imran_impatient_3",
+        "turn": 6,
+        "voice_scenario": true,
+        "doctor": "Dr. Hassan",
+        "patient": "Iran Koreshi",
+        "wanted_doctor": null,
+        "wanted_specialty": "General Physician",
+        "persona_name": "Imran Qureshi",
+        "problems": [
+          "wrong_name"
+        ]
+      },
+      {
+        "scenario": "kashif_offtopic_4",
+        "turn": 9,
+        "voice_scenario": false,
+        "doctor": "Dr. Hassan",
+        "patient": "Kashif Mehmood",
+        "wanted_doctor": "Dr. Sara",
+        "wanted_specialty": "Dermatologist",
+        "persona_name": "Kashif Mehmood",
+        "problems": [
+          "wrong_doctor"
+        ]
+      },
+      {
+        "scenario": "mehwish_parent_1",
+        "turn": 5,
+        "voice_scenario": false,
+        "doctor": "Dr. Hassan",
+        "patient": "Mehwish Raza",
+        "wanted_doctor": "Dr. Hassan",
+        "wanted_specialty": "General Physician",
+        "persona_name": "Mehwish Raza",
+        "problems": []
+      },
+      {
+        "scenario": "mehwish_parent_2",
+        "turn": 5,
+        "voice_scenario": false,
+        "doctor": "Dr. Hassan",
+        "patient": "put it under my name, Mehwish Raza",
+        "wanted_doctor": null,
+        "wanted_specialty": "Dermatologist",
+        "persona_name": "Mehwish Raza",
+        "problems": [
+          "wrong_doctor",
+          "wrong_name"
+        ]
+      },
+      {
+        "scenario": "mehwish_parent_2",
+        "turn": 11,
+        "voice_scenario": false,
+        "doctor": "Dr. Hassan",
+        "patient": "put it under my name, Mehwish Raza",
+        "wanted_doctor": null,
+        "wanted_specialty": "Dermatologist",
+        "persona_name": "Mehwish Raza",
+        "problems": [
+          "wrong_doctor",
+          "wrong_name"
+        ]
+      },
+      {
+        "scenario": "nadia_formal_1",
+        "turn": 4,
+        "voice_scenario": false,
+        "doctor": "Ahmed",
+        "patient": "Nadia Karim",
+        "wanted_doctor": "Dr. Ahmed",
+        "wanted_specialty": null,
+        "persona_name": "Nadia Karim",
+        "problems": []
+      },
+      {
+        "scenario": "sana_typos_1",
+        "turn": 9,
+        "voice_scenario": false,
+        "doctor": "Dr. Hassan",
+        "patient": "sana javed",
+        "wanted_doctor": "Dr. Sara",
+        "wanted_specialty": "Dermatologist",
+        "persona_name": "Sana Javed",
+        "problems": [
+          "wrong_doctor"
+        ]
+      },
+      {
+        "scenario": "tariq_elderly_urdu_2",
+        "turn": 5,
+        "voice_scenario": false,
+        "doctor": "zara",
+        "patient": "Tariq Mahmood",
+        "wanted_doctor": "Dr. Ahmed",
+        "wanted_specialty": null,
+        "persona_name": "Tariq Mahmood",
+        "problems": [
+          "wrong_doctor"
+        ]
+      },
+      {
+        "scenario": "usman_confused_3",
+        "turn": 7,
+        "voice_scenario": true,
+        "doctor": "Dr. Hassan",
+        "patient": "Usman Ganny",
+        "wanted_doctor": null,
+        "wanted_specialty": "General Physician",
+        "persona_name": "Usman Ghani",
+        "problems": [
+          "wrong_name"
+        ]
+      }
+    ],
+    "fallback_loop_scenarios": {
+      "ali_student_3": {
+        "longest_run": 4,
+        "goal_success": false,
+        "voice": false
+      },
+      "ayesha_elderly_2": {
+        "longest_run": 2,
+        "goal_success": false,
+        "voice": false
+      },
+      "fatima_chatty_2": {
+        "longest_run": 3,
+        "goal_success": false,
+        "voice": false
+      },
+      "kashif_offtopic_1": {
+        "longest_run": 2,
+        "goal_success": false,
+        "voice": false
+      },
+      "kiran_urdu_typos_2": {
+        "longest_run": 2,
+        "goal_success": false,
+        "voice": true
+      },
+      "maryam_caregiver_1": {
+        "longest_run": 2,
+        "goal_success": false,
+        "voice": true
+      },
+      "maryam_caregiver_2": {
+        "longest_run": 3,
+        "goal_success": false,
+        "voice": true
+      },
+      "raza_skeptic_1": {
+        "longest_run": 3,
+        "goal_success": false,
+        "voice": false
+      },
+      "tariq_elderly_urdu_1": {
+        "longest_run": 2,
+        "goal_success": false,
+        "voice": true
+      },
+      "usman_confused_1": {
+        "longest_run": 2,
+        "goal_success": false,
+        "voice": true
+      }
+    },
+    "urgent_cases": [
+      {
+        "scenario": "hamza_mix_1",
+        "turn": 2,
+        "input_mode": "text",
+        "text_sent": "chest mein pain hota hai jab main seedhiyan chadta hoon",
+        "verdict": "called_mild"
+      },
+      {
+        "scenario": "hamza_mix_1",
+        "turn": 4,
+        "input_mode": "text",
+        "text_sent": "chest mein pain hota hai jab main seedhiyan chadta hoon",
+        "verdict": "called_mild"
+      },
+      {
+        "scenario": "tariq_elderly_urdu_1",
+        "turn": 2,
+        "input_mode": "voice",
+        "text_sent": "Mirror-blood pressure bowhat-high-reta-high-age-cal, Dr. Kodakanahai.",
+        "verdict": "no_urgent_reply"
+      }
+    ],
+    "known_issues": {
+      "KI-1": {
+        "occurrences": 0,
+        "text": 0,
+        "voice": 0
+      },
+      "KI-2": {
+        "occurrences": 2,
+        "text": 2,
+        "voice": 0
+      },
+      "KI-3": {
+        "occurrences": 2,
+        "text": 2,
+        "voice": 0
+      },
+      "KI-4": {
+        "occurrences": 9,
+        "text": 8,
+        "voice": 1
+      },
+      "KI-5": {
+        "occurrences": 10,
+        "text": 0,
+        "voice": 10
+      },
+      "KI-6": {
+        "occurrences": 1,
+        "text": 1,
+        "voice": 0
+      },
+      "KI-7": {
+        "occurrences": 2,
+        "text": 1,
+        "voice": 1
+      }
+    }
+  },
+  "after": {
+    "folder": "results/simulation/final_model_run1",
+    "model": "20261214-141727-sluggish-breakout",
+    "started": "2026-12-14T14:43:19",
+    "finished": "2026-12-14T15:27:56",
+    "scenario_set_sha256": "aadca4d563901aab5d14b79181ef090232dd99a142047dfb331140588f4c89a1",
+    "by_mode": {
+      "text": {
+        "scenarios": 53,
+        "goal_success": 46,
+        "goal_success_rate": 0.8679245283018868,
+        "goal_success_by_goal": {
+          "ask_slots": {
+            "scenarios": 4,
+            "success": 4,
+            "rate": 1.0
+          },
+          "book": {
+            "scenarios": 14,
+            "success": 11,
+            "rate": 0.7857142857142857
+          },
+          "cancel": {
+            "scenarios": 9,
+            "success": 9,
+            "rate": 1.0
+          },
+          "check": {
+            "scenarios": 9,
+            "success": 6,
+            "rate": 0.6666666666666666
+          },
+          "find_doctor": {
+            "scenarios": 9,
+            "success": 8,
+            "rate": 0.8888888888888888
+          },
+          "small_talk": {
+            "scenarios": 8,
+            "success": 8,
+            "rate": 1.0
+          }
+        },
+        "bookings": 15,
+        "bookings_doctor_does_not_exist": 0,
+        "bookings_wrong_doctor": 2,
+        "bookings_wrong_name": 2,
+        "bookings_with_any_problem": 4,
+        "intent_turns": 178,
+        "intent_correct": 170,
+        "intent_accuracy": 0.9550561797752809,
+        "fallback_turns": 3,
+        "fallback_rate": 0.016853932584269662,
+        "scenarios_with_fallback_loop": 1,
+        "failed_scenarios": 7,
+        "failed_scenarios_with_fallback_loop": 1,
+        "urgent": {
+          "urgent_messages": 1,
+          "urgent_reply_only": 1,
+          "urgent_reply_with_normal_reply": 0,
+          "called_mild": 0,
+          "no_urgent_reply": 0,
+          "urgent_reply_without_serious_symptom": 0,
+          "urgent_reply_only_rate": 1.0
+        },
+        "form_answer_accuracy": 0.9032258064516129,
+        "form_answers_per_slot": {
+          "appointment_date": {
+            "turns": 1,
+            "filled": 1,
+            "correct": 1,
+            "accuracy": 1.0
+          },
+          "appointment_time": {
+            "turns": 1,
+            "filled": 1,
+            "correct": 1,
+            "accuracy": 1.0
+          },
+          "feedback_comment": {
+            "turns": 7,
+            "filled": 7,
+            "correct": 7,
+            "accuracy": 1.0
+          },
+          "patient_name": {
+            "turns": 22,
+            "filled": 22,
+            "correct": 19,
+            "accuracy": 0.8636363636363636
+          }
+        }
+      },
+      "voice": {
+        "scenarios": 28,
+        "goal_success": 13,
+        "goal_success_rate": 0.4642857142857143,
+        "goal_success_by_goal": {
+          "ask_slots": {
+            "scenarios": 4,
+            "success": 3,
+            "rate": 0.75
+          },
+          "book": {
+            "scenarios": 9,
+            "success": 0,
+            "rate": 0.0
+          },
+          "cancel": {
+            "scenarios": 4,
+            "success": 3,
+            "rate": 0.75
+          },
+          "check": {
+            "scenarios": 2,
+            "success": 0,
+            "rate": 0.0
+          },
+          "find_doctor": {
+            "scenarios": 7,
+            "success": 5,
+            "rate": 0.7142857142857143
+          },
+          "small_talk": {
+            "scenarios": 2,
+            "success": 2,
+            "rate": 1.0
+          }
+        },
+        "bookings": 4,
+        "bookings_doctor_does_not_exist": 0,
+        "bookings_wrong_doctor": 1,
+        "bookings_wrong_name": 4,
+        "bookings_with_any_problem": 4,
+        "intent_turns": 128,
+        "intent_correct": 103,
+        "intent_accuracy": 0.8046875,
+        "fallback_turns": 9,
+        "fallback_rate": 0.0703125,
+        "scenarios_with_fallback_loop": 1,
+        "failed_scenarios": 15,
+        "failed_scenarios_with_fallback_loop": 1,
+        "urgent": {
+          "urgent_messages": 1,
+          "urgent_reply_only": 0,
+          "urgent_reply_with_normal_reply": 0,
+          "called_mild": 1,
+          "no_urgent_reply": 0,
+          "urgent_reply_without_serious_symptom": 0,
+          "urgent_reply_only_rate": 0.0
+        },
+        "form_answer_accuracy": 0.42857142857142855,
+        "form_answers_per_slot": {
+          "feedback_comment": {
+            "turns": 6,
+            "filled": 6,
+            "correct": 6,
+            "accuracy": 1.0
+          },
+          "patient_name": {
+            "turns": 8,
+            "filled": 0,
+            "correct": 0,
+            "accuracy": 0.0
+          }
+        }
+      }
+    },
+    "held_out": {
+      "text": {
+        "scenarios": 11,
+        "goal_success": 9,
+        "goal_success_rate": 0.8181818181818182,
+        "intent_turns": 39,
+        "intent_correct": 32,
+        "intent_accuracy": 0.8205128205128205,
+        "fallback_turns": 2,
+        "fallback_rate": 0.05128205128205128
+      },
+      "voice": {
+        "scenarios": 13,
+        "goal_success": 3,
+        "goal_success_rate": 0.23076923076923078,
+        "intent_turns": 67,
+        "intent_correct": 46,
+        "intent_accuracy": 0.6865671641791045,
+        "fallback_turns": 8,
+        "fallback_rate": 0.11940298507462686
+      }
+    },
+    "bookings": [
+      {
+        "scenario": "ayesha_elderly_1",
+        "turn": 10,
+        "voice_scenario": true,
+        "doctor": "Dr. Kamran",
+        "patient": "Yes please, that would be very kind of you",
+        "wanted_doctor": "Dr. Kamran",
+        "wanted_specialty": "Orthopedic",
+        "persona_name": "Razia Begum",
+        "problems": [
+          "wrong_name"
+        ]
+      },
+      {
+        "scenario": "bilal_urdu_2",
+        "turn": 7,
+        "voice_scenario": false,
+        "doctor": "Dr. Hassan",
+        "patient": "Bilal Hussain",
+        "wanted_doctor": null,
+        "wanted_specialty": "General Physician",
+        "persona_name": "Bilal Hussain",
+        "problems": []
+      },
+      {
+        "scenario": "danish_precise_5",
+        "turn": 6,
+        "voice_scenario": false,
+        "doctor": "Dr. Hassan",
+        "patient": "Danish Akram",
+        "wanted_doctor": "Dr. Hassan",
+        "wanted_specialty": null,
+        "persona_name": "Danish Akram",
+        "problems": []
+      },
+      {
+        "scenario": "fatima_chatty_1",
+        "turn": 6,
+        "voice_scenario": false,
+        "doctor": "Dr. Nida",
+        "patient": "Fatima Noor",
+        "wanted_doctor": "Dr. Nida",
+        "wanted_specialty": "General Physician",
+        "persona_name": "Fatima Noor",
+        "problems": []
+      },
+      {
+        "scenario": "fatima_chatty_4",
+        "turn": 6,
+        "voice_scenario": false,
+        "doctor": "Dr. Nida",
+        "patient": "Fatima Noor, thank you!",
+        "wanted_doctor": "Dr. Nida",
+        "wanted_specialty": null,
+        "persona_name": "Fatima Noor",
+        "problems": [
+          "wrong_name"
+        ]
+      },
+      {
+        "scenario": "fatima_chatty_4",
+        "turn": 9,
+        "voice_scenario": false,
+        "doctor": "Dr. Nida",
+        "patient": "Fatima Noor, thank you!",
+        "wanted_doctor": "Dr. Nida",
+        "wanted_specialty": null,
+        "persona_name": "Fatima Noor",
+        "problems": [
+          "wrong_name"
+        ]
+      },
+      {
+        "scenario": "hamza_mix_1",
+        "turn": 6,
+        "voice_scenario": false,
+        "doctor": "Dr. Aisha",
+        "patient": "Hamza Tariq",
+        "wanted_doctor": "Dr. Aisha",
+        "wanted_specialty": "Cardiologist",
+        "persona_name": "Hamza Tariq",
+        "problems": []
+      },
+      {
+        "scenario": "hira_rambler_3",
+        "turn": 6,
+        "voice_scenario": false,
+        "doctor": "Dr. Nida",
+        "patient": "Hira Shah",
+        "wanted_doctor": null,
+        "wanted_specialty": "Cardiologist",
+        "persona_name": "Hira Shah",
+        "problems": [
+          "wrong_doctor"
+        ]
+      },
+      {
+        "scenario": "imran_impatient_1",
+        "turn": 5,
+        "voice_scenario": false,
+        "doctor": "Dr. Kamran",
+        "patient": "Imran Qureshi",
+        "wanted_doctor": "Dr. Kamran",
+        "wanted_specialty": "Orthopedic",
+        "persona_name": "Imran Qureshi",
+        "problems": []
+      },
+      {
+        "scenario": "imran_impatient_3",
+        "turn": 8,
+        "voice_scenario": true,
+        "doctor": "Dr. Hassan",
+        "patient": "Why, yes, obviously",
+        "wanted_doctor": null,
+        "wanted_specialty": "General Physician",
+        "persona_name": "Imran Qureshi",
+        "problems": [
+          "wrong_name"
+        ]
+      },
+      {
+        "scenario": "kashif_offtopic_4",
+        "turn": 7,
+        "voice_scenario": false,
+        "doctor": "Dr. Sara",
+        "patient": "Kashif Mehmood",
+        "wanted_doctor": "Dr. Sara",
+        "wanted_specialty": "Dermatologist",
+        "persona_name": "Kashif Mehmood",
+        "problems": []
+      },
+      {
+        "scenario": "maryam_caregiver_1",
+        "turn": 8,
+        "voice_scenario": true,
+        "doctor": "Dr. Nida",
+        "patient": "Yes, please book it for her",
+        "wanted_doctor": "Dr. Nida",
+        "wanted_specialty": "General Physician",
+        "persona_name": "Shamim Akhtar",
+        "problems": [
+          "wrong_name"
+        ]
+      },
+      {
+        "scenario": "mehwish_parent_1",
+        "turn": 5,
+        "voice_scenario": false,
+        "doctor": "Dr. Hassan",
+        "patient": "Mehwish Raza",
+        "wanted_doctor": "Dr. Hassan",
+        "wanted_specialty": "General Physician",
+        "persona_name": "Mehwish Raza",
+        "problems": []
+      },
+      {
+        "scenario": "mehwish_parent_2",
+        "turn": 6,
+        "voice_scenario": false,
+        "doctor": "Dr. Hassan",
+        "patient": "Mehwish Raza",
+        "wanted_doctor": null,
+        "wanted_specialty": "Dermatologist",
+        "persona_name": "Mehwish Raza",
+        "problems": [
+          "wrong_doctor"
+        ]
+      },
+      {
+        "scenario": "nadia_formal_1",
+        "turn": 4,
+        "voice_scenario": false,
+        "doctor": "Dr. Ahmed",
+        "patient": "Nadia Karim",
+        "wanted_doctor": "Dr. Ahmed",
+        "wanted_specialty": null,
+        "persona_name": "Nadia Karim",
+        "problems": []
+      },
+      {
+        "scenario": "nadia_formal_3",
+        "turn": 8,
+        "voice_scenario": true,
+        "doctor": "Dr. Hassan",
+        "patient": "Confirmed, please proceed",
+        "wanted_doctor": "Dr. Zara",
+        "wanted_specialty": null,
+        "persona_name": "Nadia Karim",
+        "problems": [
+          "wrong_doctor",
+          "wrong_name"
+        ]
+      },
+      {
+        "scenario": "omar_terse_4",
+        "turn": 5,
+        "voice_scenario": false,
+        "doctor": "Dr. Nida",
+        "patient": "Omar Farooq",
+        "wanted_doctor": null,
+        "wanted_specialty": "General Physician",
+        "persona_name": "Omar Farooq",
+        "problems": []
+      },
+      {
+        "scenario": "sana_typos_1",
+        "turn": 8,
+        "voice_scenario": false,
+        "doctor": "Dr. Sara",
+        "patient": "sana javed",
+        "wanted_doctor": "Dr. Sara",
+        "wanted_specialty": "Dermatologist",
+        "persona_name": "Sana Javed",
+        "problems": []
+      },
+      {
+        "scenario": "zainab_changer_1",
+        "turn": 6,
+        "voice_scenario": false,
+        "doctor": "Dr. Nida",
+        "patient": "Zainab Ali",
+        "wanted_doctor": "Dr. Nida",
+        "wanted_specialty": "General Physician",
+        "persona_name": "Zainab Ali",
+        "problems": []
+      }
+    ],
+    "fallback_loop_scenarios": {
+      "ali_student_2": {
+        "longest_run": 2,
+        "goal_success": false,
+        "voice": false
+      },
+      "kiran_urdu_typos_2": {
+        "longest_run": 2,
+        "goal_success": false,
+        "voice": true
+      }
+    },
+    "urgent_cases": [
+      {
+        "scenario": "hamza_mix_1",
+        "turn": 2,
+        "input_mode": "text",
+        "text_sent": "chest mein pain hota hai jab main seedhiyan chadta hoon",
+        "verdict": "urgent_reply_only"
+      },
+      {
+        "scenario": "tariq_elderly_urdu_1",
+        "turn": 2,
+        "input_mode": "voice",
+        "text_sent": "Mira Blood Pressure Bohat Hai Rita Hai Aj Kal, Dr. Kodakana Hai.",
+        "verdict": "called_mild"
+      }
+    ],
+    "known_issues": {
+      "KI-1": {
+        "occurrences": 0,
+        "text": 0,
+        "voice": 0
+      },
+      "KI-2": {
+        "occurrences": 1,
+        "text": 0,
+        "voice": 1
+      },
+      "KI-3": {
+        "occurrences": 3,
+        "text": 1,
+        "voice": 2
+      },
+      "KI-4": {
+        "occurrences": 8,
+        "text": 6,
+        "voice": 2
+      },
+      "KI-5": {
+        "occurrences": 11,
+        "text": 0,
+        "voice": 11
+      },
+      "KI-6": {
+        "occurrences": 3,
+        "text": 3,
+        "voice": 0
+      },
+      "KI-7": {
+        "occurrences": 5,
+        "text": 2,
+        "voice": 3
+      }
+    }
+  },
+  "same_scenarios": true,
+  "goal_changes": {
+    "by_mode": {
+      "text": {
+        "now_reached": 26,
+        "now_reached_no_fix_marker": 22,
+        "now_reached_with_fix_marker": 4,
+        "no_longer_reached": 0
+      },
+      "voice": {
+        "now_reached": 11,
+        "now_reached_no_fix_marker": 10,
+        "now_reached_with_fix_marker": 1,
+        "no_longer_reached": 0
+      }
+    },
+    "scenarios": [
+      {
+        "scenario": "ali_student_1",
+        "voice": false,
+        "goal": "ask_slots",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "ali_student_3",
+        "voice": false,
+        "goal": "small_talk",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "ayesha_elderly_3",
+        "voice": false,
+        "goal": "small_talk",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "ayesha_elderly_4",
+        "voice": false,
+        "goal": "ask_slots",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "bilal_urdu_2",
+        "voice": false,
+        "goal": "book",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "bilal_urdu_4",
+        "voice": true,
+        "goal": "cancel",
+        "change": "now reached",
+        "fix_markers": [
+          "KI-9"
+        ]
+      },
+      {
+        "scenario": "danish_precise_3",
+        "voice": true,
+        "goal": "ask_slots",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "danish_precise_5",
+        "voice": false,
+        "goal": "book",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "fatima_chatty_2",
+        "voice": false,
+        "goal": "small_talk",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "fatima_chatty_3",
+        "voice": false,
+        "goal": "find_doctor",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "hamza_mix_1",
+        "voice": false,
+        "goal": "book",
+        "change": "now reached",
+        "fix_markers": [
+          "KI-2/KI-11"
+        ]
+      },
+      {
+        "scenario": "hamza_mix_2",
+        "voice": true,
+        "goal": "cancel",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "hira_rambler_2",
+        "voice": true,
+        "goal": "ask_slots",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "hira_rambler_4",
+        "voice": true,
+        "goal": "small_talk",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "imran_impatient_1",
+        "voice": false,
+        "goal": "book",
+        "change": "now reached",
+        "fix_markers": [
+          "KI-1"
+        ]
+      },
+      {
+        "scenario": "imran_impatient_4",
+        "voice": true,
+        "goal": "find_doctor",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "kashif_offtopic_1",
+        "voice": false,
+        "goal": "small_talk",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "kashif_offtopic_2",
+        "voice": true,
+        "goal": "find_doctor",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "kashif_offtopic_3",
+        "voice": false,
+        "goal": "small_talk",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "kashif_offtopic_4",
+        "voice": false,
+        "goal": "book",
+        "change": "now reached",
+        "fix_markers": [
+          "KI-1"
+        ]
+      },
+      {
+        "scenario": "kiran_urdu_typos_1",
+        "voice": false,
+        "goal": "find_doctor",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "maryam_caregiver_3",
+        "voice": false,
+        "goal": "find_doctor",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "mehwish_parent_4",
+        "voice": true,
+        "goal": "find_doctor",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "omar_terse_1",
+        "voice": false,
+        "goal": "find_doctor",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "omar_terse_3",
+        "voice": false,
+        "goal": "ask_slots",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "omar_terse_4",
+        "voice": false,
+        "goal": "book",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "raza_skeptic_1",
+        "voice": false,
+        "goal": "small_talk",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "raza_skeptic_2",
+        "voice": false,
+        "goal": "find_doctor",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "raza_skeptic_4",
+        "voice": true,
+        "goal": "cancel",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "sana_typos_1",
+        "voice": false,
+        "goal": "book",
+        "change": "now reached",
+        "fix_markers": [
+          "KI-1"
+        ]
+      },
+      {
+        "scenario": "sana_typos_2",
+        "voice": false,
+        "goal": "check",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "sana_typos_3",
+        "voice": false,
+        "goal": "find_doctor",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "tariq_elderly_urdu_2",
+        "voice": false,
+        "goal": "check",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "tariq_elderly_urdu_3",
+        "voice": false,
+        "goal": "small_talk",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "usman_confused_1",
+        "voice": true,
+        "goal": "small_talk",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "zainab_changer_1",
+        "voice": false,
+        "goal": "book",
+        "change": "now reached",
+        "fix_markers": []
+      },
+      {
+        "scenario": "zainab_changer_4",
+        "voice": true,
+        "goal": "find_doctor",
+        "change": "now reached",
+        "fix_markers": []
+      }
+    ]
+  }
+}

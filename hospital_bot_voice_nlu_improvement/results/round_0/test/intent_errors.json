@@ -1,0 +1,146 @@
+[
+  {
+    "text": "are you an AI",
+    "intent": "bot_challenge",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.3200612962245941
+    }
+  },
+  {
+    "text": "how do I book an appointment",
+    "intent": "ask_bot_capabilities",
+    "intent_prediction": {
+      "name": "book_appointment",
+      "confidence": 0.9988766312599182
+    }
+  },
+  {
+    "text": "what's the weather today",
+    "intent": "out_of_scope",
+    "intent_prediction": {
+      "name": "ask_bot_capabilities",
+      "confidence": 0.3182365894317627
+    }
+  },
+  {
+    "text": "what time is it",
+    "intent": "out_of_scope",
+    "intent_prediction": {
+      "name": "ask_available_slots",
+      "confidence": 0.8643618226051331
+    }
+  },
+  {
+    "text": "what specialists are there",
+    "intent": "ask_available_doctors",
+    "intent_prediction": {
+      "name": "find_doctor",
+      "confidence": 0.5822610855102539
+    }
+  },
+  {
+    "text": "take care",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "select_option",
+      "confidence": 0.6139768958091736
+    }
+  },
+  {
+    "text": "khuda hafiz",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "describe_symptoms",
+      "confidence": 0.29645049571990967
+    }
+  },
+  {
+    "text": "when is my next appointment",
+    "intent": "check_appointment",
+    "intent_prediction": {
+      "name": "ask_available_slots",
+      "confidence": 0.6855848431587219
+    }
+  },
+  {
+    "text": "do I have anything booked",
+    "intent": "check_appointment",
+    "intent_prediction": {
+      "name": "describe_symptoms",
+      "confidence": 0.933966338634491
+    }
+  },
+  {
+    "text": "what's my next appointment",
+    "intent": "check_appointment",
+    "intent_prediction": {
+      "name": "book_appointment",
+      "confidence": 0.3974166214466095
+    }
+  },
+  {
+    "text": "cancel",
+    "intent": "deny",
+    "intent_prediction": {
+      "name": "cancel_appointment",
+      "confidence": 0.9940635561943054
+    }
+  },
+  {
+    "text": "show me available Orthopedic doctors",
+    "intent": "find_doctor",
+    "intent_prediction": {
+      "name": "ask_available_doctors",
+      "confidence": 0.9269100427627563
+    }
+  },
+  {
+    "text": "can you book me in",
+    "intent": "book_appointment",
+    "intent_prediction": {
+      "name": "find_doctor",
+      "confidence": 0.4074864685535431
+    }
+  },
+  {
+    "text": "I'd like to see Dr. Sara",
+    "intent": "book_appointment",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.9653430581092834
+    }
+  },
+  {
+    "text": "I prefer 2pm",
+    "intent": "select_time",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.9114137291908264
+    }
+  },
+  {
+    "text": "tomorrow afternoon",
+    "intent": "select_time",
+    "intent_prediction": {
+      "name": "greet",
+      "confidence": 0.8969557285308838
+    }
+  },
+  {
+    "text": "sounds good",
+    "intent": "confirm",
+    "intent_prediction": {
+      "name": "greet",
+      "confidence": 0.9582390785217285
+    }
+  },
+  {
+    "text": "okay",
+    "intent": "confirm",
+    "intent_prediction": {
+      "name": "describe_symptoms",
+      "confidence": 0.9419907927513123
+    }
+  }
+]

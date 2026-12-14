@@ -1,0 +1,129 @@
+[
+  {
+    "text": "Got to cancel my APT exams clash.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "appointment_id",
+        "start": 17,
+        "end": 20,
+        "confidence_entity": 0.9682767987251282,
+        "value": "APT",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "symptom",
+        "start": 27,
+        "end": 32,
+        "confidence_entity": 0.9882653951644897,
+        "value": "clash",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "APT 7 High",
+    "entities": [
+      {
+        "start": 0,
+        "end": 5,
+        "value": "APT 7",
+        "entity": "appointment_id"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_id",
+        "start": 0,
+        "end": 3,
+        "confidence_entity": 0.9063537120819092,
+        "value": "APT",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "appointment_time",
+        "start": 4,
+        "end": 5,
+        "confidence_entity": 0.5072213411331177,
+        "value": "7",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "My knees have been aching terribly for a few weeks now and the stairs are getting very hard for me.",
+    "entities": [
+      {
+        "start": 3,
+        "end": 25,
+        "value": "knees have been aching",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "Okay I'm doctor, Zara sounds good.",
+    "entities": [
+      {
+        "start": 17,
+        "end": 21,
+        "value": "Zara",
+        "entity": "doctor_name"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "Thursday at 11 in the morning would be lovely.",
+    "entities": [
+      {
+        "start": 0,
+        "end": 8,
+        "value": "Thursday",
+        "entity": "appointment_date"
+      },
+      {
+        "start": 12,
+        "end": 29,
+        "value": "11 in the morning",
+        "entity": "appointment_time"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_date",
+        "start": 0,
+        "end": 8,
+        "confidence_entity": 0.9984182119369507,
+        "value": "Thursday",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 12,
+        "end": 14,
+        "confidence_entity": 0.5964808464050293,
+        "value": "11",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 22,
+        "end": 29,
+        "confidence_entity": 0.7733750939369202,
+        "value": "morning",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  }
+]

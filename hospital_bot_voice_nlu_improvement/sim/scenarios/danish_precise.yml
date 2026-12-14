@@ -1,0 +1,68 @@
+# SIMULATED USER scenarios (invented test conversations, not real users).
+persona: danish_precise
+scenarios:
+
+  - id: danish_precise_1
+    goal: cancel
+    setup: [{doctor: Dr. Zara, date: "05/04/2027", time: "3:00pm"}]
+    turns:
+      - text: "Cancel appointment {appointment_id}."
+        intent: cancel_appointment
+        entities: [{entity: appointment_id, span: "{appointment_id}"}]
+
+  - id: danish_precise_2
+    goal: check
+    setup: [{doctor: Dr. Bilal, date: "06/04/2027", time: "2:00pm"}]
+    target: {doctor: Dr. Bilal}
+    turns:
+      - text: "Show my scheduled appointments."
+        intent: check_appointment
+      - when: ask_name
+        text: "Danish Akram"
+        type: form_answer
+        slot: patient_name
+        value: "{name}"
+
+  - id: danish_precise_3
+    goal: ask_slots
+    target: {doctor: Dr. Bilal}
+    turns:
+      - text: "Available time slots for Dr. Bilal?"
+        intent: ask_available_slots
+        entities: [{entity: doctor_name, span: "Dr. Bilal"}]
+      - text: "Noted."
+        intent: thank_you
+
+  - id: danish_precise_4
+    goal: cancel
+    setup: [{doctor: Dr. Hassan, date: "07/04/2027", time: "1:00pm"}]
+    turns:
+      - text: "I need to cancel a booking."
+        intent: cancel_appointment
+      - when: ask_appointment_id
+        text: "Booking reference {appointment_id}."
+        intent: cancel_appointment
+        entities: [{entity: appointment_id, span: "{appointment_id}"}]
+
+  - id: danish_precise_5
+    goal: book
+    target: {doctor: Dr. Hassan, date: "12/02/2027", time: "09:00"}
+    turns:
+      - text: "Book Dr. Hassan on 12/02/2027 at 09:00."
+        intent: book_appointment
+        entities: [{entity: doctor_name, span: "Dr. Hassan"}, {entity: appointment_date, span: "12/02/2027"}, {entity: appointment_time, span: "09:00"}]
+      - when: ask_name
+        text: "Danish Akram"
+        type: form_answer
+        slot: patient_name
+        value: "{name}"
+      - when: ask_date
+        text: "12/02/2027"
+        type: form_answer
+        slot: appointment_date
+        value: "12/02/2027"
+      - when: ask_time
+        text: "09:00"
+        type: form_answer
+        slot: appointment_time
+        value: "09:00"

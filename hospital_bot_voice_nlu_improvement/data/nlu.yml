@@ -1,0 +1,313 @@
+# data/nlu.yml
+# Training data — teach RASA what users might say
+
+version: "3.1"
+
+nlu:
+  - intent: greet
+    examples: |
+      - hi
+      - hello
+      - hey
+      - good morning
+      - good afternoon
+      - good evening
+      - assalam o alaikum
+      - assalam alaikum
+      - aoa
+      - salam
+      - salaam
+      - hello there
+      - hey there
+      - yo
+      - what's up
+
+  - intent: goodbye
+    examples: |
+      - bye
+      - see you
+      - thanks bye
+      - that's all
+      - I'm done
+      - thank you goodbye
+      - gotta go
+      - bye bye
+      - alright, bye
+      - have a good day
+      - see you later
+
+  - intent: book_appointment
+    examples: |
+      - I want to book an appointment
+      - I need to see a doctor
+      - can I schedule a visit
+      - book me an appointment
+      - I want to make an appointment
+      - I need a doctor
+      - help me book a consultation
+      - schedule an appointment for me
+      - I need medical help
+      - I wanna see a doctor
+      - I need to consult a doctor
+      - I'd like to set up a visit
+      - can you get me a doctor's appointment
+      - schedule me with [Dr. Hassan](doctor_name)
+      - can I book [Dr. Aisha](doctor_name) for an appointment
+      - I want an appointment with [Dr. Kamran](doctor_name)
+      - set me up with [Dr. Nida](doctor_name)
+
+  # Notice how symptoms are wrapped in [symptom](entity_name)
+  # This teaches RASA that these words are "symptom" entities
+  - intent: describe_symptoms
+    examples: |
+      - I have [chest pain](symptom)
+      - I'm suffering from [fever](symptom)
+      - I have a [headache](symptom)
+      - my [back is hurting](symptom)
+      - I have [skin rash](symptom)
+      - I feel [anxious](symptom)
+      - I have [joint pain](symptom)
+      - I have [high blood pressure](symptom)
+      - I have [acne](symptom)
+      - I'm feeling very [stressed](symptom)
+      - my [knee hurts](symptom)
+      - I have [depression](symptom)
+      - I keep getting [migraines](symptom)
+      - I have [shortness of breath](symptom)
+      - I have [diabetes](symptom)
+      - I have a [cough](symptom)
+      - I've had a [cough](symptom) for days
+      - I'm feeling [dizzy](symptom)
+      - I feel [dizzy](symptom) all the time
+      - I [can't see properly](symptom)
+      - I have [blurred vision](symptom)
+      - I have a [sore throat](symptom)
+      - I have [knee pain](symptom)
+      - my [knee pain](symptom) won't go away
+      - I have [nausea](symptom)
+      - I have [diarrhea](symptom)
+      - I have a [runny nose](symptom)
+      - I'm sick
+      - I feel sick
+      - I don't feel well
+      - I don't feel good
+      - I'm not feeling well
+      - I'm not okay
+      - something's wrong with me
+      - I feel awful
+      - I'm feeling off today
+
+  - intent: select_doctor
+    examples: |
+      - I want [Dr. Ahmed](doctor_name)
+      - go with [Dr. Sara](doctor_name)
+      - book [Dr. Hassan](doctor_name)
+      - I prefer [Dr. Aisha](doctor_name)
+      - choose [Dr. Bilal](doctor_name)
+      - [Dr. Kamran](doctor_name) please
+      - I'll go with [Dr. Nida](doctor_name)
+      - select [Dr. Zara](doctor_name)
+      - let's go with [Dr. Ahmed](doctor_name)
+      - can I see [Dr. Hassan](doctor_name)
+      - doctor [Nida](doctor_name)
+      - I'll take doctor [Ahmed](doctor_name)
+
+  - intent: select_time
+    examples: |
+      - [Monday](appointment_date) at [10am](appointment_time)
+      - [Wednesday](appointment_date) [2pm](appointment_time)
+      - [Friday](appointment_date) [morning](appointment_time)
+      - the [morning](appointment_time) slot
+      - [Monday](appointment_date) [10am](appointment_time) works for me
+      - how about [Wednesday](appointment_date)
+      - [Friday](appointment_date) at [11am](appointment_time)
+      - let's do [Monday](appointment_date) at [10am](appointment_time)
+      - [Thursday](appointment_date) [3pm](appointment_time) works for me
+      - [thursday](appointment_date) [10 o'clock](appointment_time)
+      - [Thursday](appointment_date) [ten am](appointment_time)
+      - [Monday](appointment_date) [10:00am](appointment_time)
+      - [Monday](appointment_date) [10:00 AM](appointment_time)
+      - [Friday](appointment_date) [9 am](appointment_time)
+      - [Saturday](appointment_date) at [2 pm](appointment_time)
+      - [Wednesday](appointment_date) at [two](appointment_time)
+      - [Tuesday](appointment_date) [9:00am](appointment_time) please
+      - [2:30 PM](appointment_time)
+      - [10:00 AM](appointment_time) please
+
+  - intent: select_option
+    examples: |
+      - 1
+      - 2
+      - 3
+      - 4
+      - one
+      - two
+      - three
+      - the second one
+      - the third one
+      - first please
+      - second please
+      - number 1
+      - number one
+      - number 2
+      - number two
+      - option 2
+      - the 1st one
+      - the 2nd one
+      - the 3rd one
+      - I'll take the first one
+      - the last one
+      - the first one please
+      - give me the second one
+      - I'd like the third option
+      - number three please
+      - six
+      - seven
+
+  - intent: confirm
+    examples: |
+      - yes
+      - sure
+      - confirm
+      - go ahead
+      - that's correct
+      - ok
+      - haan
+      - yeah
+      - yep
+      - definitely
+      - book it
+      - please proceed
+      - go for it
+      - that works for me
+      - yeah go ahead
+      - yes book it
+      - sure go ahead
+      - that's right
+      - correct
+
+  - intent: deny
+    examples: |
+      - no
+      - nope
+      - don't book it
+      - stop
+      - I changed my mind
+      - not that one
+      - no thanks
+      - nah
+      - maybe later
+      - hold on
+      - no not that one
+      - no cancel that
+      - no thanks not that one
+
+  - intent: find_doctor
+    examples: |
+      - which doctors are available
+      - who can I see
+      - list the doctors
+      - what doctors do you have
+      - show me available doctors
+      - what are my options
+      - who's on call
+      - show me the doctors list
+      - can I get a list of doctors
+
+  - intent: ask_available_slots
+    examples: |
+      - when is [Dr. Ahmed](doctor_name) available
+      - show me [Dr. Hassan](doctor_name)'s availability
+      - what times are free
+      - when can I book
+      - what times does [Dr. Ahmed](doctor_name) have
+      - free slots for [Dr. Sara](doctor_name)
+
+  - intent: thank_you
+    examples: |
+      - thank you
+      - thank you so much
+      - appreciate it
+      - shukriya
+      - thanks for your help
+      - great, thanks
+
+  - intent: ask_bot_capabilities
+    examples: |
+      - what can you do
+      - how does this work
+      - help
+      - what can you help with
+      - what do you do
+      - can you help me
+      - what is this
+
+  - intent: bot_challenge
+    examples: |
+      - are you a bot
+      - are you human
+      - am I talking to a robot
+      - is this a real person
+
+  - intent: out_of_scope
+    examples: |
+      - tell me a joke
+      - who is the president
+      - what's the meaning of life
+      - can you order me pizza
+      - play some music
+      - who won the match
+
+  # The bare-ID examples at the end of this block ("APT-1", "A1234") are for
+  # when the bot has already asked "what's the appointment ID?" and the user
+  # types the ID on its own: DIET needs them so a short alphanumeric token is
+  # not lumped in with select_option's "1"/"the first one". (Comment moved
+  # above the block: inside `examples: |` Rasa treats it as a broken example.)
+  - intent: cancel_appointment
+    examples: |
+      - cancel my appointment
+      - please cancel appointment [A1234](appointment_id)
+      - can you cancel my appointment with [Dr. Ahmed](doctor_name)
+      - cancel booking [B5567](appointment_id)
+      - I won't be able to make it, please cancel
+      - remove my appointment
+      - please cancel my scheduled visit
+      - cancel appointment [12345](appointment_id)
+      - "[APT-1](appointment_id)"
+      - "[APT-2](appointment_id)"
+      - "[APT-23](appointment_id)"
+      - "[A1234](appointment_id)"
+
+  # Bare patient-ID examples at the end of this block, same reasoning as the
+  # appointment_id examples above.
+  - intent: check_appointment
+    examples: |
+      - check my appointment
+      - do I have any upcoming appointments
+      - show my appointments
+      - can you check my booking status
+      - my patient ID is [P1002](patient_id), check my appointments
+      - look up my appointments for patient [P4456](patient_id)
+      - I want to see my upcoming appointments
+      - check appointment status for patient [P7788](patient_id)
+      - "[P1001](patient_id)"
+      - "[P1002](patient_id)"
+      - "[P4456](patient_id)"
+
+  - intent: find_doctor
+    examples: |
+      - find me a [Cardiologist](specialty)
+      - I need a [Dermatologist](specialty)
+      - find me a doctor
+      - find a doctor
+      - which doctors do you have
+      - show me your doctors
+      - I'm looking for a doctor
+      - find doctor
+      - I'm looking for a [General Physician](specialty)
+      - do you have any [Cardiologist](specialty) available
+      - find a doctor who specializes in [orthopedics](specialty)
+      - I need to see a [dermatologist](specialty)
+      - are there any [psychiatrists](specialty) available
+      - search for a [cardiologist](specialty)
+      - who is the best [general physician](specialty) available

@@ -1,0 +1,121 @@
+[
+  {
+    "text": "Got to cancel my APT exams clash.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "appointment_id",
+        "start": 17,
+        "end": 20,
+        "confidence_entity": 0.9594175815582275,
+        "value": "APT",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "My knees have been aching terribly for a few weeks now and the stairs are getting very hard for me.",
+    "entities": [
+      {
+        "start": 3,
+        "end": 25,
+        "value": "knees have been aching",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 3,
+        "end": 8,
+        "confidence_entity": 0.9847805500030518,
+        "value": "knees",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Thursday at 11 in the morning would be lovely.",
+    "entities": [
+      {
+        "start": 0,
+        "end": 8,
+        "value": "Thursday",
+        "entity": "appointment_date"
+      },
+      {
+        "start": 12,
+        "end": 29,
+        "value": "11 in the morning",
+        "entity": "appointment_time"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_date",
+        "start": 0,
+        "end": 8,
+        "confidence_entity": 0.99996018409729,
+        "value": "Thursday",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 12,
+        "end": 14,
+        "confidence_entity": 0.9659537672996521,
+        "value": "11",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 22,
+        "end": 29,
+        "confidence_entity": 0.9996656179428101,
+        "value": "morning",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Friday Waller.",
+    "entities": [
+      {
+        "start": 0,
+        "end": 6,
+        "value": "Friday",
+        "entity": "appointment_date"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_date",
+        "start": 0,
+        "end": 6,
+        "confidence_entity": 0.9999014139175415,
+        "value": "Friday",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 7,
+        "end": 13,
+        "confidence_entity": 0.909352719783783,
+        "value": "Waller",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  }
+]

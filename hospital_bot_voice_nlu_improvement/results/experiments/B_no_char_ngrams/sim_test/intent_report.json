@@ -1,0 +1,124 @@
+{
+  "find_doctor": {
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "f1-score": 0.8,
+    "support": 2,
+    "confused_with": {}
+  },
+  "greet": {
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1-score": 0.5,
+    "support": 2,
+    "confused_with": {
+      "goodbye": 1
+    }
+  },
+  "check_appointment": {
+    "precision": 0.5,
+    "recall": 0.6666666666666666,
+    "f1-score": 0.5714285714285715,
+    "support": 3,
+    "confused_with": {
+      "describe_symptoms": 1
+    }
+  },
+  "thank_you": {
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1-score": 0.6666666666666666,
+    "support": 4,
+    "confused_with": {
+      "find_doctor": 1,
+      "ask_bot_capabilities": 1
+    }
+  },
+  "select_time": {
+    "precision": 1.0,
+    "recall": 0.6666666666666666,
+    "f1-score": 0.8,
+    "support": 3,
+    "confused_with": {
+      "confirm": 1
+    }
+  },
+  "confirm": {
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1-score": 0.5,
+    "support": 2,
+    "confused_with": {
+      "ask_bot_capabilities": 1
+    }
+  },
+  "cancel_appointment": {
+    "precision": 1.0,
+    "recall": 0.8333333333333334,
+    "f1-score": 0.9090909090909091,
+    "support": 6,
+    "confused_with": {
+      "check_appointment": 1
+    }
+  },
+  "bot_challenge": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 1,
+    "confused_with": {}
+  },
+  "goodbye": {
+    "precision": 0.6666666666666666,
+    "recall": 0.6666666666666666,
+    "f1-score": 0.6666666666666666,
+    "support": 3,
+    "confused_with": {
+      "greet": 1
+    }
+  },
+  "out_of_scope": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 1,
+    "confused_with": {}
+  },
+  "select_doctor": {
+    "precision": 1.0,
+    "recall": 0.75,
+    "f1-score": 0.8571428571428571,
+    "support": 4,
+    "confused_with": {
+      "ask_available_slots": 1
+    }
+  },
+  "describe_symptoms": {
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1-score": 0.5,
+    "support": 2,
+    "confused_with": {
+      "check_appointment": 1
+    }
+  },
+  "micro avg": {
+    "precision": 0.7666666666666667,
+    "recall": 0.696969696969697,
+    "f1-score": 0.7301587301587302,
+    "support": 33
+  },
+  "macro avg": {
+    "precision": 0.7777777777777777,
+    "recall": 0.7152777777777777,
+    "f1-score": 0.7309163059163059,
+    "support": 33
+  },
+  "weighted avg": {
+    "precision": 0.8131313131313131,
+    "recall": 0.696969696969697,
+    "f1-score": 0.735274826183917,
+    "support": 33
+  },
+  "accuracy": 0.696969696969697
+}

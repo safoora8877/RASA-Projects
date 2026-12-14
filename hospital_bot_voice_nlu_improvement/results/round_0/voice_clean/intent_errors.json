@@ -1,0 +1,42 @@
+[
+  {
+    "text": "APT 1",
+    "intent": "cancel_appointment",
+    "intent_prediction": {
+      "name": "select_option",
+      "confidence": 0.5892332196235657
+    }
+  },
+  {
+    "text": "APT 7 High",
+    "intent": "cancel_appointment",
+    "intent_prediction": {
+      "name": "select_option",
+      "confidence": 0.5421987771987915
+    }
+  },
+  {
+    "text": "Could you tell me when my mother's next checkup is?",
+    "intent": "check_appointment",
+    "intent_prediction": {
+      "name": "ask_available_slots",
+      "confidence": 0.5825076103210449
+    }
+  },
+  {
+    "text": "Good morning, I hope I am typing in the right place.",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "find_doctor",
+      "confidence": 0.4869256019592285
+    }
+  },
+  {
+    "text": "I think Dr. Hassan would be best if that is alright.",
+    "intent": "select_doctor",
+    "intent_prediction": {
+      "name": "goodbye",
+      "confidence": 0.5068550705909729
+    }
+  }
+]

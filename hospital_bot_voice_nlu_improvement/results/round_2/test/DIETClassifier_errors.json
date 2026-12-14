@@ -1,0 +1,108 @@
+[
+  {
+    "text": "what specialists are there",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "specialty",
+        "start": 5,
+        "end": 16,
+        "confidence_entity": 0.9930122494697571,
+        "value": "specialists",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "cancel appointment number A9081",
+    "entities": [
+      {
+        "start": 26,
+        "end": 31,
+        "value": "A9081",
+        "entity": "appointment_id"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "tomorrow afternoon",
+    "entities": [
+      {
+        "start": 0,
+        "end": 8,
+        "value": "tomorrow",
+        "entity": "appointment_date"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "I've been having heart palpitations",
+    "entities": [
+      {
+        "start": 17,
+        "end": 35,
+        "value": "heart palpitations",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "specialty",
+        "start": 17,
+        "end": 22,
+        "confidence_entity": 0.4111350178718567,
+        "value": "Cardiologist",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "symptom",
+        "start": 23,
+        "end": 35,
+        "confidence_entity": 0.9989217519760132,
+        "value": "palpitations",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "I keep vomiting",
+    "entities": [
+      {
+        "start": 7,
+        "end": 15,
+        "value": "vomiting",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "I feel tired all the time",
+    "entities": [
+      {
+        "start": 7,
+        "end": 25,
+        "value": "tired all the time",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 7,
+        "end": 12,
+        "confidence_entity": 0.995868444442749,
+        "value": "tired",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  }
+]

@@ -1,0 +1,76 @@
+# SIMULATED USER scenarios (invented test conversations, not real users).
+persona: nadia_formal
+scenarios:
+
+  - id: nadia_formal_1
+    goal: book
+    target: {doctor: Dr. Ahmed, date: "15/01/2027", time: "10:30"}
+    turns:
+      - text: "I would like to schedule an appointment with Dr. Ahmed."
+        intent: book_appointment
+        entities: [{entity: doctor_name, span: "Dr. Ahmed"}]
+      - when: ask_name
+        text: "Nadia Karim"
+        type: form_answer
+        slot: patient_name
+        value: "{name}"
+      - when: ask_date
+        text: "15/01/2027"
+        type: form_answer
+        slot: appointment_date
+        value: "15/01/2027"
+      - when: ask_time
+        text: "10:30"
+        type: form_answer
+        slot: appointment_time
+        value: "10:30"
+      - text: "Thank you."
+        intent: thank_you
+
+  - id: nadia_formal_2
+    goal: check
+    setup: [{doctor: Dr. Ahmed, date: "15/01/2027", time: "10:30"}]
+    target: {doctor: Dr. Ahmed}
+    turns:
+      - text: "Please confirm whether I have any upcoming appointments."
+        intent: check_appointment
+      - when: ask_name
+        text: "Nadia Karim"
+        type: form_answer
+        slot: patient_name
+        value: "{name}"
+      - text: "That is all. Goodbye."
+        intent: goodbye
+
+  - id: nadia_formal_3
+    goal: book
+    target: {doctor: Dr. Zara, date: "03/02/2027", time: "15:00"}
+    turns:
+      - text: "Good afternoon. Kindly book me in with Dr. Zara."
+        intent: book_appointment
+        entities: [{entity: doctor_name, span: "Dr. Zara"}]
+      - when: ask_name
+        text: "Nadia Karim"
+        type: form_answer
+        slot: patient_name
+        value: "{name}"
+      - when: ask_date
+        text: "03/02/2027"
+        type: form_answer
+        slot: appointment_date
+        value: "03/02/2027"
+      - when: ask_time
+        text: "15:00"
+        type: form_answer
+        slot: appointment_time
+        value: "15:00"
+
+  - id: nadia_formal_4
+    goal: cancel
+    setup: [{doctor: Dr. Zara, date: "03/02/2027", time: "15:00"}]
+    turns:
+      - text: "I need to cancel my appointment, reference {appointment_id}."
+        intent: cancel_appointment
+        entities: [{entity: appointment_id, span: "{appointment_id}"}]
+      - text: "Thank you for your assistance."
+        intent: thank_you

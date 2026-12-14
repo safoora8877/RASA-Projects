@@ -1,0 +1,1123 @@
+[
+  {
+    "text": "I have joint pain",
+    "entities": [
+      {
+        "start": 7,
+        "end": 17,
+        "value": "joint pain",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 13,
+        "end": 17,
+        "confidence_entity": 0.9989457726478577,
+        "value": "pain",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "I have shortness of breath",
+    "entities": [
+      {
+        "start": 7,
+        "end": 26,
+        "value": "shortness of breath",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "I have a runny nose",
+    "entities": [
+      {
+        "start": 9,
+        "end": 19,
+        "value": "runny nose",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "cancel appointment 12345",
+    "entities": [
+      {
+        "start": 19,
+        "end": 24,
+        "value": "12345",
+        "entity": "appointment_id"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "Book Dr. Hassan on 12/02/2027 at 09:00.",
+    "entities": [
+      {
+        "start": 5,
+        "end": 15,
+        "value": "Dr. Hassan",
+        "entity": "doctor_name"
+      },
+      {
+        "start": 19,
+        "end": 29,
+        "value": "12/02/2027",
+        "entity": "appointment_date"
+      },
+      {
+        "start": 33,
+        "end": 38,
+        "value": "09:00",
+        "entity": "appointment_time"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 5,
+        "end": 7,
+        "confidence_entity": 0.9980304837226868,
+        "value": "Dr",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 9,
+        "end": 15,
+        "confidence_entity": 0.9992454051971436,
+        "value": "Hassan",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 19,
+        "end": 29,
+        "confidence_entity": 0.46652939915657043,
+        "value": "12/02/2027",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "appointment_time",
+        "start": 33,
+        "end": 38,
+        "confidence_entity": 0.9777010083198547,
+        "value": "09:00",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "I need to book my son in, he has a red rash all over his back that came up this morning",
+    "entities": [
+      {
+        "start": 35,
+        "end": 43,
+        "value": "red rash",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 39,
+        "end": 43,
+        "confidence_entity": 0.9972754120826721,
+        "value": "rash",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "symptom",
+        "start": 57,
+        "end": 61,
+        "confidence_entity": 0.8860982656478882,
+        "value": "back",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "i have a skin rsh on my arms its itchy",
+    "entities": [
+      {
+        "start": 9,
+        "end": 17,
+        "value": "skin rsh",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "specialty",
+        "start": 9,
+        "end": 13,
+        "confidence_entity": 0.5249319076538086,
+        "value": "skin",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "acha acha, khuda hafiz",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 5,
+        "end": 9,
+        "confidence_entity": 0.5371306538581848,
+        "value": "acha",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Can you recommend a good gym near me?",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 0,
+        "end": 3,
+        "confidence_entity": 0.8146824836730957,
+        "value": "Can",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "good morning",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "appointment_time",
+        "start": 5,
+        "end": 12,
+        "confidence_entity": 0.964531421661377,
+        "value": "morning",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "I have a headache",
+    "entities": [
+      {
+        "start": 9,
+        "end": 17,
+        "value": "headache",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "I can't see properly",
+    "entities": [
+      {
+        "start": 2,
+        "end": 20,
+        "value": "can't see properly",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "I have blurred vision",
+    "entities": [
+      {
+        "start": 7,
+        "end": 21,
+        "value": "blurred vision",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 7,
+        "end": 14,
+        "confidence_entity": 0.9211209416389465,
+        "value": "blurred",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "I have a sore throat",
+    "entities": [
+      {
+        "start": 9,
+        "end": 20,
+        "value": "sore throat",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "Friday morning",
+    "entities": [
+      {
+        "start": 0,
+        "end": 6,
+        "value": "Friday",
+        "entity": "appointment_date"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_date",
+        "start": 0,
+        "end": 6,
+        "confidence_entity": 0.9987679123878479,
+        "value": "Friday",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 7,
+        "end": 14,
+        "confidence_entity": 0.9493613243103027,
+        "value": "morning",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "check appointment status for patient P7788",
+    "entities": [
+      {
+        "start": 37,
+        "end": 42,
+        "value": "P7788",
+        "entity": "patient_id"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "When is Dr. Hassan available? Ammi prefers mornings.",
+    "entities": [
+      {
+        "start": 8,
+        "end": 18,
+        "value": "Dr. Hassan",
+        "entity": "doctor_name"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 8,
+        "end": 10,
+        "confidence_entity": 0.9994804263114929,
+        "value": "Dr",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 12,
+        "end": 18,
+        "confidence_entity": 0.9994592070579529,
+        "value": "Hassan",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 43,
+        "end": 51,
+        "confidence_entity": 0.5772329568862915,
+        "value": "mornings",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "chest mein pain hota hai jab main seedhiyan chadta hoon",
+    "entities": [
+      {
+        "start": 0,
+        "end": 15,
+        "value": "chest mein pain",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 0,
+        "end": 5,
+        "confidence_entity": 0.9979411959648132,
+        "value": "chest",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "symptom",
+        "start": 11,
+        "end": 15,
+        "confidence_entity": 0.9991381168365479,
+        "value": "pain",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "it's a skin rash, very itchy, no fever",
+    "entities": [
+      {
+        "start": 7,
+        "end": 16,
+        "value": "skin rash",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 7,
+        "end": 16,
+        "confidence_entity": 0.9096272587776184,
+        "value": "skin rash",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "symptom",
+        "start": 33,
+        "end": 38,
+        "confidence_entity": 0.9990032315254211,
+        "value": "fever",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Acne Breakout again, Nida Doctor.",
+    "entities": [
+      {
+        "start": 0,
+        "end": 4,
+        "value": "Acne",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 0,
+        "end": 19,
+        "confidence_entity": 0.6011375188827515,
+        "value": "Acne Breakout again",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 21,
+        "end": 25,
+        "confidence_entity": 0.6212238669395447,
+        "value": "nida",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Do you have a skin doctor who sees kids?",
+    "entities": [
+      {
+        "start": 14,
+        "end": 25,
+        "value": "skin doctor",
+        "entity": "specialty"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 14,
+        "end": 18,
+        "confidence_entity": 0.8008661866188049,
+        "value": "skin",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "how much is the parking fee at your hospital",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 16,
+        "end": 23,
+        "confidence_entity": 0.6059378385543823,
+        "value": "parking",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "I have nausea",
+    "entities": [
+      {
+        "start": 7,
+        "end": 13,
+        "value": "nausea",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "the morning slot",
+    "entities": [
+      {
+        "start": 4,
+        "end": 11,
+        "value": "morning",
+        "entity": "appointment_time"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "please proceed",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 7,
+        "end": 14,
+        "confidence_entity": 0.625156044960022,
+        "value": "proceed",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "cancel booking B5567",
+    "entities": [
+      {
+        "start": 15,
+        "end": 20,
+        "value": "B5567",
+        "entity": "appointment_id"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "patient_id",
+        "start": 15,
+        "end": 20,
+        "confidence_entity": 0.8800768256187439,
+        "value": "B5567",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "my heart kind of races sometimes for no reason, like palpitations",
+    "entities": [
+      {
+        "start": 53,
+        "end": 65,
+        "value": "palpitations",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "specialty",
+        "start": 3,
+        "end": 8,
+        "confidence_entity": 0.706882119178772,
+        "value": "heart",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Thursday at 10 Suits Us.",
+    "entities": [
+      {
+        "start": 0,
+        "end": 8,
+        "value": "Thursday",
+        "entity": "appointment_date"
+      },
+      {
+        "start": 12,
+        "end": 14,
+        "value": "10",
+        "entity": "appointment_time"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_date",
+        "start": 0,
+        "end": 8,
+        "confidence_entity": 0.9980143308639526,
+        "value": "Thursday",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 12,
+        "end": 14,
+        "confidence_entity": 0.5052930116653442,
+        "value": "10",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 21,
+        "end": 23,
+        "confidence_entity": 0.6241698861122131,
+        "value": "Us",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "my back is hurting",
+    "entities": [
+      {
+        "start": 3,
+        "end": 18,
+        "value": "back is hurting",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "I have high blood pressure",
+    "entities": [
+      {
+        "start": 7,
+        "end": 26,
+        "value": "high blood pressure",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "thursday 10 o'clock",
+    "entities": [
+      {
+        "start": 0,
+        "end": 8,
+        "value": "thursday",
+        "entity": "appointment_date"
+      },
+      {
+        "start": 9,
+        "end": 19,
+        "value": "10 o'clock",
+        "entity": "appointment_time"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_date",
+        "start": 0,
+        "end": 8,
+        "confidence_entity": 0.9962704181671143,
+        "value": "Thursday",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 9,
+        "end": 11,
+        "confidence_entity": 0.5024667978286743,
+        "value": "10",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Thursday ten am",
+    "entities": [
+      {
+        "start": 0,
+        "end": 8,
+        "value": "Thursday",
+        "entity": "appointment_date"
+      },
+      {
+        "start": 9,
+        "end": 15,
+        "value": "ten am",
+        "entity": "appointment_time"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_date",
+        "start": 0,
+        "end": 8,
+        "confidence_entity": 0.9959856867790222,
+        "value": "Thursday",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 13,
+        "end": 15,
+        "confidence_entity": 0.9926173090934753,
+        "value": "am",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Wednesday at two",
+    "entities": [
+      {
+        "start": 0,
+        "end": 9,
+        "value": "Wednesday",
+        "entity": "appointment_date"
+      },
+      {
+        "start": 13,
+        "end": 16,
+        "value": "two",
+        "entity": "appointment_time"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_date",
+        "start": 0,
+        "end": 9,
+        "confidence_entity": 0.9984662532806396,
+        "value": "Wednesday",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "look up my appointments for patient P4456",
+    "entities": [
+      {
+        "start": 36,
+        "end": 41,
+        "value": "P4456",
+        "entity": "patient_id"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "\"P4456\"",
+    "entities": [
+      {
+        "start": 1,
+        "end": 6,
+        "value": "P4456",
+        "entity": "patient_id"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "find a doctor who specializes in orthopedics",
+    "entities": [
+      {
+        "start": 33,
+        "end": 44,
+        "value": "orthopedics",
+        "entity": "specialty"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "specialty",
+        "start": 18,
+        "end": 29,
+        "confidence_entity": 0.9856370091438293,
+        "value": "specializes",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "I'd like to book a heart checkup",
+    "entities": [
+      {
+        "start": 19,
+        "end": 24,
+        "value": "heart",
+        "entity": "specialty"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "BACK PAIN. NEED DOCTOR TODAY.",
+    "entities": [
+      {
+        "start": 0,
+        "end": 9,
+        "value": "BACK PAIN",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 5,
+        "end": 9,
+        "confidence_entity": 0.9972000122070312,
+        "value": "PAIN",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Hello, my son is 8 and he's had a high fever since last night, he's also complaining his stomach hurts.",
+    "entities": [
+      {
+        "start": 39,
+        "end": 44,
+        "value": "fever",
+        "entity": "symptom"
+      },
+      {
+        "start": 89,
+        "end": 102,
+        "value": "stomach hurts",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_time",
+        "start": 17,
+        "end": 18,
+        "confidence_entity": 0.6716951131820679,
+        "value": "8",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "symptom",
+        "start": 39,
+        "end": 44,
+        "confidence_entity": 0.9526711702346802,
+        "value": "fever",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "symptom",
+        "start": 97,
+        "end": 102,
+        "confidence_entity": 0.9974525570869446,
+        "value": "hurts",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "flu",
+    "entities": [
+      {
+        "start": 0,
+        "end": 3,
+        "value": "flu",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "Okay then which bone doctor do you have? I hurt my shoulder at the gym.",
+    "entities": [
+      {
+        "start": 16,
+        "end": 27,
+        "value": "bone doctor",
+        "entity": "specialty"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 43,
+        "end": 47,
+        "confidence_entity": 0.839652955532074,
+        "value": "hurt",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "do u hav an orthopedc doctor",
+    "entities": [
+      {
+        "start": 12,
+        "end": 21,
+        "value": "orthopedc",
+        "entity": "specialty"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "I keep getting migraines",
+    "entities": [
+      {
+        "start": 15,
+        "end": 24,
+        "value": "migraines",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "Monday 10am works for me",
+    "entities": [
+      {
+        "start": 0,
+        "end": 11,
+        "value": "Monday 10am",
+        "entity": "appointment_date"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_date",
+        "start": 0,
+        "end": 6,
+        "confidence_entity": 0.9990395903587341,
+        "value": "Monday",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 7,
+        "end": 11,
+        "confidence_entity": 0.9981542229652405,
+        "value": "10am",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "let's do Monday at 10am",
+    "entities": [
+      {
+        "start": 9,
+        "end": 15,
+        "value": "Monday",
+        "entity": "appointment_date"
+      },
+      {
+        "start": 19,
+        "end": 23,
+        "value": "10am",
+        "entity": "appointment_time"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_time",
+        "start": 4,
+        "end": 5,
+        "confidence_entity": 0.6207125186920166,
+        "value": "s",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "appointment_date",
+        "start": 9,
+        "end": 15,
+        "confidence_entity": 0.9986575841903687,
+        "value": "Monday",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 19,
+        "end": 23,
+        "confidence_entity": 0.9988935589790344,
+        "value": "10am",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Mira appointment cancel Karna High, ID, APT 14.",
+    "entities": [
+      {
+        "start": 40,
+        "end": 46,
+        "value": "APT 14",
+        "entity": "appointment_id"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "Mirror next appointment cab high, Zara check Caro.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 34,
+        "end": 38,
+        "confidence_entity": 0.990559995174408,
+        "value": "Zara",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Hi, I just want to make sure the booking for my son actually went through",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 66,
+        "end": 73,
+        "confidence_entity": 0.7902117371559143,
+        "value": "through",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "do din se bukhar hai aur gala bhi kharab hai",
+    "entities": [
+      {
+        "start": 10,
+        "end": 16,
+        "value": "bukhar",
+        "entity": "symptom"
+      },
+      {
+        "start": 25,
+        "end": 40,
+        "value": "gala bhi kharab",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "Tuesday 9 baje theek hai",
+    "entities": [
+      {
+        "start": 0,
+        "end": 7,
+        "value": "Tuesday",
+        "entity": "appointment_date"
+      },
+      {
+        "start": 8,
+        "end": 14,
+        "value": "9 baje",
+        "entity": "appointment_time"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_date",
+        "start": 0,
+        "end": 7,
+        "confidence_entity": 0.99951171875,
+        "value": "Tuesday",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 8,
+        "end": 9,
+        "confidence_entity": 0.7543488144874573,
+        "value": "9",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "symptom",
+        "start": 10,
+        "end": 14,
+        "confidence_entity": 0.4804820418357849,
+        "value": "baje",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  }
+]

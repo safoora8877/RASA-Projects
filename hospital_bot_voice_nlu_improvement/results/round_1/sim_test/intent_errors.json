@@ -1,0 +1,66 @@
+[
+  {
+    "text": "Am I chatting with an actual person right now or is this automated?",
+    "intent": "bot_challenge",
+    "intent_prediction": {
+      "name": "book_appointment",
+      "confidence": 0.4467006325721741
+    }
+  },
+  {
+    "text": "I won't be able to make my dermatology visit",
+    "intent": "cancel_appointment",
+    "intent_prediction": {
+      "name": "find_doctor",
+      "confidence": 0.9842840433120728
+    }
+  },
+  {
+    "text": "Hiya! I booked something a while back and for the life of me I can't remember when it is, could you check for me?",
+    "intent": "check_appointment",
+    "intent_prediction": {
+      "name": "ask_available_slots",
+      "confidence": 0.7683887481689453
+    }
+  },
+  {
+    "text": "twisted my ankle playing football, kinda swollen",
+    "intent": "describe_symptoms",
+    "intent_prediction": {
+      "name": "out_of_scope",
+      "confidence": 0.9609950184822083
+    }
+  },
+  {
+    "text": "cya",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "greet",
+      "confidence": 0.9039115905761719
+    }
+  },
+  {
+    "text": "Hi there! Hope you're having a good day, mine's been a bit rough honestly.",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "goodbye",
+      "confidence": 0.7538895606994629
+    }
+  },
+  {
+    "text": "Worth a try! Thanks anyway, you've been sweet.",
+    "intent": "thank_you",
+    "intent_prediction": {
+      "name": "out_of_scope",
+      "confidence": 0.6420767307281494
+    }
+  },
+  {
+    "text": "Perfect, you're the best!",
+    "intent": "thank_you",
+    "intent_prediction": {
+      "name": "bot_challenge",
+      "confidence": 0.2875065207481384
+    }
+  }
+]

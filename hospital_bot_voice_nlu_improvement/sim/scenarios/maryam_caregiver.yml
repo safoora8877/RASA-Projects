@@ -1,0 +1,65 @@
+# SIMULATED USER scenarios (invented test conversations, not real users).
+# The persona books for her mother, so the name given is her mother's.
+persona: maryam_caregiver
+scenarios:
+
+  - id: maryam_caregiver_1
+    goal: book
+    target: {specialty: General Physician, doctor: Dr. Nida}
+    turns:
+      - text: "Assalam o alaikum, I'm booking for my mother, she's diabetic and her sugar has been all over the place"
+        intent: describe_symptoms
+        entities: [{entity: symptom, span: diabetic, canonical: diabetes}]
+      - when: pick_doctor
+        text: "a lady doctor would be better for ammi, Dr. Nida please"
+        intent: select_doctor
+        entities: [{entity: doctor_name, span: "Dr. Nida"}]
+      - when: pick_time
+        text: "Thursday at 10 suits us"
+        intent: select_time
+        entities: [{entity: appointment_date, span: Thursday}, {entity: appointment_time, span: "10", canonical: "10:00am"}]
+      - when: confirm
+        text: "yes please go ahead"
+        intent: confirm
+      - when: ask_name
+        text: "Shamim Akhtar"
+        type: form_answer
+        slot: patient_name
+        value: "{name}"
+      - text: "JazakAllah, thank you"
+        intent: thank_you
+
+  - id: maryam_caregiver_2
+    goal: check
+    setup: [{doctor: Dr. Hassan, date: "02/03/2027", time: "11:00am"}]
+    target: {doctor: Dr. Hassan}
+    turns:
+      - text: "could you tell me when my mother's next checkup is"
+        intent: check_appointment
+      - when: ask_name
+        text: "Shamim Akhtar"
+        type: form_answer
+        slot: patient_name
+        value: "{name}"
+      - text: "thanks, khuda hafiz"
+        intent: goodbye
+
+  - id: maryam_caregiver_3
+    goal: find_doctor
+    target: {specialty: Cardiologist, specialty_word: heart}
+    turns:
+      - text: "which heart specialists are there? ammi's ECG came back a little off"
+        intent: find_doctor
+        entities: [{entity: specialty, span: "heart specialists", canonical: Cardiologist}]
+      - text: "okay, thank you"
+        intent: thank_you
+
+  - id: maryam_caregiver_4
+    goal: ask_slots
+    target: {doctor: Dr. Hassan}
+    turns:
+      - text: "When is Dr. Hassan available? Ammi prefers mornings."
+        intent: ask_available_slots
+        entities: [{entity: doctor_name, span: "Dr. Hassan"}]
+      - text: "Okay, I'll talk to her and come back."
+        intent: goodbye

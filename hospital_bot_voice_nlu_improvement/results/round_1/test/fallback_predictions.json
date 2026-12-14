@@ -1,0 +1,254 @@
+[
+ {
+  "text": "are you an AI",
+  "fallback": true
+ },
+ {
+  "text": "are you real",
+  "fallback": false
+ },
+ {
+  "text": "what are the slots for Dr. Sara",
+  "fallback": false
+ },
+ {
+  "text": "thanks a lot",
+  "fallback": false
+ },
+ {
+  "text": "thanks",
+  "fallback": false
+ },
+ {
+  "text": "how do I book an appointment",
+  "fallback": false
+ },
+ {
+  "text": "what's the weather today",
+  "fallback": false
+ },
+ {
+  "text": "what time is it",
+  "fallback": false
+ },
+ {
+  "text": "who is available today",
+  "fallback": false
+ },
+ {
+  "text": "what specialists are there",
+  "fallback": false
+ },
+ {
+  "text": "take care",
+  "fallback": false
+ },
+ {
+  "text": "goodbye",
+  "fallback": false
+ },
+ {
+  "text": "khuda hafiz",
+  "fallback": false
+ },
+ {
+  "text": "when is my next appointment",
+  "fallback": false
+ },
+ {
+  "text": "do I have anything booked",
+  "fallback": false
+ },
+ {
+  "text": "what's my next appointment",
+  "fallback": false
+ },
+ {
+  "text": "Dr. Sara sounds good",
+  "fallback": false
+ },
+ {
+  "text": "let's go with doctor Sara",
+  "fallback": false
+ },
+ {
+  "text": "doctor Hassan please",
+  "fallback": false
+ },
+ {
+  "text": "I need to cancel my booking",
+  "fallback": false
+ },
+ {
+  "text": "cancel appointment number A9081",
+  "fallback": false
+ },
+ {
+  "text": "I want to cancel my visit",
+  "fallback": false
+ },
+ {
+  "text": "howdy",
+  "fallback": true
+ },
+ {
+  "text": "hiya",
+  "fallback": false
+ },
+ {
+  "text": "hi there",
+  "fallback": false
+ },
+ {
+  "text": "nope not that",
+  "fallback": false
+ },
+ {
+  "text": "cancel",
+  "fallback": false
+ },
+ {
+  "text": "nahi",
+  "fallback": false
+ },
+ {
+  "text": "not now",
+  "fallback": false
+ },
+ {
+  "text": "which Psychiatrist is available",
+  "fallback": false
+ },
+ {
+  "text": "show me available Orthopedic doctors",
+  "fallback": false
+ },
+ {
+  "text": "who are your doctors",
+  "fallback": false
+ },
+ {
+  "text": "book me an appointment with Dr. Ahmed",
+  "fallback": false
+ },
+ {
+  "text": "get me an appointment",
+  "fallback": false
+ },
+ {
+  "text": "I want to visit the hospital",
+  "fallback": false
+ },
+ {
+  "text": "can you book me in",
+  "fallback": false
+ },
+ {
+  "text": "I'd like to see Dr. Sara",
+  "fallback": false
+ },
+ {
+  "text": "Thursday at ten",
+  "fallback": false
+ },
+ {
+  "text": "Saturday at 2:00 PM",
+  "fallback": false
+ },
+ {
+  "text": "Friday 9:00 am",
+  "fallback": false
+ },
+ {
+  "text": "I prefer 2pm",
+  "fallback": false
+ },
+ {
+  "text": "tomorrow afternoon",
+  "fallback": false
+ },
+ {
+  "text": "yes please book it",
+  "fallback": false
+ },
+ {
+  "text": "yes please",
+  "fallback": false
+ },
+ {
+  "text": "sounds good",
+  "fallback": false
+ },
+ {
+  "text": "okay",
+  "fallback": true
+ },
+ {
+  "text": "absolutely",
+  "fallback": false
+ },
+ {
+  "text": "the first one",
+  "fallback": false
+ },
+ {
+  "text": "option 1",
+  "fallback": false
+ },
+ {
+  "text": "let's go with number 3",
+  "fallback": false
+ },
+ {
+  "text": "ten",
+  "fallback": false
+ },
+ {
+  "text": "option 3",
+  "fallback": false
+ },
+ {
+  "text": "I'll go with the second one",
+  "fallback": false
+ },
+ {
+  "text": "I pick the second one",
+  "fallback": false
+ },
+ {
+  "text": "I feel ill",
+  "fallback": false
+ },
+ {
+  "text": "I have a broken bone",
+  "fallback": false
+ },
+ {
+  "text": "I feel unwell",
+  "fallback": false
+ },
+ {
+  "text": "my vision is blurry",
+  "fallback": false
+ },
+ {
+  "text": "my stomach hurts",
+  "fallback": false
+ },
+ {
+  "text": "I feel terrible",
+  "fallback": false
+ },
+ {
+  "text": "I've been having heart palpitations",
+  "fallback": false
+ },
+ {
+  "text": "I keep vomiting",
+  "fallback": false
+ },
+ {
+  "text": "I feel tired all the time",
+  "fallback": false
+ }
+]

@@ -1,0 +1,67 @@
+# SIMULATED USER scenarios (invented test conversations, not real users).
+persona: kashif_offtopic
+scenarios:
+
+  - id: kashif_offtopic_1
+    goal: small_talk
+    turns:
+      - text: "assalam o alaikum"
+        intent: greet
+      - text: "who won the cricket match yesterday?"
+        intent: out_of_scope
+      - text: "what's the weather going to be like tomorrow"
+        intent: out_of_scope
+      - text: "how much is the parking fee at your hospital"
+        intent: out_of_scope
+      - text: "ok fine, thanks"
+        intent: thank_you
+
+  - id: kashif_offtopic_2
+    goal: find_doctor
+    target: {specialty: Orthopedic, specialty_word: orthopedic}
+    turns:
+      - text: "can you recommend a good gym near me"
+        intent: out_of_scope
+      - text: "ok then which bone doctor do you have, I hurt my shoulder at the gym"
+        intent: find_doctor
+        entities: [{entity: specialty, span: "bone doctor", canonical: Orthopedic}]
+      - text: "cool, thanks"
+        intent: thank_you
+
+  - id: kashif_offtopic_3
+    goal: small_talk
+    turns:
+      - text: "tell me a joke"
+        intent: out_of_scope
+      - text: "are you chatgpt?"
+        intent: bot_challenge
+      - text: "what can you actually do then"
+        intent: ask_bot_capabilities
+      - text: "alright, see you"
+        intent: goodbye
+
+  - id: kashif_offtopic_4
+    goal: book
+    target: {specialty: Dermatologist, doctor: Dr. Sara}
+    turns:
+      - text: "do you guys sell medicines online"
+        intent: out_of_scope
+      - text: "ok whatever, I need an appointment for my acne"
+        intent: book_appointment
+        entities: [{entity: symptom, span: acne}]
+      - when: pick_doctor
+        text: "Dr. Sara"
+        intent: select_doctor
+        entities: [{entity: doctor_name, span: "Dr. Sara"}]
+      - when: pick_time
+        text: "monday 11"
+        intent: select_time
+        entities: [{entity: appointment_date, span: monday, canonical: Monday}, {entity: appointment_time, span: "11", canonical: "11:00am"}]
+      - when: confirm
+        text: "sure"
+        intent: confirm
+      - when: ask_name
+        text: "Kashif Mehmood"
+        type: form_answer
+        slot: patient_name
+        value: "{name}"

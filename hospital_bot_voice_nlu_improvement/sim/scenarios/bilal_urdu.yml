@@ -1,0 +1,69 @@
+# SIMULATED USER scenarios (invented test conversations, not real users).
+persona: bilal_urdu
+scenarios:
+
+  - id: bilal_urdu_1
+    goal: find_doctor
+    target: {specialty: Dermatologist, specialty_word: skin}
+    turns:
+      - text: "salam"
+        intent: greet
+      - text: "skin ke doctor kaun kaun se hain aap ke paas"
+        intent: find_doctor
+        entities: [{entity: specialty, span: skin, canonical: Dermatologist}]
+      - text: "shukriya bhai"
+        intent: thank_you
+
+  - id: bilal_urdu_2
+    goal: book
+    target: {specialty: General Physician}
+    turns:
+      - text: "mujhe doctor se time lena hai"
+        intent: book_appointment
+      - when: ask_symptoms
+        text: "do din se bukhar hai aur gala bhi kharab hai"
+        intent: describe_symptoms
+        entities: [{entity: symptom, span: bukhar, canonical: fever}, {entity: symptom, span: "gala bhi kharab", canonical: sore throat}]
+      - when: pick_doctor
+        text: "Dr. Hassan ke paas"
+        intent: select_doctor
+        entities: [{entity: doctor_name, span: "Dr. Hassan"}]
+      - when: pick_time
+        text: "pehla wala"
+        intent: select_option
+      - when: confirm
+        text: "ji haan pakka"
+        intent: confirm
+      - when: ask_name
+        text: "Bilal Hussain"
+        type: form_answer
+        slot: patient_name
+        value: "{name}"
+      - text: "allah hafiz"
+        intent: goodbye
+
+  - id: bilal_urdu_3
+    goal: find_doctor
+    target: {specialty: Psychiatrist, specialty_word: "dimagh"}
+    turns:
+      - text: "koi doctor dhoondna hai"
+        intent: find_doctor
+      - when: ask_specialty
+        text: "nafsiyati masail ke liye, psychiatrist"
+        intent: find_doctor
+        entities: [{entity: specialty, span: psychiatrist, canonical: Psychiatrist}]
+      - text: "theek hai bas itna hi"
+        intent: goodbye
+
+  - id: bilal_urdu_4
+    goal: cancel
+    setup: [{doctor: Dr. Hassan, date: "10/03/2027", time: "11:00am"}]
+    turns:
+      - text: "meri appointment khatam kar dein, nahi aa sakta"
+        intent: cancel_appointment
+      - when: ask_appointment_id
+        text: "{appointment_id} hai"
+        intent: cancel_appointment
+        entities: [{entity: appointment_id, span: "{appointment_id}"}]
+      - text: "shukriya"
+        intent: thank_you

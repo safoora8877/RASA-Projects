@@ -1,0 +1,151 @@
+# Test set, spoken turns (Whisper transcripts) from SIMULATED users (results/simulation/round_0_model), made by scripts/import_reviewed.py.
+# asr_garbled: unrecognisable transcript or misheard doctor's name.
+# Never train on this file.
+
+version: "3.1"
+
+nlu:
+  - intent: ask_available_slots
+    examples: |
+      - [Dr. Zara](doctor_name) Key Slots Cab Cab available Hain is weak.
+
+  - intent: cancel_appointment
+    examples: |
+      - Got to cancel my APT exams clash.
+      - [APT 1](appointment_id)
+      - [APT 7](appointment_id) High
+      - Let's see if you can actually do anything cancel [APT 31](appointment_id).
+
+  - intent: check_appointment
+    examples: |
+      - Could you tell me when my mother's next checkup is?
+
+  - intent: confirm
+    examples: |
+      - Yes, please do go ahead.
+      - Yeah, okay, let's do it.
+
+  - intent: describe_symptoms
+    examples: |
+      - My [knees have been aching](symptom) terribly for a few weeks now and the stairs are getting very hard for me.
+      - So I'm I've been really [stressed](symptom) lately like work stuff, and I can't sleep and I think I should talk to someone.
+
+  - intent: find_doctor
+    examples: |
+      - Nafsiati Massail Key Liai [Psychiatrist](specialty)
+      - [Psychiatrist](specialty)
+
+  - intent: goodbye
+    examples: |
+      - Okay, thanks so much, bye.
+      - Okay, bye.
+
+  - intent: greet
+    examples: |
+      - Good morning, I hope I am typing in the right place.
+      - Asalom Olekum Beta.
+
+  - intent: select_doctor
+    examples: |
+      - I think [Dr. Hassan](doctor_name) would be best if that is alright.
+      - Okay I'm doctor, [Zara](doctor_name) sounds good.
+
+  - intent: select_option
+    examples: |
+      - The first one suits me nicely, thank you.
+
+  - intent: select_time
+    examples: |
+      - [Thursday](appointment_date) at [11 in the morning](appointment_time) would be lovely.
+      - Like [Wednesday](appointment_date) at [10](appointment_time) would be nice.
+      - [Friday](appointment_date) Waller.
+
+  - intent: thank_you
+    examples: |
+      - Thank you so much, dear, you have been very helpful.
+      - Chukria
+      - Shukriya Bata
+
+  - intent: book_appointment
+    metadata:
+      asr_garbled: true
+    examples: |
+      - MJHia, point and chai.
+      - Good afternoon, kindly book me in with Dr. Sara.
+
+  - intent: cancel_appointment
+    metadata:
+      asr_garbled: true
+    examples: |
+      - Mary appointment, Katam Kar-Dain, Naha Asakta.
+
+  - intent: confirm
+    metadata:
+      asr_garbled: true
+    examples: |
+      - Chihan
+      - Jai Han Kar Dijai
+
+  - intent: describe_symptoms
+    metadata:
+      asr_garbled: true
+    examples: |
+      - Sarmybdht.hesubhusi.
+      - Mirror-blood pressure bowhat-high-reta-high-age-cal, Dr. Kodakanahai.
+
+  - intent: find_doctor
+    metadata:
+      asr_garbled: true
+    examples: |
+      - Kimke, Dr. Konkon, see Hynup Kipaz.
+      - Koi Dr. Duntanahai
+      - Yeah, and Hattie and Kadok are gone high.
+
+  - intent: goodbye
+    metadata:
+      asr_garbled: true
+    examples: |
+      - Thic high bass at Nahai.
+      - A Chasikai, main bod, main bulk cardahoon.
+      - Thanks, Kuta Haffers.
+      - Achemmet worked by
+
+  - intent: greet
+    metadata:
+      asr_garbled: true
+    examples: |
+      - Sell them.
+
+  - intent: select_doctor
+    metadata:
+      asr_garbled: true
+    examples: |
+      - Could I please see Dr. Karen?
+      - I'm so like doctor, Sara I guess.
+      - Dr. Sara, please.
+      - Jai Doctor, F-Commit Key Pause.
+      - Jai Doctor, [Hassan](doctor_name) Ki Paz Lik De Jai.
+      - Jai Doctor, [Hassan](doctor_name) Kipha's Lick Dijai.
+      - Jai Doctor, [Hassan](doctor_name) Ki Paz-Lik Dijai
+      - Jai doctor, [Hassan](doctor_name) Kipha's lick to jai.
+      - Jai Doctor, [Hassan](doctor_name) Kipaz Lik De Jai.
+
+  - intent: select_option
+    metadata:
+      asr_garbled: true
+    examples: |
+      - Deuce Rawala
+
+  - intent: select_time
+    metadata:
+      asr_garbled: true
+    examples: |
+      - Some vars sub-adass page.
+
+  - intent: thank_you
+    metadata:
+      asr_garbled: true
+    examples: |
+      - CHX
+      - Chakra, bye.
+      - Cheetah Rahul Beta, Shokriya.

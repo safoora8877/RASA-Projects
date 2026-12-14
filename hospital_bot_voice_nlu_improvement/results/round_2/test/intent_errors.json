@@ -1,0 +1,90 @@
+[
+  {
+    "text": "how do I book an appointment",
+    "intent": "ask_bot_capabilities",
+    "intent_prediction": {
+      "name": "book_appointment",
+      "confidence": 0.9989194869995117
+    }
+  },
+  {
+    "text": "what time is it",
+    "intent": "out_of_scope",
+    "intent_prediction": {
+      "name": "ask_available_slots",
+      "confidence": 0.6777271032333374
+    }
+  },
+  {
+    "text": "who is available today",
+    "intent": "find_doctor",
+    "intent_prediction": {
+      "name": "ask_available_slots",
+      "confidence": 0.7994323372840881
+    }
+  },
+  {
+    "text": "take care",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "select_option",
+      "confidence": 0.7026704549789429
+    }
+  },
+  {
+    "text": "howdy",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "book_appointment",
+      "confidence": 0.31405627727508545
+    }
+  },
+  {
+    "text": "I want to visit the hospital",
+    "intent": "book_appointment",
+    "intent_prediction": {
+      "name": "out_of_scope",
+      "confidence": 0.9452656507492065
+    }
+  },
+  {
+    "text": "can you book me in",
+    "intent": "book_appointment",
+    "intent_prediction": {
+      "name": "ask_bot_capabilities",
+      "confidence": 0.9273661971092224
+    }
+  },
+  {
+    "text": "I'd like to see Dr. Sara",
+    "intent": "book_appointment",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.9994741082191467
+    }
+  },
+  {
+    "text": "I prefer 2pm",
+    "intent": "select_time",
+    "intent_prediction": {
+      "name": "select_option",
+      "confidence": 0.7756800055503845
+    }
+  },
+  {
+    "text": "tomorrow afternoon",
+    "intent": "select_time",
+    "intent_prediction": {
+      "name": "greet",
+      "confidence": 0.5552548170089722
+    }
+  },
+  {
+    "text": "sounds good",
+    "intent": "confirm",
+    "intent_prediction": {
+      "name": "select_doctor",
+      "confidence": 0.9559803605079651
+    }
+  }
+]

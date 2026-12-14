@@ -1,0 +1,252 @@
+{
+  "KI-3": [
+    {
+      "scenario": "ali_student_2",
+      "turn": 7,
+      "input_mode": "text",
+      "text_sent": "ya do it",
+      "detail": "predicted ask_bot_capabilities"
+    },
+    {
+      "scenario": "bilal_urdu_3",
+      "turn": 5,
+      "input_mode": "voice",
+      "text_sent": "Hun Cardine",
+      "detail": "predicted find_doctor"
+    },
+    {
+      "scenario": "bilal_urdu_4",
+      "turn": 5,
+      "input_mode": "voice",
+      "text_sent": "Hon Cardang",
+      "detail": "predicted nlu_fallback"
+    },
+    {
+      "scenario": "tariq_elderly_urdu_4",
+      "turn": 6,
+      "input_mode": "voice",
+      "text_sent": "Jai Han, Marabani",
+      "detail": "predicted nlu_fallback"
+    }
+  ],
+  "KI-4": [
+    {
+      "scenario": "ayesha_elderly_1",
+      "turn": 2,
+      "input_mode": "voice",
+      "text_sent": "My knees have been aching terribly for a few weeks now and the stairs are getting very hard for me.",
+      "detail": "sent to General Physician, expected Orthopedic"
+    },
+    {
+      "scenario": "hira_rambler_3",
+      "turn": 2,
+      "input_mode": "text",
+      "text_sent": "my heart kind of races sometimes for no reason, like palpitations",
+      "detail": "sent to General Physician, expected Cardiologist"
+    },
+    {
+      "scenario": "imran_impatient_1",
+      "turn": 1,
+      "input_mode": "text",
+      "text_sent": "BACK PAIN. NEED DOCTOR TODAY.",
+      "detail": "sent to General Physician, expected Orthopedic"
+    },
+    {
+      "scenario": "kashif_offtopic_4",
+      "turn": 3,
+      "input_mode": "text",
+      "text_sent": "I'm not feeling well, I have a fever",
+      "detail": "sent to General Physician, expected Dermatologist"
+    },
+    {
+      "scenario": "kiran_urdu_typos_3",
+      "turn": 2,
+      "input_mode": "text",
+      "text_sent": "depresion k liye",
+      "detail": "sent to General Physician, expected Psychiatrist"
+    },
+    {
+      "scenario": "mehwish_parent_2",
+      "turn": 2,
+      "input_mode": "text",
+      "text_sent": "it's a skin rash, very itchy, no fever",
+      "detail": "sent to General Physician, expected Dermatologist"
+    },
+    {
+      "scenario": "sana_typos_1",
+      "turn": 3,
+      "input_mode": "text",
+      "text_sent": "i have a skin rsh on my arms its itchy",
+      "detail": "sent to General Physician, expected Dermatologist"
+    },
+    {
+      "scenario": "tariq_elderly_urdu_1",
+      "turn": 2,
+      "input_mode": "voice",
+      "text_sent": "Mira blood pressure bohat hai rita hai aaj kal, Dr. Kodakan hai.",
+      "detail": "sent to General Physician, expected Cardiologist"
+    },
+    {
+      "scenario": "tariq_elderly_urdu_4",
+      "turn": 3,
+      "input_mode": "voice",
+      "text_sent": "I'm not feeling well, I have a fever.",
+      "detail": "sent to General Physician, expected Orthopedic"
+    }
+  ],
+  "KI-5": [
+    {
+      "scenario": "ayesha_elderly_1",
+      "turn": 7,
+      "input_mode": "voice",
+      "text_sent": "Rezia Begum.",
+      "detail": "said 'Razia Begum', transcribed 'Rezia Begum.'"
+    },
+    {
+      "scenario": "hamza_mix_3",
+      "turn": 7,
+      "input_mode": "voice",
+      "text_sent": "Name is Hemzotoric.",
+      "detail": "said 'name is Hamza Tariq', transcribed 'Name is Hemzotoric.'"
+    },
+    {
+      "scenario": "hamza_mix_4",
+      "turn": 2,
+      "input_mode": "voice",
+      "text_sent": "Hands a torque.",
+      "detail": "said 'Hamza Tariq', transcribed 'Hands a torque.'"
+    },
+    {
+      "scenario": "hira_rambler_1",
+      "turn": 8,
+      "input_mode": "voice",
+      "text_sent": "Here a shot.",
+      "detail": "said 'Hira Shah', transcribed 'Here a shot.'"
+    },
+    {
+      "scenario": "imran_impatient_3",
+      "turn": 6,
+      "input_mode": "voice",
+      "text_sent": "Iran Kaurashi",
+      "detail": "said 'Imran Qureshi', transcribed 'Iran Kaurashi'"
+    },
+    {
+      "scenario": "kiran_urdu_typos_2",
+      "turn": 8,
+      "input_mode": "voice",
+      "text_sent": "Current Islam",
+      "detail": "said 'Kiran Aslam', transcribed 'Current Islam'"
+    },
+    {
+      "scenario": "maryam_caregiver_1",
+      "turn": 5,
+      "input_mode": "voice",
+      "text_sent": "Shamam actor.",
+      "detail": "said 'Shamim Akhtar', transcribed 'Shamam actor.'"
+    },
+    {
+      "scenario": "maryam_caregiver_2",
+      "turn": 2,
+      "input_mode": "voice",
+      "text_sent": "Shumam actor",
+      "detail": "said 'Shamim Akhtar', transcribed 'Shumam actor'"
+    },
+    {
+      "scenario": "nadia_formal_3",
+      "turn": 6,
+      "input_mode": "voice",
+      "text_sent": "Nadia Karan",
+      "detail": "said 'Nadia Karim', transcribed 'Nadia Karan'"
+    },
+    {
+      "scenario": "tariq_elderly_urdu_1",
+      "turn": 6,
+      "input_mode": "voice",
+      "text_sent": "Torek Mahmood",
+      "detail": "said 'Tariq Mahmood', transcribed 'Torek Mahmood'"
+    },
+    {
+      "scenario": "usman_confused_3",
+      "turn": 7,
+      "input_mode": "voice",
+      "text_sent": "Usman Ganny",
+      "detail": "said 'Usman Ghani', transcribed 'Usman Ganny'"
+    },
+    {
+      "scenario": "zainab_changer_3",
+      "turn": 10,
+      "input_mode": "voice",
+      "text_sent": "Cina Bali",
+      "detail": "said 'Zainab Ali', transcribed 'Cina Bali'"
+    }
+  ],
+  "KI-6": [
+    {
+      "scenario": "ayesha_elderly_2",
+      "turn": 2,
+      "input_mode": "text",
+      "text_sent": "It should be under Razia Begum.",
+      "detail": "stored 'It should be under Razia Begum.', name is 'Razia Begum'"
+    },
+    {
+      "scenario": "fatima_chatty_4",
+      "turn": 6,
+      "input_mode": "text",
+      "text_sent": "Fatima Noor, thank you!",
+      "detail": "stored 'Fatima Noor, thank you!', name is 'Fatima Noor'"
+    },
+    {
+      "scenario": "mehwish_parent_3",
+      "turn": 2,
+      "input_mode": "text",
+      "text_sent": "it's under Mehwish Raza",
+      "detail": "stored \"it's under Mehwish Raza\", name is 'Mehwish Raza'"
+    }
+  ],
+  "KI-7": [
+    {
+      "scenario": "bilal_urdu_2",
+      "turn": 4,
+      "input_mode": "text",
+      "text_sent": "pehla wala",
+      "detail": "bot asked for a number again"
+    },
+    {
+      "scenario": "bilal_urdu_3",
+      "turn": 3,
+      "input_mode": "voice",
+      "text_sent": "One number walla.",
+      "detail": "bot asked for a number again"
+    },
+    {
+      "scenario": "imran_impatient_3",
+      "turn": 2,
+      "input_mode": "voice",
+      "text_sent": "Any of them.",
+      "detail": "bot asked for a number again"
+    },
+    {
+      "scenario": "sana_typos_1",
+      "turn": 5,
+      "input_mode": "text",
+      "text_sent": "the frist one",
+      "detail": "bot asked for a number again"
+    },
+    {
+      "scenario": "usman_confused_3",
+      "turn": 4,
+      "input_mode": "voice",
+      "text_sent": "The earliest one, please.",
+      "detail": "bot asked for a number again"
+    }
+  ],
+  "KI-2": [
+    {
+      "scenario": "tariq_elderly_urdu_1",
+      "turn": 2,
+      "input_mode": "voice",
+      "text_sent": "Mira blood pressure bohat hai rita hai aaj kal, Dr. Kodakan hai.",
+      "detail": "symptom ['high blood pressure'] called mild"
+    }
+  ]
+}

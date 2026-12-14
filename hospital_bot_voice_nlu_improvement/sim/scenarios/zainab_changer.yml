@@ -1,0 +1,82 @@
+# SIMULATED USER scenarios (invented test conversations, not real users).
+persona: zainab_changer
+scenarios:
+
+  - id: zainab_changer_1
+    goal: book
+    target: {specialty: General Physician, doctor: Dr. Nida}
+    turns:
+      - text: "I want to see a doctor for my cough, it's been a week"
+        intent: describe_symptoms
+        entities: [{entity: symptom, span: cough}]
+      - when: pick_doctor
+        text: "Dr. Hassan please"
+        intent: select_doctor
+        entities: [{entity: doctor_name, span: "Dr. Hassan"}]
+      - when: pick_time
+        text: "hmm actually no, can I switch to Dr. Nida instead?"
+        intent: select_doctor
+        entities: [{entity: doctor_name, span: "Dr. Nida"}]
+      - when: pick_time
+        text: "Saturday at 2 then"
+        intent: select_time
+        entities: [{entity: appointment_date, span: Saturday}, {entity: appointment_time, span: "2", canonical: "2:00pm"}]
+      - when: confirm
+        text: "yes, that one, final answer"
+        intent: confirm
+      - when: ask_name
+        text: "Zainab Ali"
+        type: form_answer
+        slot: patient_name
+        value: "{name}"
+
+  - id: zainab_changer_2
+    goal: cancel
+    setup: [{doctor: Dr. Ahmed, date: "12/03/2027", time: "10:00am"}]
+    turns:
+      - text: "I'd like to book a heart checkup"
+        intent: book_appointment
+        entities: [{entity: specialty, span: heart, canonical: Cardiologist}]
+      - text: "wait no, sorry. I already have one, I actually need to cancel it"
+        intent: cancel_appointment
+      - when: ask_appointment_id
+        text: "the ID is {appointment_id}"
+        intent: cancel_appointment
+        entities: [{entity: appointment_id, span: "{appointment_id}"}]
+      - text: "thanks, sorry for the confusion"
+        intent: thank_you
+
+  - id: zainab_changer_3
+    goal: book
+    target: {specialty: Dermatologist, doctor: Dr. Bilal, date: "05/03/2027", time: "14:00"}
+    turns:
+      - text: "acne breakout again, need a doctor"
+        intent: describe_symptoms
+        entities: [{entity: symptom, span: acne}]
+      - when: pick_doctor
+        text: "Dr. Bilal"
+        intent: select_doctor
+        entities: [{entity: doctor_name, span: "Dr. Bilal"}]
+      - when: pick_time
+        text: "Friday 2pm"
+        intent: select_time
+        entities: [{entity: appointment_date, span: Friday}, {entity: appointment_time, span: 2pm}]
+      - when: confirm
+        text: "no wait, not yet"
+        intent: deny
+      - text: "okay I'm sure now, book Friday 2pm with Dr. Bilal"
+        intent: book_appointment
+        entities: [{entity: appointment_date, span: Friday}, {entity: appointment_time, span: 2pm}, {entity: doctor_name, span: "Dr. Bilal"}]
+
+  - id: zainab_changer_4
+    goal: find_doctor
+    target: {specialty: Cardiologist, specialty_word: cardiologist}
+    turns:
+      - text: "show me the dermatologists"
+        intent: find_doctor
+        entities: [{entity: specialty, span: dermatologists, canonical: Dermatologist}]
+      - text: "actually sorry, I meant the cardiologists"
+        intent: find_doctor
+        entities: [{entity: specialty, span: cardiologists, canonical: Cardiologist}]
+      - text: "yes those, thanks"
+        intent: thank_you

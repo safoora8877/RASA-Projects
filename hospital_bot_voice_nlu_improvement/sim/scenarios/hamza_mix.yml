@@ -1,0 +1,67 @@
+# SIMULATED USER scenarios (invented test conversations, not real users).
+persona: hamza_mix
+scenarios:
+
+  - id: hamza_mix_1
+    goal: book
+    target: {specialty: Cardiologist, doctor: Dr. Aisha}
+    turns:
+      - text: "hi, mujhe ek appointment book karwani hai please"
+        intent: book_appointment
+      - when: ask_symptoms
+        text: "chest mein pain hota hai jab main seedhiyan chadta hoon"
+        intent: describe_symptoms
+        entities: [{entity: symptom, span: "chest mein pain", canonical: chest pain}]
+      - when: pick_doctor
+        text: "Dr. Aisha available hain? unhi ko dikhana hai"
+        intent: select_doctor
+        entities: [{entity: doctor_name, span: "Dr. Aisha"}]
+      - when: pick_time
+        text: "Tuesday 9 baje theek hai"
+        intent: select_time
+        entities: [{entity: appointment_date, span: Tuesday}, {entity: appointment_time, span: "9 baje", canonical: "9:00am"}]
+      - when: confirm
+        text: "haan confirm"
+        intent: confirm
+      - when: ask_name
+        text: "Hamza Tariq"
+        type: form_answer
+        slot: patient_name
+        value: "{name}"
+      - text: "thanks yaar"
+        intent: thank_you
+
+  - id: hamza_mix_2
+    goal: cancel
+    setup: [{doctor: Dr. Bilal, date: "09/03/2027", time: "10:00am"}]
+    turns:
+      - text: "mera appointment cancel karna hai, ID {appointment_id}"
+        intent: cancel_appointment
+        entities: [{entity: appointment_id, span: "{appointment_id}"}]
+      - text: "ok done, bye"
+        intent: goodbye
+
+  - id: hamza_mix_3
+    goal: ask_slots
+    target: {doctor: Dr. Zara}
+    turns:
+      - text: "Dr. Zara ke slots kab kab available hain is week?"
+        intent: ask_available_slots
+        entities: [{entity: doctor_name, span: "Dr. Zara"}]
+      - text: "acha theek hai, main baad mein book karta hoon"
+        intent: goodbye
+
+  - id: hamza_mix_4
+    goal: check
+    setup: [{doctor: Dr. Aisha, date: "17/02/2027", time: "3:00pm"}]
+    target: {doctor: Dr. Aisha}
+    turns:
+      - text: "mera next appointment kab hai, zara check karo"
+        intent: check_appointment
+      - when: ask_name
+        text: "Hamza Tariq"
+        type: form_answer
+        slot: patient_name
+        value: "{name}"
+      - text: "ok cool, thanks"
+        intent: thank_you

@@ -1,0 +1,421 @@
+{
+  "config": "F_symptom_lookup_extractor",
+  "ambiguity_threshold": 0.1,
+  "sets": {
+    "cv": [
+      {
+        "threshold": 0.3,
+        "examples": 671,
+        "fallback": 21,
+        "fallback_share": 0.03129657228017884,
+        "wrong_but_confident": 123,
+        "wrong_but_confident_share": 0.18330849478390462,
+        "right_but_fallback": 2
+      },
+      {
+        "threshold": 0.35,
+        "examples": 671,
+        "fallback": 21,
+        "fallback_share": 0.03129657228017884,
+        "wrong_but_confident": 123,
+        "wrong_but_confident_share": 0.18330849478390462,
+        "right_but_fallback": 2
+      },
+      {
+        "threshold": 0.4,
+        "examples": 671,
+        "fallback": 27,
+        "fallback_share": 0.040238450074515646,
+        "wrong_but_confident": 119,
+        "wrong_but_confident_share": 0.17734724292101342,
+        "right_but_fallback": 4
+      },
+      {
+        "threshold": 0.45,
+        "examples": 671,
+        "fallback": 35,
+        "fallback_share": 0.05216095380029806,
+        "wrong_but_confident": 112,
+        "wrong_but_confident_share": 0.16691505216095381,
+        "right_but_fallback": 5
+      },
+      {
+        "threshold": 0.5,
+        "examples": 671,
+        "fallback": 40,
+        "fallback_share": 0.05961251862891207,
+        "wrong_but_confident": 109,
+        "wrong_but_confident_share": 0.16244411326378538,
+        "right_but_fallback": 7
+      },
+      {
+        "threshold": 0.55,
+        "examples": 671,
+        "fallback": 54,
+        "fallback_share": 0.08047690014903129,
+        "wrong_but_confident": 97,
+        "wrong_but_confident_share": 0.14456035767511177,
+        "right_but_fallback": 9
+      },
+      {
+        "threshold": 0.6,
+        "examples": 671,
+        "fallback": 67,
+        "fallback_share": 0.09985096870342772,
+        "wrong_but_confident": 88,
+        "wrong_but_confident_share": 0.13114754098360656,
+        "right_but_fallback": 13
+      },
+      {
+        "threshold": 0.65,
+        "examples": 671,
+        "fallback": 76,
+        "fallback_share": 0.11326378539493294,
+        "wrong_but_confident": 80,
+        "wrong_but_confident_share": 0.11922503725782414,
+        "right_but_fallback": 14
+      },
+      {
+        "threshold": 0.7,
+        "examples": 671,
+        "fallback": 87,
+        "fallback_share": 0.12965722801788376,
+        "wrong_but_confident": 75,
+        "wrong_but_confident_share": 0.11177347242921014,
+        "right_but_fallback": 20
+      }
+    ],
+    "test": [
+      {
+        "threshold": 0.3,
+        "examples": 63,
+        "fallback": 2,
+        "fallback_share": 0.031746031746031744,
+        "wrong_but_confident": 9,
+        "wrong_but_confident_share": 0.14285714285714285,
+        "right_but_fallback": 2
+      },
+      {
+        "threshold": 0.35,
+        "examples": 63,
+        "fallback": 2,
+        "fallback_share": 0.031746031746031744,
+        "wrong_but_confident": 9,
+        "wrong_but_confident_share": 0.14285714285714285,
+        "right_but_fallback": 2
+      },
+      {
+        "threshold": 0.4,
+        "examples": 63,
+        "fallback": 3,
+        "fallback_share": 0.047619047619047616,
+        "wrong_but_confident": 8,
+        "wrong_but_confident_share": 0.12698412698412698,
+        "right_but_fallback": 2
+      },
+      {
+        "threshold": 0.45,
+        "examples": 63,
+        "fallback": 3,
+        "fallback_share": 0.047619047619047616,
+        "wrong_but_confident": 8,
+        "wrong_but_confident_share": 0.12698412698412698,
+        "right_but_fallback": 2
+      },
+      {
+        "threshold": 0.5,
+        "examples": 63,
+        "fallback": 3,
+        "fallback_share": 0.047619047619047616,
+        "wrong_but_confident": 8,
+        "wrong_but_confident_share": 0.12698412698412698,
+        "right_but_fallback": 2
+      },
+      {
+        "threshold": 0.55,
+        "examples": 63,
+        "fallback": 4,
+        "fallback_share": 0.06349206349206349,
+        "wrong_but_confident": 7,
+        "wrong_but_confident_share": 0.1111111111111111,
+        "right_but_fallback": 2
+      },
+      {
+        "threshold": 0.6,
+        "examples": 63,
+        "fallback": 6,
+        "fallback_share": 0.09523809523809523,
+        "wrong_but_confident": 6,
+        "wrong_but_confident_share": 0.09523809523809523,
+        "right_but_fallback": 3
+      },
+      {
+        "threshold": 0.65,
+        "examples": 63,
+        "fallback": 7,
+        "fallback_share": 0.1111111111111111,
+        "wrong_but_confident": 6,
+        "wrong_but_confident_share": 0.09523809523809523,
+        "right_but_fallback": 4
+      },
+      {
+        "threshold": 0.7,
+        "examples": 63,
+        "fallback": 7,
+        "fallback_share": 0.1111111111111111,
+        "wrong_but_confident": 6,
+        "wrong_but_confident_share": 0.09523809523809523,
+        "right_but_fallback": 4
+      }
+    ],
+    "sim_test": [
+      {
+        "threshold": 0.3,
+        "examples": 33,
+        "fallback": 2,
+        "fallback_share": 0.06060606060606061,
+        "wrong_but_confident": 5,
+        "wrong_but_confident_share": 0.15151515151515152,
+        "right_but_fallback": 1
+      },
+      {
+        "threshold": 0.35,
+        "examples": 33,
+        "fallback": 2,
+        "fallback_share": 0.06060606060606061,
+        "wrong_but_confident": 5,
+        "wrong_but_confident_share": 0.15151515151515152,
+        "right_but_fallback": 1
+      },
+      {
+        "threshold": 0.4,
+        "examples": 33,
+        "fallback": 2,
+        "fallback_share": 0.06060606060606061,
+        "wrong_but_confident": 5,
+        "wrong_but_confident_share": 0.15151515151515152,
+        "right_but_fallback": 1
+      },
+      {
+        "threshold": 0.45,
+        "examples": 33,
+        "fallback": 3,
+        "fallback_share": 0.09090909090909091,
+        "wrong_but_confident": 4,
+        "wrong_but_confident_share": 0.12121212121212122,
+        "right_but_fallback": 1
+      },
+      {
+        "threshold": 0.5,
+        "examples": 33,
+        "fallback": 4,
+        "fallback_share": 0.12121212121212122,
+        "wrong_but_confident": 3,
+        "wrong_but_confident_share": 0.09090909090909091,
+        "right_but_fallback": 1
+      },
+      {
+        "threshold": 0.55,
+        "examples": 33,
+        "fallback": 4,
+        "fallback_share": 0.12121212121212122,
+        "wrong_but_confident": 3,
+        "wrong_but_confident_share": 0.09090909090909091,
+        "right_but_fallback": 1
+      },
+      {
+        "threshold": 0.6,
+        "examples": 33,
+        "fallback": 6,
+        "fallback_share": 0.18181818181818182,
+        "wrong_but_confident": 2,
+        "wrong_but_confident_share": 0.06060606060606061,
+        "right_but_fallback": 2
+      },
+      {
+        "threshold": 0.65,
+        "examples": 33,
+        "fallback": 6,
+        "fallback_share": 0.18181818181818182,
+        "wrong_but_confident": 2,
+        "wrong_but_confident_share": 0.06060606060606061,
+        "right_but_fallback": 2
+      },
+      {
+        "threshold": 0.7,
+        "examples": 33,
+        "fallback": 6,
+        "fallback_share": 0.18181818181818182,
+        "wrong_but_confident": 2,
+        "wrong_but_confident_share": 0.06060606060606061,
+        "right_but_fallback": 2
+      }
+    ],
+    "voice": [
+      {
+        "threshold": 0.3,
+        "examples": 54,
+        "fallback": 4,
+        "fallback_share": 0.07407407407407407,
+        "wrong_but_confident": 11,
+        "wrong_but_confident_share": 0.2037037037037037,
+        "right_but_fallback": 0
+      },
+      {
+        "threshold": 0.35,
+        "examples": 54,
+        "fallback": 4,
+        "fallback_share": 0.07407407407407407,
+        "wrong_but_confident": 11,
+        "wrong_but_confident_share": 0.2037037037037037,
+        "right_but_fallback": 0
+      },
+      {
+        "threshold": 0.4,
+        "examples": 54,
+        "fallback": 5,
+        "fallback_share": 0.09259259259259259,
+        "wrong_but_confident": 10,
+        "wrong_but_confident_share": 0.18518518518518517,
+        "right_but_fallback": 0
+      },
+      {
+        "threshold": 0.45,
+        "examples": 54,
+        "fallback": 7,
+        "fallback_share": 0.12962962962962962,
+        "wrong_but_confident": 10,
+        "wrong_but_confident_share": 0.18518518518518517,
+        "right_but_fallback": 2
+      },
+      {
+        "threshold": 0.5,
+        "examples": 54,
+        "fallback": 7,
+        "fallback_share": 0.12962962962962962,
+        "wrong_but_confident": 10,
+        "wrong_but_confident_share": 0.18518518518518517,
+        "right_but_fallback": 2
+      },
+      {
+        "threshold": 0.55,
+        "examples": 54,
+        "fallback": 9,
+        "fallback_share": 0.16666666666666666,
+        "wrong_but_confident": 9,
+        "wrong_but_confident_share": 0.16666666666666666,
+        "right_but_fallback": 3
+      },
+      {
+        "threshold": 0.6,
+        "examples": 54,
+        "fallback": 10,
+        "fallback_share": 0.18518518518518517,
+        "wrong_but_confident": 8,
+        "wrong_but_confident_share": 0.14814814814814814,
+        "right_but_fallback": 3
+      },
+      {
+        "threshold": 0.65,
+        "examples": 54,
+        "fallback": 11,
+        "fallback_share": 0.2037037037037037,
+        "wrong_but_confident": 7,
+        "wrong_but_confident_share": 0.12962962962962962,
+        "right_but_fallback": 3
+      },
+      {
+        "threshold": 0.7,
+        "examples": 54,
+        "fallback": 11,
+        "fallback_share": 0.2037037037037037,
+        "wrong_but_confident": 7,
+        "wrong_but_confident_share": 0.12962962962962962,
+        "right_but_fallback": 3
+      }
+    ],
+    "voice_clean": [
+      {
+        "threshold": 0.3,
+        "examples": 25,
+        "fallback": 0,
+        "fallback_share": 0.0,
+        "wrong_but_confident": 1,
+        "wrong_but_confident_share": 0.04,
+        "right_but_fallback": 0
+      },
+      {
+        "threshold": 0.35,
+        "examples": 25,
+        "fallback": 0,
+        "fallback_share": 0.0,
+        "wrong_but_confident": 1,
+        "wrong_but_confident_share": 0.04,
+        "right_but_fallback": 0
+      },
+      {
+        "threshold": 0.4,
+        "examples": 25,
+        "fallback": 0,
+        "fallback_share": 0.0,
+        "wrong_but_confident": 1,
+        "wrong_but_confident_share": 0.04,
+        "right_but_fallback": 0
+      },
+      {
+        "threshold": 0.45,
+        "examples": 25,
+        "fallback": 0,
+        "fallback_share": 0.0,
+        "wrong_but_confident": 1,
+        "wrong_but_confident_share": 0.04,
+        "right_but_fallback": 0
+      },
+      {
+        "threshold": 0.5,
+        "examples": 25,
+        "fallback": 0,
+        "fallback_share": 0.0,
+        "wrong_but_confident": 1,
+        "wrong_but_confident_share": 0.04,
+        "right_but_fallback": 0
+      },
+      {
+        "threshold": 0.55,
+        "examples": 25,
+        "fallback": 0,
+        "fallback_share": 0.0,
+        "wrong_but_confident": 1,
+        "wrong_but_confident_share": 0.04,
+        "right_but_fallback": 0
+      },
+      {
+        "threshold": 0.6,
+        "examples": 25,
+        "fallback": 0,
+        "fallback_share": 0.0,
+        "wrong_but_confident": 1,
+        "wrong_but_confident_share": 0.04,
+        "right_but_fallback": 0
+      },
+      {
+        "threshold": 0.65,
+        "examples": 25,
+        "fallback": 0,
+        "fallback_share": 0.0,
+        "wrong_but_confident": 1,
+        "wrong_but_confident_share": 0.04,
+        "right_but_fallback": 0
+      },
+      {
+        "threshold": 0.7,
+        "examples": 25,
+        "fallback": 0,
+        "fallback_share": 0.0,
+        "wrong_but_confident": 1,
+        "wrong_but_confident_share": 0.04,
+        "right_but_fallback": 0
+      }
+    ]
+  }
+}

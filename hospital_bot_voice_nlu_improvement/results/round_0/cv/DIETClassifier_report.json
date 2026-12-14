@@ -1,0 +1,78 @@
+{
+  "appointment_date": {
+    "precision": 0.8888888888888888,
+    "recall": 0.9411764705882353,
+    "f1-score": 0.9142857142857143,
+    "support": 17,
+    "confused_with": {
+      "appointment_time": 1
+    }
+  },
+  "specialty": {
+    "precision": 1.0,
+    "recall": 0.8181818181818182,
+    "f1-score": 0.9,
+    "support": 11,
+    "confused_with": {
+      "symptom": 1
+    }
+  },
+  "patient_id": {
+    "precision": 0.75,
+    "recall": 0.5,
+    "f1-score": 0.6,
+    "support": 6,
+    "confused_with": {}
+  },
+  "symptom": {
+    "precision": 0.6842105263157895,
+    "recall": 0.28888888888888886,
+    "f1-score": 0.40625,
+    "support": 45,
+    "confused_with": {}
+  },
+  "appointment_id": {
+    "precision": 1.0,
+    "recall": 0.42857142857142855,
+    "f1-score": 0.6,
+    "support": 7,
+    "confused_with": {
+      "patient_id": 1
+    }
+  },
+  "appointment_time": {
+    "precision": 0.85,
+    "recall": 0.7083333333333334,
+    "f1-score": 0.7727272727272727,
+    "support": 24,
+    "confused_with": {
+      "appointment_date": 2
+    }
+  },
+  "doctor_name": {
+    "precision": 1.0,
+    "recall": 0.975,
+    "f1-score": 0.9873417721518987,
+    "support": 40,
+    "confused_with": {}
+  },
+  "micro avg": {
+    "precision": 0.8928571428571429,
+    "recall": 0.6666666666666666,
+    "f1-score": 0.7633587786259541,
+    "support": 150
+  },
+  "macro avg": {
+    "precision": 0.8818713450292398,
+    "recall": 0.6657359913662434,
+    "f1-score": 0.7400863941664122,
+    "support": 150
+  },
+  "weighted avg": {
+    "precision": 0.8586705653021443,
+    "recall": 0.6666666666666666,
+    "f1-score": 0.7304215504959176,
+    "support": 150
+  },
+  "accuracy": 0.9334889148191365
+}

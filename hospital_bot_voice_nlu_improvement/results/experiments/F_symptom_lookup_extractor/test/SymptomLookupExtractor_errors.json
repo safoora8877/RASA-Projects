@@ -1,0 +1,359 @@
+[
+  {
+    "text": "what are the slots for Dr. Sara",
+    "entities": [
+      {
+        "start": 23,
+        "end": 31,
+        "value": "Dr. Sara",
+        "entity": "doctor_name"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 23,
+        "end": 31,
+        "confidence_entity": 0.9997497200965881,
+        "value": "Dr. Sara",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Dr. Sara sounds good",
+    "entities": [
+      {
+        "start": 0,
+        "end": 8,
+        "value": "Dr. Sara",
+        "entity": "doctor_name"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 0,
+        "end": 8,
+        "confidence_entity": 0.9998378753662109,
+        "value": "Dr. Sara",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "let's go with doctor Sara",
+    "entities": [
+      {
+        "start": 21,
+        "end": 25,
+        "value": "Sara",
+        "entity": "doctor_name"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 21,
+        "end": 25,
+        "confidence_entity": 0.6030277609825134,
+        "value": "Dr. Sara",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "doctor Hassan please",
+    "entities": [
+      {
+        "start": 7,
+        "end": 13,
+        "value": "Hassan",
+        "entity": "doctor_name"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 7,
+        "end": 13,
+        "confidence_entity": 0.997755229473114,
+        "value": "Dr. Hassan",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "cancel appointment number A9081",
+    "entities": [
+      {
+        "start": 26,
+        "end": 31,
+        "value": "A9081",
+        "entity": "appointment_id"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "which Psychiatrist is available",
+    "entities": [
+      {
+        "start": 6,
+        "end": 18,
+        "value": "Psychiatrist",
+        "entity": "specialty"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "specialty",
+        "start": 6,
+        "end": 18,
+        "confidence_entity": 0.9989798665046692,
+        "value": "Psychiatrist",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "show me available Orthopedic doctors",
+    "entities": [
+      {
+        "start": 18,
+        "end": 28,
+        "value": "Orthopedic",
+        "entity": "specialty"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "specialty",
+        "start": 18,
+        "end": 28,
+        "confidence_entity": 0.9992489218711853,
+        "value": "Orthopedic",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "book me an appointment with Dr. Ahmed",
+    "entities": [
+      {
+        "start": 28,
+        "end": 37,
+        "value": "Dr. Ahmed",
+        "entity": "doctor_name"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 28,
+        "end": 37,
+        "confidence_entity": 0.9997503161430359,
+        "value": "Dr. Ahmed",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "I'd like to see Dr. Sara",
+    "entities": [
+      {
+        "start": 16,
+        "end": 24,
+        "value": "Dr. Sara",
+        "entity": "doctor_name"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 16,
+        "end": 24,
+        "confidence_entity": 0.9997946619987488,
+        "value": "Dr. Sara",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Thursday at ten",
+    "entities": [
+      {
+        "start": 0,
+        "end": 8,
+        "value": "Thursday",
+        "entity": "appointment_date"
+      },
+      {
+        "start": 12,
+        "end": 15,
+        "value": "ten",
+        "entity": "appointment_time"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_date",
+        "start": 0,
+        "end": 8,
+        "confidence_entity": 0.9998086094856262,
+        "value": "Thursday",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 12,
+        "end": 15,
+        "confidence_entity": 0.9995834231376648,
+        "value": "ten",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Saturday at 2:00 PM",
+    "entities": [
+      {
+        "start": 0,
+        "end": 8,
+        "value": "Saturday",
+        "entity": "appointment_date"
+      },
+      {
+        "start": 12,
+        "end": 19,
+        "value": "2:00 PM",
+        "entity": "appointment_time"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_date",
+        "start": 0,
+        "end": 8,
+        "confidence_entity": 0.9996684789657593,
+        "value": "Saturday",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 12,
+        "end": 19,
+        "confidence_entity": 0.8592209815979004,
+        "value": "2:00 PM",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Friday 9:00 am",
+    "entities": [
+      {
+        "start": 0,
+        "end": 6,
+        "value": "Friday",
+        "entity": "appointment_date"
+      },
+      {
+        "start": 7,
+        "end": 14,
+        "value": "9:00 am",
+        "entity": "appointment_time"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_date",
+        "start": 0,
+        "end": 6,
+        "confidence_entity": 0.9996656179428101,
+        "value": "Friday",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 7,
+        "end": 14,
+        "confidence_entity": 0.9529584050178528,
+        "value": "9:00 am",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "I prefer 2pm",
+    "entities": [
+      {
+        "start": 9,
+        "end": 12,
+        "value": "2pm",
+        "entity": "appointment_time"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_time",
+        "start": 9,
+        "end": 12,
+        "confidence_entity": 0.9988207221031189,
+        "value": "2pm",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "tomorrow afternoon",
+    "entities": [
+      {
+        "start": 0,
+        "end": 8,
+        "value": "tomorrow",
+        "entity": "appointment_date"
+      }
+    ],
+    "predicted_entities": []
+  }
+]

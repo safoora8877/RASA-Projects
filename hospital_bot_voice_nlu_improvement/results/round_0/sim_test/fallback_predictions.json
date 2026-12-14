@@ -1,0 +1,134 @@
+[
+ {
+  "text": "list all the doctors working there",
+  "fallback": false
+ },
+ {
+  "text": "Am I chatting with an actual person right now or is this automated?",
+  "fallback": true
+ },
+ {
+  "text": "Something came up, please cancel APT-5 for me.",
+  "fallback": false
+ },
+ {
+  "text": "I won't be able to make my dermatology visit",
+  "fallback": false
+ },
+ {
+  "text": "APT-6",
+  "fallback": false
+ },
+ {
+  "text": "And could you double check it's gone? cancel APT-6 again",
+  "fallback": false
+ },
+ {
+  "text": "cancle my apointmnt pls",
+  "fallback": false
+ },
+ {
+  "text": "APT-34",
+  "fallback": false
+ },
+ {
+  "text": "Can you look up my bookings? Patient ID P1001.",
+  "fallback": false
+ },
+ {
+  "text": "Hiya! I booked something a while back and for the life of me I can't remember when it is, could you check for me?",
+  "fallback": false
+ },
+ {
+  "text": "Please confirm whether I have any upcoming appointments.",
+  "fallback": false
+ },
+ {
+  "text": "ya do it",
+  "fallback": false
+ },
+ {
+  "text": "Yes, absolutely, please book that for me!",
+  "fallback": false
+ },
+ {
+  "text": "twisted my ankle playing football, kinda swollen",
+  "fallback": false
+ },
+ {
+  "text": "So I've had this pounding headache since yesterday and I think I'm running a temperature too, and my sister said I should get it checked before the weekend.",
+  "fallback": false
+ },
+ {
+  "text": "which of them is a general physician",
+  "fallback": false
+ },
+ {
+  "text": "cya",
+  "fallback": true
+ },
+ {
+  "text": "Okay bye now, take care!",
+  "fallback": false
+ },
+ {
+  "text": "That is all. Goodbye.",
+  "fallback": false
+ },
+ {
+  "text": "Hi there! Hope you're having a good day, mine's been a bit rough honestly.",
+  "fallback": false
+ },
+ {
+  "text": "Hello hello! Quick question before anything else.",
+  "fallback": false
+ },
+ {
+  "text": "Haha fair enough. Do you know a good place for biryani near the hospital?",
+  "fallback": true
+ },
+ {
+  "text": "kamran",
+  "fallback": false
+ },
+ {
+  "text": "Kamran pls",
+  "fallback": false
+ },
+ {
+  "text": "My friend saw Dr. Nida last month and loved her, can I get her please?",
+  "fallback": true
+ },
+ {
+  "text": "Oh I've heard good things about Dr. Nida, let's go with them please!",
+  "fallback": false
+ },
+ {
+  "text": "sat 9am",
+  "fallback": true
+ },
+ {
+  "text": "Friday morning at nine would be perfect since I work from home that day.",
+  "fallback": false
+ },
+ {
+  "text": "Hmm let me think... Friday at 9:00am works, I'm free then.",
+  "fallback": false
+ },
+ {
+  "text": "You're a lifesaver, thank you so so much!",
+  "fallback": false
+ },
+ {
+  "text": "Worth a try! Thanks anyway, you've been sweet.",
+  "fallback": false
+ },
+ {
+  "text": "Perfect, you're the best!",
+  "fallback": false
+ },
+ {
+  "text": "thx",
+  "fallback": false
+ }
+]

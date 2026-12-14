@@ -1,0 +1,69 @@
+# SIMULATED USER scenarios (invented test conversations, not real users).
+persona: omar_terse
+scenarios:
+
+  - id: omar_terse_1
+    goal: find_doctor
+    target: {specialty: Cardiologist, specialty_word: cardiologist}
+    turns:
+      - text: "heart doctor"
+        intent: find_doctor
+        entities: [{entity: specialty, span: heart, canonical: Cardiologist}]
+      - text: "thx"
+        intent: thank_you
+
+  - id: omar_terse_2
+    goal: cancel
+    setup: [{doctor: Dr. Hassan, date: "04/03/2027", time: "9:00am"}]
+    turns:
+      - text: "cancel booking"
+        intent: cancel_appointment
+      - when: ask_appointment_id
+        text: "{appointment_id}"
+        intent: cancel_appointment
+        entities: [{entity: appointment_id, span: "{appointment_id}"}]
+      - text: "bye"
+        intent: goodbye
+
+  - id: omar_terse_3
+    goal: ask_slots
+    target: {doctor: Dr. Hassan}
+    turns:
+      - text: "hassan timings?"
+        intent: ask_available_slots
+        entities: [{entity: doctor_name, span: hassan}]
+      - text: "ok"
+        intent: confirm
+
+  - id: omar_terse_4
+    goal: book
+    target: {specialty: General Physician}
+    turns:
+      - text: "flu"
+        intent: describe_symptoms
+        entities: [{entity: symptom, span: flu}]
+      - when: pick_doctor
+        text: "nida"
+        intent: select_doctor
+        entities: [{entity: doctor_name, span: nida}]
+      - when: pick_time
+        text: "2"
+        intent: select_option
+      - when: confirm
+        text: "yes"
+        intent: confirm
+      - when: ask_name
+        text: "Omar Farooq"
+        type: form_answer
+        slot: patient_name
+        value: "{name}"
+
+  - id: omar_terse_5
+    goal: small_talk
+    turns:
+      - text: "hi"
+        intent: greet
+      - text: "help?"
+        intent: ask_bot_capabilities
+      - text: "bye"
+        intent: goodbye

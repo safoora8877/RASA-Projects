@@ -1,0 +1,66 @@
+[
+  {
+    "text": "I won't be able to make my dermatology visit",
+    "intent": "cancel_appointment",
+    "intent_prediction": {
+      "name": "find_doctor",
+      "confidence": 0.9249151945114136
+    }
+  },
+  {
+    "text": "cancle my apointmnt pls",
+    "intent": "cancel_appointment",
+    "intent_prediction": {
+      "name": "check_appointment",
+      "confidence": 0.5685514807701111
+    }
+  },
+  {
+    "text": "Hiya! I booked something a while back and for the life of me I can't remember when it is, could you check for me?",
+    "intent": "check_appointment",
+    "intent_prediction": {
+      "name": "describe_symptoms",
+      "confidence": 0.45117756724357605
+    }
+  },
+  {
+    "text": "twisted my ankle playing football, kinda swollen",
+    "intent": "describe_symptoms",
+    "intent_prediction": {
+      "name": "out_of_scope",
+      "confidence": 0.333610862493515
+    }
+  },
+  {
+    "text": "cya",
+    "intent": "goodbye",
+    "intent_prediction": {
+      "name": "confirm",
+      "confidence": 0.1697547733783722
+    }
+  },
+  {
+    "text": "Hi there! Hope you're having a good day, mine's been a bit rough honestly.",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "goodbye",
+      "confidence": 0.7047972083091736
+    }
+  },
+  {
+    "text": "Friday morning at nine would be perfect since I work from home that day.",
+    "intent": "select_time",
+    "intent_prediction": {
+      "name": "describe_symptoms",
+      "confidence": 0.6331180930137634
+    }
+  },
+  {
+    "text": "Perfect, you're the best!",
+    "intent": "thank_you",
+    "intent_prediction": {
+      "name": "confirm",
+      "confidence": 0.921194314956665
+    }
+  }
+]

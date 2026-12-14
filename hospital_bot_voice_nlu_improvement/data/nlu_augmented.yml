@@ -1,0 +1,575 @@
+# Hand-written examples added in round 2 (augmented data), kept apart from the
+# original data (nlu.yml) and the simulated users' messages (nlu_simulated.yml).
+# An intent can appear in more than one section.
+#
+# Doctor names: the title "Dr." is part of the entity, the word "doctor" is not
+# ("[Dr. Nida](doctor_name)", "doctor [Nida](doctor_name)"). Synonyms turn every
+# form into "Dr. Nida" (nlu_doctors.yml).
+
+version: "3.1"
+
+nlu:
+  # ── Doctor names ──
+  - intent: select_doctor
+    examples: |
+      - [dr zara](doctor_name) please
+      - ok [Dr Bilal](doctor_name) then
+      - [dr. aisha](doctor_name) theek hain
+      - I would prefer [Dr. Kamran](doctor_name)
+      - mujhe [Dr. Zara](doctor_name) chahiye
+      - [kamran](doctor_name) is fine
+      - doctor [zara](doctor_name)
+      - [Dr. Bilal](doctor_name) it is
+      - the one called [Dr. Aisha](doctor_name)
+
+  # ── Specialties ──
+  # Synonyms map to the keys of DOCTORS in actions/actions.py. A bare "heart",
+  # "skin" or "bone" counts as a specialty only as an answer to "which specialty?"
+  # or in "heart doctor"; inside a symptom ("my heart keeps racing") it does not.
+  - synonym: Cardiologist
+    examples: |
+      - cardiologist
+      - cardiologists
+      - cardiology
+      - heart
+      - heart doctor
+      - heart doctors
+      - heart specialist
+      - heart specialists
+      - dil ka doctor
+      - dil ke doctor
+      - cardiologst
+
+  - synonym: Dermatologist
+    examples: |
+      - dermatologist
+      - dermatologists
+      - dermatology
+      - skin
+      - skin doctor
+      - skin doctors
+      - skin specialist
+      - skin specialists
+      - jild ka doctor
+      - jild ke doctor
+      - dermatologst
+
+  - synonym: Orthopedic
+    examples: |
+      - orthopedic
+      - orthopedics
+      - orthopaedic
+      - orthopedist
+      - orthopedc
+      - ortho
+      - bone
+      - bone doctor
+      - bone doctors
+      - bone specialist
+      - bone specialists
+      - haddi ka doctor
+      - haddiyon ka doctor
+      - haddiyon ke doctor
+
+  - synonym: Psychiatrist
+    examples: |
+      - psychiatrist
+      - psychiatrists
+      - psychiatry
+      - mental health doctor
+      - mental health specialist
+
+  - synonym: General Physician
+    examples: |
+      - general physician
+      - general physicians
+      - general doctor
+      - family doctor
+      - gp
+
+  - intent: find_doctor
+    examples: |
+      - is there a [heart specialist](specialty) here
+      - mujhe [dil ka doctor](specialty) dikhana hai
+      - [skin specialist](specialty) chahiye
+      - koi [haddiyon ka doctor](specialty) hai kya
+      - do you have an [orthopedic](specialty)
+      - [jild ka doctor](specialty) kaun hai
+      - who is your [bone specialist](specialty)
+      - any [general physicians](specialty) working today
+      - [gp](specialty) please
+      - my father needs a [heart doctor](specialty)
+      - looking for a [mental health doctor](specialty)
+      - which [family doctor](specialty) can I see
+
+  - intent: describe_symptoms
+    examples: |
+      - my [heart keeps racing](symptom) at night
+      - my [heart is pounding](symptom) since this morning
+      - I get [heart burn](symptom) after dinner
+      - my [skin is peeling](symptom)
+      - I have [dry skin](symptom) around my elbows
+      - my [skin feels itchy](symptom) all over
+      - my [bones ache](symptom) when it gets cold
+      - there is a sharp [pain in my bone](symptom) below the elbow
+
+  # ── Dates and times ──
+  # Parts of the day ("morning") are appointment_time. Numeric dates are
+  # appointment_date, clock times appointment_time.
+  - synonym: Monday
+    examples: |
+      - somvar
+      - peer
+  - synonym: Tuesday
+    examples: |
+      - mangal
+  - synonym: Wednesday
+    examples: |
+      - budh
+  - synonym: Thursday
+    examples: |
+      - jumerat
+  - synonym: Friday
+    examples: |
+      - jumma
+  - synonym: Saturday
+    examples: |
+      - hafta
+  - synonym: Sunday
+    examples: |
+      - itwar
+
+  - intent: select_time
+    examples: |
+      - [25/01/2027](appointment_date) at [10:30](appointment_time)
+      - [03/03/2027](appointment_date) please
+      - [14-02-2027](appointment_date) [15:00](appointment_time)
+      - [08/04/2027](appointment_date) [9:30 am](appointment_time) is good
+      - [10:30](appointment_time)
+      - [14:15](appointment_time) works
+      - [09:00](appointment_time) please
+      - [sat](appointment_date) [10am](appointment_time)
+      - [mon](appointment_date) at [9](appointment_time)
+      - [fri](appointment_date) [afternoon](appointment_time)
+      - [thu](appointment_date) [3:30 pm](appointment_time)
+      - [saturday](appointment_date) [evening](appointment_time)
+      - an [afternoon](appointment_time) time would suit me
+      - [somvar](appointment_date) [subah das baje](appointment_time)
+      - [jumma](appointment_date) ko [do baje](appointment_time)
+      - [mangal](appointment_date) [gyarah baje](appointment_time) theek rahega
+      - [budh](appointment_date) ko [dopahar](appointment_time) mein
+      - [jumerat](appointment_date) [subah](appointment_time)
+      - [wednesday](appointment_date) [half past two](appointment_time)
+      - [monday](appointment_date) [eleven am](appointment_time)
+      - [tuesday](appointment_date) [two pm](appointment_time)
+      - [10 o'clock](appointment_time) on [tuesday](appointment_date)
+
+  - intent: book_appointment
+    examples: |
+      - book an appointment for [Tuesday](appointment_date) [morning](appointment_time)
+      - I need an appointment on [18/01/2027](appointment_date)
+      - [somvar](appointment_date) ko appointment chahiye
+      - can I book a visit for [sat](appointment_date) at [11:00](appointment_time)
+      - schedule an appointment with [Dr. Sara](doctor_name) for [22/02/2027](appointment_date) at [16:00](appointment_time)
+      - appointment with [Dr. Aisha](doctor_name) on [thursday](appointment_date) at [3pm](appointment_time)
+
+  - intent: greet
+    examples: |
+      - morning
+      - good morning doctor sahab
+      - good evening, anyone there
+      - subah bakhair
+
+  # ── Symptoms ──
+  # Lookup table: the symptoms the bot knows (SYMPTOM_MAP in actions/actions.py)
+  # and common ones in English and Roman Urdu. Longer phrases come first.
+  - lookup: symptom
+    examples: |
+      - high blood pressure
+      - shortness of breath
+      - can't see properly
+      - heart palpitations
+      - tired all the time
+      - ghutne mein dard
+      - high temperature
+      - vision is blurry
+      - back is hurting
+      - seene mein dard
+      - kamar mein dard
+      - neend nahi aati
+      - blurred vision
+      - gale mein dard
+      - pait mein dard
+      - joron ka dard
+      - sar mein dard
+      - stomach hurts
+      - constipation
+      - palpitations
+      - stomach ache
+      - stomach pain
+      - broken bone
+      - gala kharab
+      - sore throat
+      - chest pain
+      - depression
+      - joint pain
+      - kamar dard
+      - knee hurts
+      - runny nose
+      - tez bukhar
+      - back pain
+      - body ache
+      - infection
+      - knee pain
+      - migraines
+      - pait dard
+      - skin rash
+      - toothache
+      - diabetes
+      - diarrhea
+      - ear pain
+      - headache
+      - insomnia
+      - migraine
+      - sar dard
+      - stressed
+      - swelling
+      - vomiting
+      - allergy
+      - anxious
+      - chakkar
+      - fatigue
+      - itching
+      - kharish
+      - bukhar
+      - khansi
+      - nausea
+      - thakan
+      - cough
+      - dizzy
+      - fever
+      - nazla
+      - tired
+      - zukam
+      - acne
+      - rash
+      - ulti
+      - flu
+
+  - synonym: fever
+    examples: |
+      - bukhar
+      - tez bukhar
+  - synonym: headache
+    examples: |
+      - sar dard
+      - sar mein dard
+  - synonym: sore throat
+    examples: |
+      - gala kharab
+      - gale mein dard
+  - synonym: cough
+    examples: |
+      - khansi
+  - synonym: joint pain
+    examples: |
+      - joron ka dard
+  - synonym: knee pain
+    examples: |
+      - ghutne mein dard
+  - synonym: vomiting
+    examples: |
+      - ulti
+  - synonym: dizzy
+    examples: |
+      - chakkar
+  - synonym: chest pain
+    examples: |
+      - seene mein dard
+      - seenay mein dard
+      - seene me dard
+      - chest mein dard
+
+  - intent: describe_symptoms
+    examples: |
+      - mujhe [bukhar](symptom) hai
+      - kal se [sar dard](symptom) ho raha hai
+      - mera [gala kharab](symptom) hai
+      - [khansi](symptom) ruk nahi rahi
+      - [kamar mein dard](symptom) hai
+      - bachay ko [tez bukhar](symptom) hai
+      - [pait mein dard](symptom) aur [ulti](symptom)
+      - [ghutne mein dard](symptom) rehta hai
+      - [zukam](symptom) aur [khansi](symptom) dono hain
+      - [chakkar](symptom) aa rahe hain
+      - i have had a [stomach ache](symptom) since yesterday
+      - terrible [back pain](symptom) from lifting boxes
+      - my [back hurts](symptom) when I bend
+      - i think i have an [infection](symptom)
+      - caught the [flu](symptom) from my brother
+      - i really feel unwell today
+
+  # Chest pain in Roman Urdu, left out of round 2 until the triage reply was
+  # fixed (KI-2 in docs/KNOWN_ISSUES.md).
+  - intent: describe_symptoms
+    examples: |
+      - [seene mein dard](symptom) hai
+      - mujhe subah se [seene mein dard](symptom) ho raha hai
+      - abbu ko [seene mein dard](symptom) hai
+      - [seenay mein dard](symptom) uth raha hai
+      - [seene me dard](symptom) aur ghabrahat ho rahi hai
+      - raat ko [seene mein dard](symptom) shuru hua tha
+      - mere [chest mein dard](symptom) hai
+      - kaam karte hue [chest mein dard](symptom) hota hai
+
+  # Words that were wrongly tagged as symptoms (back, through, hain, paas, acha,
+  # can, proceed), used here with another meaning.
+  - intent: goodbye
+    examples: |
+      - I'll be back tomorrow
+      - acha phir milte hain
+  - intent: deny
+    examples: |
+      - no, go back
+      - acha nahi, rehne dein
+  - intent: confirm
+    examples: |
+      - yes, go through with it
+      - you can proceed
+      - acha theek hai
+  - intent: check_appointment
+    examples: |
+      - did my booking go through
+      - can you read my appointments back to me
+      - meri kitni appointments hain
+  - intent: select_doctor
+    examples: |
+      - [Dr. Sara](doctor_name) ke paas jana hai
+      - I want to go back to [Dr. Kamran](doctor_name)
+  - intent: find_doctor
+    examples: |
+      - aap ke paas kaun se doctor hain
+      - [cardiologist](specialty) kaun hain
+
+  # ── IDs ──
+  # Same forms as normalize_appointment_id in actions/actions.py: "APT-3",
+  # "APT3", "apt 3", "a p t 3". Patient IDs: "P1001".
+  - regex: appointment_id
+    examples: |
+      - \ba\.?\s?p\.?\s?t\.?[\s-]*\d+\b
+  - regex: patient_id
+    examples: |
+      - \bp\d{4}\b
+
+  - intent: cancel_appointment
+    examples: |
+      - cancel [apt 21](appointment_id)
+      - please cancel [APT-17](appointment_id) for me
+      - the booking ID is [APT45](appointment_id)
+      - [apt-9](appointment_id) cancel kar dein
+      - [a p t 6](appointment_id)
+
+  - intent: check_appointment
+    examples: |
+      - my patient id is [P1001](patient_id)
+      - appointments for [P2210](patient_id)
+      - [P3054](patient_id)
+
+  # ── Intents with few examples ──
+  - intent: thank_you
+    examples: |
+      - ty
+      - tysm
+      - thx a lot
+      - many thanks
+      - bohat shukriya
+      - jazakallah
+      - thanks doc
+      - thnx for helping me
+      - okay thats great thank you
+      - thanks that was useful
+
+  - intent: goodbye
+    examples: |
+      - k bye
+      - see ya
+      - ttyl
+      - gtg
+      - byee
+      - bye for now
+      - i have to go now
+      - talk to you another time
+      - good night
+      - bas itna hi tha
+      - chalta hoon
+
+  - intent: bot_challenge
+    examples: |
+      - are you a real human
+      - am i chatting with a person
+      - is this an ai
+      - are you a machine or a person
+      - r u human
+      - u a robot?
+      - are u real
+      - bot ho kya
+      - kya aap robot hain
+      - insaan se baat ho rahi hai kya
+      - is anyone real on the other side
+      - you sound like a robot
+      - who am i talking to
+      - wait so you're not a person
+      - did a computer write that
+
+  - intent: ask_bot_capabilities
+    examples: |
+      - what are you able to do
+      - what services do you offer
+      - how can you help
+      - wat can u do
+      - tell me what you can do
+      - how do i use this
+      - what can i ask you
+      - kya madad kar sakte ho
+      - ye kaise kaam karta hai
+      - show me the menu
+      - what kind of help do you give
+      - i need help using this chat
+      - aap kis kis cheez mein madad karte hain
+
+  - intent: out_of_scope
+    examples: |
+      - where can i park my car
+      - parking kahan hai
+      - which bus goes to the hospital
+      - bus kitne baje aati hai
+      - can i order my medicines online
+      - i want my money back
+      - how do i get a refund for my bill
+      - do you accept health insurance
+      - what are the visiting hours
+      - is there a canteen in the hospital
+      - are you hiring nurses
+      - how much does an x-ray cost
+      - email me my lab report
+      - what is the capital of france
+      - what should i cook tonight
+      - sing me a song
+      - aaj mausam kaisa hai
+      - recommend a good movie
+      - book me a flight to dubai
+      - translate this sentence for me
+      - who is the richest man in the world
+
+  - intent: ask_available_slots
+    examples: |
+      - what time is [Dr. Bilal](doctor_name) free
+      - does [Dr. Zara](doctor_name) have any openings
+      - [Dr. Aisha](doctor_name) schedule please
+      - which days does [Dr. Sara](doctor_name) come in
+      - [dr kamran](doctor_name) kab available hain
+      - show me the free slots
+      - what times are open on [Friday](appointment_date)
+      - is [Dr. Hassan](doctor_name) free on [monday](appointment_date)
+      - [Dr. Nida](doctor_name) ka time kya hai
+      - when does [zara](doctor_name) see patients
+      - available timings for [Dr. Kamran](doctor_name)
+      - how early can [Dr. Ahmed](doctor_name) see me
+      - koi khali slot hai
+      - does [Dr. Bilal](doctor_name) work in the [evening](appointment_time)
+      - [ahmed](doctor_name) availability
+
+  - intent: check_appointment
+    examples: |
+      - whats my appt time
+      - appt status pls
+      - when am i supposed to come in
+      - have I got anything booked
+      - meri booking confirm hai ya nahi
+      - zara meri booking dekh lein
+      - what day is my visit
+      - do i have an apointment this week
+      - remind me when my appointment is
+
+  - intent: deny
+    examples: |
+      - wait, hold on a second
+      - no, don't confirm
+      - don't book that one
+      - please don't book it yet
+      - ji nahi
+      - no leave it
+      - nah skip it
+      - actually I've changed my mind
+      - no stop
+      - no I don't want that
+      - rehne do
+      - wrong one, no
+
+  - intent: cancel_appointment
+    examples: |
+      - meri appointment cancel karni hai
+      - cancel karna hai
+      - please remove my booking
+
+  # ── Overlapping intents ──
+  # find_doctor also covers "which doctors are available" (ask_available_doctors
+  # was merged into it in round 2).
+  - intent: find_doctor
+    examples: |
+      - doctors ki list dikhao
+      - which doctors are in today
+      - show the doctors
+
+  # An appointment, visit, date or time is mentioned: book_appointment.
+  # Only choosing a doctor: select_doctor.
+  - intent: book_appointment
+    examples: |
+      - make an appointment with [Dr. Zara](doctor_name)
+      - I want to schedule a visit with [Dr. Sara](doctor_name)
+      - set up an appointment with [Dr. Bilal](doctor_name) for my mother
+      - [Dr. Kamran](doctor_name) ke saath appointment book karein
+      - I need an appointment with doctor [Nida](doctor_name)
+  - intent: select_doctor
+    examples: |
+      - [Dr. Hassan](doctor_name) sounds good
+      - I'd rather have [Dr. Nida](doctor_name)
+      - put me with [Dr. Aisha](doctor_name)
+      - give me [Dr. Ahmed](doctor_name)
+      - [Dr. Kamran](doctor_name) instead please
+
+  # "book it" answers "Shall I confirm?".
+  - intent: confirm
+    examples: |
+      - book it please
+      - okay book it for me
+      - haan book kar dein
+      - perfect, book that one
+
+  # A bare number is an option; with a day or "at" it is a time.
+  - intent: select_option
+    examples: |
+      - number ten
+      - option four
+      - choice 3
+      - the fourth one
+      - doosra wala
+  - intent: select_time
+    examples: |
+      - at [ten](appointment_time) on [saturday](appointment_date)
+      - [thursday](appointment_date) at [eleven](appointment_time)
+
+  # ── Filler sounds and gibberish ──
+  # Never a yes: "hmm" after "Shall I confirm?" must not book the appointment.
+  - intent: out_of_scope
+    examples: |
+      - hmm
+      - umm
+      - uhh
+      - er
+      - hmm hmm
+      - hmmmm
+      - uh um
+      - asdfgh
+      - blah blah blah
+      - qwerty

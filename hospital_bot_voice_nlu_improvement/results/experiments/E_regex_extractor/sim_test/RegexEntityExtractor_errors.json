@@ -1,0 +1,324 @@
+[
+  {
+    "text": "I won't be able to make my dermatology visit",
+    "entities": [
+      {
+        "start": 27,
+        "end": 38,
+        "value": "dermatology",
+        "entity": "specialty"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "specialty",
+        "start": 27,
+        "end": 38,
+        "confidence_entity": 0.9979070425033569,
+        "value": "Dermatologist",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "twisted my ankle playing football, kinda swollen",
+    "entities": [
+      {
+        "start": 0,
+        "end": 16,
+        "value": "twisted my ankle",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "So I've had this pounding headache since yesterday and I think I'm running a temperature too, and my sister said I should get it checked before the weekend.",
+    "entities": [
+      {
+        "start": 26,
+        "end": 34,
+        "value": "headache",
+        "entity": "symptom"
+      },
+      {
+        "start": 67,
+        "end": 88,
+        "value": "running a temperature",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 17,
+        "end": 25,
+        "confidence_entity": 0.9982424974441528,
+        "value": "pounding",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "symptom",
+        "start": 26,
+        "end": 34,
+        "confidence_entity": 0.9989049434661865,
+        "value": "headache",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "which of them is a general physician",
+    "entities": [
+      {
+        "start": 19,
+        "end": 36,
+        "value": "general physician",
+        "entity": "specialty"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "specialty",
+        "start": 19,
+        "end": 36,
+        "confidence_entity": 0.9986473917961121,
+        "value": "General Physician",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "kamran",
+    "entities": [
+      {
+        "start": 0,
+        "end": 6,
+        "value": "kamran",
+        "entity": "doctor_name"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 0,
+        "end": 6,
+        "confidence_entity": 0.9974315762519836,
+        "value": "Dr. Kamran",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Kamran pls",
+    "entities": [
+      {
+        "start": 0,
+        "end": 6,
+        "value": "Kamran",
+        "entity": "doctor_name"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 0,
+        "end": 6,
+        "confidence_entity": 0.9933163523674011,
+        "value": "Dr. Kamran",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "My friend saw Dr. Nida last month and loved her, can I get her please?",
+    "entities": [
+      {
+        "start": 14,
+        "end": 22,
+        "value": "Dr. Nida",
+        "entity": "doctor_name"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "doctor_name",
+        "start": 14,
+        "end": 22,
+        "confidence_entity": 0.99982088804245,
+        "value": "Dr. Nida",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Oh I've heard good things about Dr. Nida, let's go with them please!",
+    "entities": [
+      {
+        "start": 32,
+        "end": 40,
+        "value": "Dr. Nida",
+        "entity": "doctor_name"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 8,
+        "end": 13,
+        "confidence_entity": 0.9785190224647522,
+        "value": "heard",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "doctor_name",
+        "start": 32,
+        "end": 40,
+        "confidence_entity": 0.9997439980506897,
+        "value": "Dr. Nida",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "sat 9am",
+    "entities": [
+      {
+        "start": 0,
+        "end": 3,
+        "value": "sat",
+        "entity": "appointment_date"
+      },
+      {
+        "start": 4,
+        "end": 7,
+        "value": "9am",
+        "entity": "appointment_time"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_date",
+        "start": 0,
+        "end": 3,
+        "confidence_entity": 0.9995496869087219,
+        "value": "sat",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 4,
+        "end": 7,
+        "confidence_entity": 0.954534649848938,
+        "value": "9am",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Friday morning at nine would be perfect since I work from home that day.",
+    "entities": [
+      {
+        "start": 0,
+        "end": 6,
+        "value": "Friday",
+        "entity": "appointment_date"
+      },
+      {
+        "start": 18,
+        "end": 22,
+        "value": "nine",
+        "entity": "appointment_time"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_date",
+        "start": 0,
+        "end": 6,
+        "confidence_entity": 0.9998065829277039,
+        "value": "Friday",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 7,
+        "end": 14,
+        "confidence_entity": 0.9955283999443054,
+        "value": "morning",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Hmm let me think... Friday at 9:00am works, I'm free then.",
+    "entities": [
+      {
+        "start": 20,
+        "end": 26,
+        "value": "Friday",
+        "entity": "appointment_date"
+      },
+      {
+        "start": 30,
+        "end": 36,
+        "value": "9:00am",
+        "entity": "appointment_time"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_date",
+        "start": 20,
+        "end": 26,
+        "confidence_entity": 0.999739944934845,
+        "value": "Friday",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_time",
+        "start": 30,
+        "end": 36,
+        "confidence_entity": 0.9998937845230103,
+        "value": "9:00am",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  }
+]

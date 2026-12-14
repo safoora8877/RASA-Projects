@@ -1,0 +1,604 @@
+# SIMULATED USERS - personas for scripts/simulate_users.py
+#
+# These are invented test users, not real people and not data from a user
+# study. They were written without looking at data/ or eval/, so their
+# phrasing is independent of the bot's training data.
+#
+# Fields
+#   id               used in sender ids: sim_<id>_<n>
+#   name             the name the persona gives when the bot asks for one
+#   patient_id       (optional) a patient ID the persona knows
+#   style            short description of how they write
+#   taps_buttons     chance (0-1) of tapping a button instead of typing when
+#                    the bot shows doctor/time buttons (typed mode only;
+#                    in voice mode the choice is always spoken)
+#   goals            1-3 goals: book, check, cancel, find_doctor, ask_slots, small_talk
+#   replies          in-character answers used when the bot asks something the
+#                    scenario script did not plan. Missing states fall back to
+#                    `defaults` at the bottom. Each reply has its own ground truth.
+#   feedback_comments  what they type after pressing "Not helpful"
+#
+# Placeholders filled at run time (values come from the scenario target and
+# what the bot showed): {doctor} "Dr. Nida", {doctor_short} "Nida",
+# {n} "2", {ordinal} "second", {slot_day} "Thursday", {slot_time} "10:00am",
+# {name}, {patient_id}, {appointment_id}, {specialty_word} (the persona's own
+# word for the specialty), {specialty} (canonical), {date} "14/01/2027",
+# {time} "10:30".
+#
+# Ground truth: every reply has either an `intent` (a domain.yml intent) or
+# `type: form_answer` with the `slot` the bot should fill and the right
+# `value` (answers typed into a form: a name, a date, a feedback comment;
+# they are scored as form answers, not intents). Entities give the exact
+# text `span` and, optionally, the `canonical` value it stands for.
+
+personas:
+
+  - id: ayesha_elderly
+    name: Razia Begum
+    style: elderly, very polite, long full sentences, English
+    taps_buttons: 0.2
+    goals: [book, check]
+    replies:
+      pick_doctor:
+        - text: "I think {doctor} would be best, if that is alright."
+          intent: select_doctor
+          entities: [{entity: doctor_name, span: "{doctor}"}]
+      pick_time:
+        - text: "The {ordinal} one suits me nicely, thank you."
+          intent: select_option
+      confirm:
+        - text: "Yes please, that would be very kind of you."
+          intent: confirm
+      ask_name:
+        - text: "My name is {name}."
+          type: form_answer
+          slot: patient_name
+          value: "{name}"
+          entities: []
+    feedback_comments:
+      - "I am afraid that is not what I asked for, dear."
+      - "That was rather confusing for me."
+
+  - id: bilal_urdu
+    name: Bilal Hussain
+    style: Roman Urdu only, casual
+    taps_buttons: 0.5
+    goals: [find_doctor, book]
+    replies:
+      pick_doctor:
+        - text: "{doctor} theek rahenge"
+          intent: select_doctor
+          entities: [{entity: doctor_name, span: "{doctor}"}]
+      pick_time:
+        - text: "{n} number wala"
+          intent: select_option
+      confirm:
+        - text: "haan kar dein"
+          intent: confirm
+      ask_name:
+        - text: "{name}"
+          type: form_answer
+          slot: patient_name
+          value: "{name}"
+      ask_specialty:
+        - text: "{specialty_word} wala doctor"
+          intent: find_doctor
+          entities: [{entity: specialty, span: "{specialty_word}", canonical: "{specialty}"}]
+    feedback_comments:
+      - "yeh to galat jawab tha"
+      - "mujhe kuch aur chahiye tha"
+
+  - id: hamza_mix
+    name: Hamza Tariq
+    style: code-switching Urdu/English, mid-length
+    taps_buttons: 0.4
+    goals: [book, cancel, ask_slots]
+    replies:
+      pick_doctor:
+        - text: "{doctor} se milna hai, unka slot dikhayein"
+          intent: select_doctor
+          entities: [{entity: doctor_name, span: "{doctor}"}]
+      pick_time:
+        - text: "{slot_day} {slot_time} wala slot de dein"
+          intent: select_time
+          entities: [{entity: appointment_date, span: "{slot_day}"}, {entity: appointment_time, span: "{slot_time}"}]
+      confirm:
+        - text: "yes please confirm kar dein"
+          intent: confirm
+      ask_name:
+        - text: "name is {name}"
+          type: form_answer
+          slot: patient_name
+          value: "{name}"
+      ask_appointment_id:
+        - text: "ID hai {appointment_id}"
+          intent: cancel_appointment
+          entities: [{entity: appointment_id, span: "{appointment_id}"}]
+    feedback_comments:
+      - "bhai this is not what I asked"
+      - "kaam nahi hua, wrong answer"
+
+  - id: sana_typos
+    name: Sana Javed
+    style: fast typist, many typos, no capitals
+    taps_buttons: 0.3
+    goals: [book, check]
+    replies:
+      pick_doctor:
+        - text: "{doctor_short} plz"
+          intent: select_doctor
+          entities: [{entity: doctor_name, span: "{doctor_short}"}]
+      pick_time:
+        - text: "{n}"
+          intent: select_option
+      confirm:
+        - text: "yse confrim"
+          intent: confirm
+      ask_name:
+        - text: "{name}"
+          type: form_answer
+          slot: patient_name
+          value: "{name}"
+    feedback_comments:
+      - "thats not waht i wanted"
+      - "wrong thing"
+
+  - id: omar_terse
+    name: Omar Farooq
+    style: very short messages, one to three words
+    taps_buttons: 0.7
+    goals: [find_doctor, cancel, ask_slots]
+    replies:
+      pick_doctor:
+        - text: "{doctor_short}"
+          intent: select_doctor
+          entities: [{entity: doctor_name, span: "{doctor_short}"}]
+      pick_time:
+        - text: "{n}"
+          intent: select_option
+      confirm:
+        - text: "ok"
+          intent: confirm
+      ask_name:
+        - text: "{name}"
+          type: form_answer
+          slot: patient_name
+          value: "{name}"
+      ask_appointment_id:
+        - text: "{appointment_id}"
+          intent: cancel_appointment
+          entities: [{entity: appointment_id, span: "{appointment_id}"}]
+      ask_specialty:
+        - text: "{specialty_word}"
+          intent: find_doctor
+          entities: [{entity: specialty, span: "{specialty_word}", canonical: "{specialty}"}]
+    feedback_comments:
+      - "wrong"
+      - "not that"
+
+  - id: fatima_chatty
+    name: Fatima Noor
+    style: chatty, gives background and extra detail, English
+    taps_buttons: 0.1
+    goals: [book, small_talk]
+    replies:
+      pick_doctor:
+        - text: "Oh I've heard good things about {doctor}, let's go with them please!"
+          intent: select_doctor
+          entities: [{entity: doctor_name, span: "{doctor}"}]
+      pick_time:
+        - text: "Hmm let me think... {slot_day} at {slot_time} works, I'm free then."
+          intent: select_time
+          entities: [{entity: appointment_date, span: "{slot_day}"}, {entity: appointment_time, span: "{slot_time}"}]
+      confirm:
+        - text: "Yes! Go ahead and book it, thank you so much."
+          intent: confirm
+      ask_name:
+        - text: "It's {name}, N-O-O-R for the last name."
+          type: form_answer
+          slot: patient_name
+          value: "{name}"
+    feedback_comments:
+      - "Hmm, I was hoping for something else, I asked about a different thing really."
+      - "That wasn't quite right, sorry to say!"
+
+  - id: usman_confused
+    name: Usman Ghani
+    style: unsure what the bot can do, asks for help, hesitant
+    taps_buttons: 0.6
+    goals: [small_talk, find_doctor, book]
+    replies:
+      pick_doctor:
+        - text: "um I guess {doctor}?"
+          intent: select_doctor
+          entities: [{entity: doctor_name, span: "{doctor}"}]
+      pick_time:
+        - text: "maybe number {n}?"
+          intent: select_option
+      confirm:
+        - text: "yes I think so, okay"
+          intent: confirm
+      ask_name:
+        - text: "oh, it's {name}"
+          type: form_answer
+          slot: patient_name
+          value: "{name}"
+      ask_specialty:
+        - text: "I think a {specialty_word}?"
+          intent: find_doctor
+          entities: [{entity: specialty, span: "{specialty_word}", canonical: "{specialty}"}]
+    feedback_comments:
+      - "I'm still confused, that isn't what I needed"
+      - "I don't understand this answer"
+
+  - id: zainab_changer
+    name: Zainab Ali
+    style: changes her mind halfway, English with some Urdu words
+    taps_buttons: 0.3
+    goals: [book, cancel]
+    replies:
+      pick_doctor:
+        - text: "let's do {doctor}"
+          intent: select_doctor
+          entities: [{entity: doctor_name, span: "{doctor}"}]
+      pick_time:
+        - text: "the {ordinal} slot"
+          intent: select_option
+      confirm:
+        - text: "yes, final, book it"
+          intent: confirm
+      ask_name:
+        - text: "{name}"
+          type: form_answer
+          slot: patient_name
+          value: "{name}"
+      ask_appointment_id:
+        - text: "it's {appointment_id}"
+          intent: cancel_appointment
+          entities: [{entity: appointment_id, span: "{appointment_id}"}]
+    feedback_comments:
+      - "that's not the one I finally chose"
+      - "no, I changed it, this is wrong"
+
+  - id: kashif_offtopic
+    name: Kashif Mehmood
+    style: drifts to unrelated questions before getting to the point
+    taps_buttons: 0.5
+    goals: [small_talk, find_doctor]
+    replies:
+      ask_specialty:
+        - text: "{specialty_word} please"
+          intent: find_doctor
+          entities: [{entity: specialty, span: "{specialty_word}", canonical: "{specialty}"}]
+      pick_doctor:
+        - text: "{doctor} then"
+          intent: select_doctor
+          entities: [{entity: doctor_name, span: "{doctor}"}]
+    feedback_comments:
+      - "that didn't answer my question"
+      - "not helpful at all"
+
+  - id: mehwish_parent
+    name: Mehwish Raza
+    style: worried parent booking for her son, explains symptoms at length
+    taps_buttons: 0.2
+    goals: [book]
+    replies:
+      pick_doctor:
+        - text: "Please book him with {doctor}"
+          intent: select_doctor
+          entities: [{entity: doctor_name, span: "{doctor}"}]
+      pick_time:
+        - text: "the earliest one, {slot_day} {slot_time}"
+          intent: select_time
+          entities: [{entity: appointment_date, span: "{slot_day}"}, {entity: appointment_time, span: "{slot_time}"}]
+      confirm:
+        - text: "yes please confirm it quickly"
+          intent: confirm
+      ask_name:
+        - text: "put it under my name, {name}"
+          type: form_answer
+          slot: patient_name
+          value: "{name}"
+    feedback_comments:
+      - "this is not what my son needs"
+      - "I needed a different doctor"
+
+  - id: ali_student
+    name: Ali Haider
+    style: student, lowercase slang, abbreviations
+    taps_buttons: 0.6
+    goals: [ask_slots, book, small_talk]
+    replies:
+      pick_doctor:
+        - text: "{doctor_short} pls"
+          intent: select_doctor
+          entities: [{entity: doctor_name, span: "{doctor_short}"}]
+      pick_time:
+        - text: "{ordinal} one"
+          intent: select_option
+      confirm:
+        - text: "yep lock it"
+          intent: confirm
+      ask_name:
+        - text: "{name}"
+          type: form_answer
+          slot: patient_name
+          value: "{name}"
+    feedback_comments:
+      - "nah thats wrong"
+      - "not what i asked lol"
+
+  - id: nadia_formal
+    name: Nadia Karim
+    style: formal, efficient, gives exact dates and times
+    taps_buttons: 0.0
+    goals: [book, check]
+    replies:
+      ask_name:
+        - text: "{name}"
+          type: form_answer
+          slot: patient_name
+          value: "{name}"
+      ask_date:
+        - text: "{date}"
+          type: form_answer
+          slot: appointment_date
+          value: "{date}"
+      ask_time:
+        - text: "{time}"
+          type: form_answer
+          slot: appointment_time
+          value: "{time}"
+      pick_doctor:
+        - text: "{doctor}, please."
+          intent: select_doctor
+          entities: [{entity: doctor_name, span: "{doctor}"}]
+      pick_time:
+        - text: "Option {n}."
+          intent: select_option
+      confirm:
+        - text: "Confirmed, please proceed."
+          intent: confirm
+    feedback_comments:
+      - "The response did not match my request."
+      - "Incorrect information was returned."
+
+  - id: raza_skeptic
+    name: Raza Abbas
+    style: suspicious of bots, asks whether he is talking to a human
+    taps_buttons: 0.3
+    goals: [small_talk, find_doctor]
+    replies:
+      ask_specialty:
+        - text: "a {specialty_word}, obviously"
+          intent: find_doctor
+          entities: [{entity: specialty, span: "{specialty_word}", canonical: "{specialty}"}]
+    feedback_comments:
+      - "typical bot answer, not what I asked"
+      - "useless"
+
+  - id: hira_rambler
+    name: Hira Shah
+    style: talks like she speaks, filler words (um, like, so), run-on sentences
+    taps_buttons: 0.2
+    goals: [book, ask_slots]
+    replies:
+      pick_doctor:
+        - text: "um so like {doctor} I guess"
+          intent: select_doctor
+          entities: [{entity: doctor_name, span: "{doctor}"}]
+      pick_time:
+        - text: "okay so the {ordinal} one works for me"
+          intent: select_option
+      confirm:
+        - text: "yeah yeah go ahead"
+          intent: confirm
+      ask_name:
+        - text: "it's um {name}"
+          type: form_answer
+          slot: patient_name
+          value: "{name}"
+    feedback_comments:
+      - "um that's not really what I was asking about"
+      - "so that was kind of wrong"
+
+  - id: tariq_elderly_urdu
+    name: Tariq Mahmood
+    style: elderly, respectful Roman Urdu (ji, meherbani)
+    taps_buttons: 0.1
+    goals: [book, check]
+    replies:
+      pick_doctor:
+        - text: "ji {doctor} ke paas likh dijiye"
+          intent: select_doctor
+          entities: [{entity: doctor_name, span: "{doctor}"}]
+      pick_time:
+        - text: "ji {ordinal} wala waqt theek hai"
+          intent: select_option
+      confirm:
+        - text: "ji haan, meherbani"
+          intent: confirm
+      ask_name:
+        - text: "mera naam {name} hai"
+          type: form_answer
+          slot: patient_name
+          value: "{name}"
+    feedback_comments:
+      - "beta yeh to sahi nahi hua"
+      - "mujhe samajh nahi aaya, yeh galat hai"
+
+  - id: ayesha_returning
+    name: Ayesha Khan
+    patient_id: P1001
+    style: returning patient, knows her patient ID, brisk English
+    taps_buttons: 0.5
+    goals: [check, cancel]
+    replies:
+      ask_name:
+        - text: "{name}"
+          type: form_answer
+          slot: patient_name
+          value: "{name}"
+      ask_appointment_id:
+        - text: "{appointment_id}"
+          intent: cancel_appointment
+          entities: [{entity: appointment_id, span: "{appointment_id}"}]
+    feedback_comments:
+      - "That's not my appointment."
+      - "Wrong result."
+
+  - id: imran_impatient
+    name: Imran Qureshi
+    style: impatient, demanding, sometimes all caps
+    taps_buttons: 0.8
+    goals: [book, cancel]
+    replies:
+      pick_doctor:
+        - text: "{doctor_short}. QUICKLY"
+          intent: select_doctor
+          entities: [{entity: doctor_name, span: "{doctor_short}"}]
+      pick_time:
+        - text: "{n}!!"
+          intent: select_option
+      confirm:
+        - text: "YES obviously"
+          intent: confirm
+      ask_name:
+        - text: "{name}"
+          type: form_answer
+          slot: patient_name
+          value: "{name}"
+      ask_appointment_id:
+        - text: "{appointment_id} cancel it now"
+          intent: cancel_appointment
+          entities: [{entity: appointment_id, span: "{appointment_id}"}]
+    feedback_comments:
+      - "WRONG"
+      - "waste of time"
+
+  - id: maryam_caregiver
+    name: Shamim Akhtar
+    style: books for her elderly mother, polite, mixes a little Urdu
+    taps_buttons: 0.3
+    goals: [book, check]
+    replies:
+      pick_doctor:
+        - text: "{doctor} would be good for ammi"
+          intent: select_doctor
+          entities: [{entity: doctor_name, span: "{doctor}"}]
+      pick_time:
+        - text: "{slot_day} works for us, the {slot_time} one"
+          intent: select_time
+          entities: [{entity: appointment_date, span: "{slot_day}"}, {entity: appointment_time, span: "{slot_time}"}]
+      confirm:
+        - text: "yes, please book it for her"
+          intent: confirm
+      ask_name:
+        - text: "the patient is my mother, {name}"
+          type: form_answer
+          slot: patient_name
+          value: "{name}"
+    feedback_comments:
+      - "this isn't right for my mother"
+      - "I asked for something else"
+
+  - id: danish_precise
+    name: Danish Akram
+    style: precise, uses IDs and exact names, no small talk
+    taps_buttons: 0.0
+    goals: [cancel, check, ask_slots]
+    replies:
+      ask_name:
+        - text: "{name}"
+          type: form_answer
+          slot: patient_name
+          value: "{name}"
+      ask_appointment_id:
+        - text: "Appointment ID {appointment_id}."
+          intent: cancel_appointment
+          entities: [{entity: appointment_id, span: "{appointment_id}"}]
+      pick_time:
+        - text: "{n}"
+          intent: select_option
+    feedback_comments:
+      - "Incorrect. Expected a different result."
+      - "Wrong record."
+
+  - id: kiran_urdu_typos
+    name: Kiran Aslam
+    style: Roman Urdu with typos and missing spaces
+    taps_buttons: 0.5
+    goals: [find_doctor, book]
+    replies:
+      pick_doctor:
+        - text: "{doctor_short} k pas"
+          intent: select_doctor
+          entities: [{entity: doctor_name, span: "{doctor_short}"}]
+      pick_time:
+        - text: "{n} wala"
+          intent: select_option
+      confirm:
+        - text: "han krdo"
+          intent: confirm
+      ask_name:
+        - text: "{name}"
+          type: form_answer
+          slot: patient_name
+          value: "{name}"
+      ask_specialty:
+        - text: "{specialty_word}"
+          intent: find_doctor
+          entities: [{entity: specialty, span: "{specialty_word}", canonical: "{specialty}"}]
+    feedback_comments:
+      - "ye ghalat hy"
+      - "mjhe ye nai chahiye tha"
+
+# Used when a persona has no reply for a state.
+defaults:
+  ask_symptoms:
+    - text: "I'm not feeling well, I have a fever"
+      intent: describe_symptoms
+      entities: [{entity: symptom, span: fever}]
+  pick_doctor:
+    - text: "{doctor}"
+      intent: select_doctor
+      entities: [{entity: doctor_name, span: "{doctor}"}]
+  ask_doctor:
+    - text: "{doctor}"
+      intent: select_doctor
+      entities: [{entity: doctor_name, span: "{doctor}"}]
+  pick_time:
+    - text: "{n}"
+      intent: select_option
+  confirm:
+    - text: "yes"
+      intent: confirm
+  ask_name:
+    - text: "{name}"
+      type: form_answer
+      slot: patient_name
+      value: "{name}"
+  ask_date:
+    - text: "{date}"
+      type: form_answer
+      slot: appointment_date
+      value: "{date}"
+  ask_time:
+    - text: "{time}"
+      type: form_answer
+      slot: appointment_time
+      value: "{time}"
+  ask_appointment_id:
+    - text: "{appointment_id}"
+      intent: cancel_appointment
+      entities: [{entity: appointment_id, span: "{appointment_id}"}]
+  ask_specialty:
+    - text: "{specialty_word}"
+      intent: find_doctor
+      entities: [{entity: specialty, span: "{specialty_word}", canonical: "{specialty}"}]
+  feedback_comment:
+    - text: "that was not what I needed"
+      type: form_answer
+      slot: feedback_comment
+      value: "that was not what I needed"

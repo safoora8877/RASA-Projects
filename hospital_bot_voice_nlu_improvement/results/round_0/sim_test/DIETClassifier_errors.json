@@ -1,0 +1,179 @@
+[
+  {
+    "text": "And could you double check it's gone? cancel APT-6 again",
+    "entities": [
+      {
+        "start": 45,
+        "end": 50,
+        "value": "APT-6",
+        "entity": "appointment_id"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_id",
+        "start": 45,
+        "end": 56,
+        "confidence_entity": 0.8610453605651855,
+        "value": "APT-6 again",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Hiya! I booked something a while back and for the life of me I can't remember when it is, could you check for me?",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 33,
+        "end": 37,
+        "confidence_entity": 0.9960892200469971,
+        "value": "back",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "twisted my ankle playing football, kinda swollen",
+    "entities": [
+      {
+        "start": 0,
+        "end": 16,
+        "value": "twisted my ankle",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "So I've had this pounding headache since yesterday and I think I'm running a temperature too, and my sister said I should get it checked before the weekend.",
+    "entities": [
+      {
+        "start": 26,
+        "end": 34,
+        "value": "headache",
+        "entity": "symptom"
+      },
+      {
+        "start": 67,
+        "end": 88,
+        "value": "running a temperature",
+        "entity": "symptom"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 26,
+        "end": 34,
+        "confidence_entity": 0.9974926710128784,
+        "value": "headache",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "appointment_date",
+        "start": 41,
+        "end": 50,
+        "confidence_entity": 0.913649320602417,
+        "value": "yesterday",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "symptom",
+        "start": 67,
+        "end": 74,
+        "confidence_entity": 0.8076682686805725,
+        "value": "running",
+        "extractor": "DIETClassifier"
+      },
+      {
+        "entity": "symptom",
+        "start": 77,
+        "end": 88,
+        "confidence_entity": 0.6864213347434998,
+        "value": "temperature",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Hi there! Hope you're having a good day, mine's been a bit rough honestly.",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 59,
+        "end": 64,
+        "confidence_entity": 0.9819355010986328,
+        "value": "rough",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "Haha fair enough. Do you know a good place for biryani near the hospital?",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "symptom",
+        "start": 10,
+        "end": 16,
+        "confidence_entity": 0.9679895639419556,
+        "value": "enough",
+        "extractor": "DIETClassifier"
+      }
+    ]
+  },
+  {
+    "text": "sat 9am",
+    "entities": [
+      {
+        "start": 0,
+        "end": 3,
+        "value": "sat",
+        "entity": "appointment_date"
+      },
+      {
+        "start": 4,
+        "end": 7,
+        "value": "9am",
+        "entity": "appointment_time"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "Friday morning at nine would be perfect since I work from home that day.",
+    "entities": [
+      {
+        "start": 0,
+        "end": 6,
+        "value": "Friday",
+        "entity": "appointment_date"
+      },
+      {
+        "start": 18,
+        "end": 22,
+        "value": "nine",
+        "entity": "appointment_time"
+      }
+    ],
+    "predicted_entities": [
+      {
+        "entity": "appointment_date",
+        "start": 0,
+        "end": 6,
+        "confidence_entity": 0.995912492275238,
+        "value": "Friday",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  }
+]

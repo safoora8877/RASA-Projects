@@ -1,0 +1,140 @@
+{
+  "cancel_appointment": {
+    "precision": 1.0,
+    "recall": 0.8,
+    "f1-score": 0.888888888888889,
+    "support": 5,
+    "confused_with": {
+      "book_appointment": 1
+    }
+  },
+  "select_option": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 2,
+    "confused_with": {}
+  },
+  "ask_available_slots": {
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1-score": 0.6666666666666666,
+    "support": 1,
+    "confused_with": {}
+  },
+  "select_doctor": {
+    "precision": 0.6666666666666666,
+    "recall": 0.9090909090909091,
+    "f1-score": 0.7692307692307692,
+    "support": 11,
+    "confused_with": {
+      "describe_symptoms": 1
+    }
+  },
+  "find_doctor": {
+    "precision": 1.0,
+    "recall": 0.4,
+    "f1-score": 0.5714285714285715,
+    "support": 5,
+    "confused_with": {
+      "select_doctor": 2,
+      "describe_symptoms": 1
+    }
+  },
+  "check_appointment": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 1,
+    "confused_with": {
+      "ask_available_slots": 1
+    }
+  },
+  "select_time": {
+    "precision": 1.0,
+    "recall": 0.75,
+    "f1-score": 0.8571428571428571,
+    "support": 4,
+    "confused_with": {
+      "describe_symptoms": 1
+    }
+  },
+  "describe_symptoms": {
+    "precision": 0.3,
+    "recall": 0.75,
+    "f1-score": 0.4285714285714285,
+    "support": 4,
+    "confused_with": {
+      "select_doctor": 1
+    }
+  },
+  "goodbye": {
+    "precision": 0.75,
+    "recall": 0.5,
+    "f1-score": 0.6,
+    "support": 6,
+    "confused_with": {
+      "describe_symptoms": 2,
+      "thank_you": 1
+    }
+  },
+  "book_appointment": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 2,
+    "confused_with": {
+      "greet": 1,
+      "describe_symptoms": 1
+    }
+  },
+  "greet": {
+    "precision": 0.5,
+    "recall": 0.3333333333333333,
+    "f1-score": 0.4,
+    "support": 3,
+    "confused_with": {
+      "select_doctor": 1,
+      "describe_symptoms": 1
+    }
+  },
+  "thank_you": {
+    "precision": 0.6,
+    "recall": 0.5,
+    "f1-score": 0.5454545454545454,
+    "support": 6,
+    "confused_with": {
+      "out_of_scope": 1,
+      "goodbye": 1
+    }
+  },
+  "confirm": {
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1-score": 0.6666666666666666,
+    "support": 4,
+    "confused_with": {
+      "thank_you": 1,
+      "select_doctor": 1
+    }
+  },
+  "micro avg": {
+    "precision": 0.6415094339622641,
+    "recall": 0.6296296296296297,
+    "f1-score": 0.6355140186915889,
+    "support": 54
+  },
+  "macro avg": {
+    "precision": 0.6397435897435897,
+    "recall": 0.5724941724941724,
+    "f1-score": 0.5687731072346456,
+    "support": 54
+  },
+  "weighted avg": {
+    "precision": 0.7154320987654321,
+    "recall": 0.6296296296296297,
+    "f1-score": 0.6354082131859909,
+    "support": 54
+  },
+  "accuracy": 0.6296296296296297
+}

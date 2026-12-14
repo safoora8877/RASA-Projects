@@ -1,0 +1,68 @@
+# SIMULATED USER scenarios (invented test conversations, not real users).
+persona: usman_confused
+scenarios:
+
+  - id: usman_confused_1
+    goal: small_talk
+    turns:
+      - text: "hello? is this working?"
+        intent: greet
+      - text: "sorry I'm not sure how this works, what am I supposed to type here"
+        intent: ask_bot_capabilities
+      - text: "okay thank you, that helps"
+        intent: thank_you
+
+  - id: usman_confused_2
+    goal: find_doctor
+    target: {specialty: Psychiatrist, specialty_word: psychiatrist}
+    replies:
+      ask_symptoms:
+        - text: "I get really anxious and I can't sleep at night"
+          intent: describe_symptoms
+          entities: [{entity: symptom, span: anxious}]
+    turns:
+      - text: "I don't really know which doctor I need"
+        intent: find_doctor
+      - when: ask_specialty
+        text: "I've been feeling really anxious and can't sleep, is that a psychiatrist?"
+        intent: find_doctor
+        entities: [{entity: symptom, span: anxious}, {entity: specialty, span: psychiatrist, canonical: Psychiatrist}]
+      - text: "okay, I'll think about it, bye"
+        intent: goodbye
+
+  - id: usman_confused_3
+    goal: book
+    target: {specialty: General Physician}
+    turns:
+      - text: "can I make an appointment here or do I have to call?"
+        intent: book_appointment
+      - when: ask_symptoms
+        text: "I keep feeling dizzy when I stand up, not sure what it is"
+        intent: describe_symptoms
+        entities: [{entity: symptom, span: dizzy}]
+      - when: pick_doctor
+        text: "which one is better? I'll just take the first"
+        intent: select_option
+      - when: pick_time
+        text: "the earliest one please"
+        intent: select_option
+      - when: confirm
+        text: "wait, will it be booked now? okay yes"
+        intent: confirm
+      - when: ask_name
+        text: "Usman Ghani"
+        type: form_answer
+        slot: patient_name
+        value: "{name}"
+      - text: "thank you, sorry for all the questions"
+        intent: thank_you
+
+  - id: usman_confused_4
+    goal: ask_slots
+    target: {doctor: Dr. Nida}
+    turns:
+      - text: "how do I know when a doctor is free? like Dr. Nida for example"
+        intent: ask_available_slots
+        entities: [{entity: doctor_name, span: "Dr. Nida"}]
+      - text: "oh okay, that's easier than I thought, thanks"
+        intent: thank_you

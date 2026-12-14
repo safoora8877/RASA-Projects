@@ -1,0 +1,67 @@
+# SIMULATED USER scenarios (invented test conversations, not real users).
+# Format: see sim/README.md.
+persona: ayesha_elderly
+scenarios:
+
+  - id: ayesha_elderly_1
+    goal: book
+    target: {specialty: Orthopedic, doctor: Dr. Kamran}
+    turns:
+      - text: "Good morning. I hope I am typing in the right place."
+        intent: greet
+      - text: "My knees have been aching terribly for a few weeks now and the stairs are getting very hard for me."
+        intent: describe_symptoms
+        entities: [{entity: symptom, span: "knees have been aching", canonical: knee pain}]
+      - when: pick_doctor
+        text: "Could I please see Dr. Kamran?"
+        intent: select_doctor
+        entities: [{entity: doctor_name, span: "Dr. Kamran"}]
+      - when: pick_time
+        text: "Thursday at eleven in the morning would be lovely."
+        intent: select_time
+        entities: [{entity: appointment_date, span: Thursday}, {entity: appointment_time, span: "eleven in the morning", canonical: "11:00am"}]
+      - when: confirm
+        text: "Yes, please do go ahead."
+        intent: confirm
+      - when: ask_name
+        text: "Razia Begum"
+        type: form_answer
+        slot: patient_name
+        value: "{name}"
+      - text: "Thank you so much dear, you have been very helpful."
+        intent: thank_you
+
+  - id: ayesha_elderly_2
+    goal: check
+    setup: [{doctor: Dr. Kamran, date: "18/02/2027", time: "11:00am"}]
+    target: {doctor: Dr. Kamran}
+    turns:
+      - text: "Hello, I believe I made an appointment some time ago but I have forgotten the day."
+        intent: check_appointment
+      - when: ask_name
+        text: "It should be under Razia Begum."
+        type: form_answer
+        slot: patient_name
+        value: "{name}"
+      - text: "Ah yes, that is the one. Thank you, goodbye."
+        intent: goodbye
+
+  - id: ayesha_elderly_3
+    goal: small_talk
+    turns:
+      - text: "Excuse me, may I ask what sort of things you are able to help with?"
+        intent: ask_bot_capabilities
+      - text: "And would you happen to know the bus timings to the hospital?"
+        intent: out_of_scope
+      - text: "Never mind then. Thank you for your patience."
+        intent: thank_you
+
+  - id: ayesha_elderly_4
+    goal: ask_slots
+    target: {doctor: Dr. Nida}
+    turns:
+      - text: "Could you kindly tell me which days Dr. Nida is seeing patients?"
+        intent: ask_available_slots
+        entities: [{entity: doctor_name, span: "Dr. Nida"}]
+      - text: "Thank you kindly, I shall ring my son and decide."
+        intent: thank_you

@@ -1,0 +1,10 @@
+[
+  {
+    "text": "Good morning, I hope I am typing in the right place.",
+    "intent": "greet",
+    "intent_prediction": {
+      "name": "describe_symptoms",
+      "confidence": 0.8344054222106934
+    }
+  }
+]

@@ -1,0 +1,47 @@
+# SIMULATED USER scenarios (invented test conversations, not real users).
+persona: raza_skeptic
+scenarios:
+
+  - id: raza_skeptic_1
+    goal: small_talk
+    turns:
+      - text: "is there a human I can talk to instead of a machine"
+        intent: bot_challenge
+      - text: "so you're a program. what exactly are you capable of"
+        intent: ask_bot_capabilities
+      - text: "can you get me a refund for my last visit"
+        intent: out_of_scope
+      - text: "figures. bye"
+        intent: goodbye
+
+  - id: raza_skeptic_2
+    goal: find_doctor
+    target: {specialty: Cardiologist, specialty_word: cardiologist}
+    turns:
+      - text: "hi"
+        intent: greet
+      - text: "show me your cardiologists, if you even have any"
+        intent: find_doctor
+        entities: [{entity: specialty, span: cardiologists, canonical: Cardiologist}]
+      - text: "fine. thanks"
+        intent: thank_you
+
+  - id: raza_skeptic_3
+    goal: find_doctor
+    target: {specialty: General Physician, specialty_word: general physician}
+    turns:
+      - text: "list all the doctors working there"
+        intent: ask_available_doctors
+      - text: "which of them is a general physician"
+        intent: find_doctor
+        entities: [{entity: specialty, span: "general physician", canonical: General Physician}]
+
+  - id: raza_skeptic_4
+    goal: cancel
+    setup: [{doctor: Dr. Ahmed, date: "20/03/2027", time: "2:00pm"}]
+    turns:
+      - text: "let's see if you can actually do anything. cancel {appointment_id}"
+        intent: cancel_appointment
+        entities: [{entity: appointment_id, span: "{appointment_id}"}]
+      - text: "hm. it worked. bye"
+        intent: goodbye
