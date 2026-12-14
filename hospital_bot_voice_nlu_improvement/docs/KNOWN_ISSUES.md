@@ -18,12 +18,12 @@ spoken). Simulated users only; no real users took part.
 |---|---|---|---|---:|---:|---|
 | KI-1 | Booking confirmed with a doctor who does not exist | action logic (triggered by speech recognition) | **high** | 0 (0 / 0) | 0 | **fixed** (bot fix) |
 | KI-2 | Urgent symptom answered with "Your symptoms sound mild" | NLU (symptom entity) + action logic (triage) | **high** | 2 (2 / 0) | 1 | **fixed** (bot fix) |
-| KI-3 | Yes-answer to "Shall I confirm?" not understood as confirm | NLU | medium | 2 (2 / 0) | 1 | open |
+| KI-3 | Yes-answer to "Shall I confirm?" not understood as confirm | NLU | medium | 2 (2 / 0) | 1 | **no longer happens** (NLU rounds; no bot change) |
 | KI-4 | Symptom sent to the wrong specialty | NLU (symptom entity) + action logic (symptom map) | medium | 9 (8 / 1) | 7 | open |
 | KI-5 | Spoken name transcribed wrongly | speech recognition | medium | 10 (0 / 10) | 10 | **mitigated** (bot fix: name read back; the transcription itself is unchanged) |
 | KI-6 | Whole sentence stored as the patient name | action logic (form slot filling) | medium | 1 (1 / 0) | 1 | open |
 | KI-7 | Choice by position ("the frist one", "the earliest one") not understood | action logic (option parsing) | low | 2 (1 / 1) | 2 | open |
-| KI-8 | Spoken Roman Urdu is not transcribed | speech recognition | medium | at least 24 (0 / 24) | 8 | open |
+| KI-8 | Spoken Roman Urdu is not transcribed | speech recognition | medium | at least 24 (0 / 24) | 8 | open, future work |
 | KI-9 | Misheard name matches a different real doctor (Zara -> Sara) | speech recognition + action logic | **high** | 6 (0 / 6) | 2 | **fixed** (bot fix) |
 | KI-10 | Spoken dates and times not normalised in forms | action logic (form validation) | medium | 6 (0 / 6) | 2 | **fixed** (bot fix) |
 | KI-11 | Urgent reply appears next to the normal reply instead of replacing it | action logic (triage) | **high** | not counted | – | **fixed** (bot fix) |
@@ -117,7 +117,15 @@ pointing the user to emergency care.
 the phrase the triage list knows) and action logic (triage falls back to
 "mild" when it does not recognise a symptom, instead of a neutral answer).
 
-## KI-3 Yes-answer to "Shall I confirm?" not understood as confirm (medium)
+## KI-3 Yes-answer to "Shall I confirm?" not understood as confirm (medium, no longer happens)
+
+**Checked again** with the model after the NLU rounds and the bot fixes: "yes
+I think so, okay" after "Shall I go ahead and confirm this appointment?" is
+classified as `confirm`, typed and spoken, and the booking goes on to the name
+question. There is no loop any more, so no bot change was made. The change
+came from the NLU training rounds, not from a bot fix.
+
+The rest of this section describes the bot before the NLU rounds.
 
 **What happens.** A hesitant yes is classified as `describe_symptoms`, so the
 booking restarts from the doctor list instead of being confirmed.
@@ -162,6 +170,13 @@ booking with a named doctor, checking appointments):
   type.
 - The spelling hint after a booking now follows how the name itself arrived,
   not the latest message.
+- Follow-up fix (commit "Fix KI-5 read-back: a yes with extra words is a
+  yes"): the first final simulation run showed yes-answers with extra words
+  ("Why, yes, obviously", "Confirmed, please proceed") and a thank-you being
+  stored as the name. During the read-back the NLU's `confirm` and `deny`
+  now count as yes and no, and a `thank_you`, `goodbye` or `greet` message
+  is never taken as a new name (the read-back question is asked again).
+  Details: `results/simulation/final_model/SUMMARY.md`.
 
 Limit: a user who only hears the bot (Alexa, Telegram voice reply) cannot
 check the spelling from a spoken read-back ("Here are Shaw" sounds like "Hira
@@ -221,6 +236,13 @@ cannot recover the intent.
 Partly readable transcripts are not counted.
 
 **Category.** Speech recognition.
+
+**Not fixed: future work.** Whisper `base.en` cannot transcribe Roman Urdu; no
+bot change can recover meaning from the nonsense it writes. The multilingual
+Whisper models can, but they are too heavy for this machine's 2-core CPU.
+Options for later: a multilingual model on a machine with more CPU cores or a
+GPU, or a small model trained for Urdu speech. Until then, Roman Urdu users
+should type.
 
 ## KI-9 Misheard name matches a different real doctor (high, fixed)
 

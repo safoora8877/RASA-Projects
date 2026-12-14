@@ -2161,6 +2161,15 @@ def is_no_answer(text: Any) -> bool:
             and all(w in _NOT_A_NAME_WORDS or w in _NO_WORDS for w in words))
 
 
+# Intents that are never a name: during a name read-back such a message is
+# not taken as a new name ("Thank you so much dear" was stored as one).
+_NOT_A_NAME_INTENTS = {"thank_you", "goodbye", "greet"}
+
+
+def _latest_intent(tracker: Tracker) -> Optional[str]:
+    return ((tracker.latest_message or {}).get("intent") or {}).get("name")
+
+
 def _accepted_name(name: str, mode: str) -> Dict[str, Any]:
     # Remember how the name arrived: utter_appointment_confirmed has a
     # variant with a spelling hint for names that came from speech.
@@ -2181,12 +2190,19 @@ def validate_name_answer(slot_value: Any, dispatcher: CollectingDispatcher,
     text = str(slot_value or "").strip()
     heard = tracker.get_slot("heard_name") if tracker.get_slot("name_readback") else None
     if heard:
-        if is_yes_answer(text):
+        # The NLU's confirm/deny counts too: "Why, yes, obviously" and
+        # "Confirmed, please proceed" are yes-answers with extra words, and
+        # were stored as the name before (final simulation run 1).
+        intent = _latest_intent(tracker)
+        if is_yes_answer(text) or (intent == "confirm" and not is_no_answer(text)):
             return _accepted_name(heard, "voice")
-        if is_no_answer(text):
+        if is_no_answer(text) or intent == "deny":
             # The form then asks its normal name question again.
             dispatcher.utter_message(text="No problem - please type your name, or say it again.")
             return {"patient_name": None, "heard_name": None, "name_readback": None}
+        if intent in _NOT_A_NAME_INTENTS:
+            # Keep the read-back: the form asks the same question again.
+            return {"patient_name": None}
     if not text:
         dispatcher.utter_message(
             text="I didn't catch a name - could you tell me your full name?"

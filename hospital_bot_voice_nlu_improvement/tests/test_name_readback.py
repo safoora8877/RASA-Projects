@@ -20,15 +20,17 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FORMS = [acts.ValidateConfirmBookingForm(), acts.ValidateAppointmentForm(), acts.ValidateCheckAppointmentForm()]
 
 
-def tracker(text, mode="voice", heard=None, form="confirm_booking_form"):
+def tracker(text, mode="voice", heard=None, form="confirm_booking_form", intent=None):
     slots = {"heard_name": heard, "name_readback": True if heard else None, "requested_slot": "patient_name"}
-    return Tracker("u1", slots, {"text": text, "metadata": {"input_mode": mode}},
-                   [], False, None, {"name": form}, "")
+    latest = {"text": text, "metadata": {"input_mode": mode}}
+    if intent:
+        latest["intent"] = {"name": intent}
+    return Tracker("u1", slots, latest, [], False, None, {"name": form}, "")
 
 
-def answer(form, text, mode="voice", heard=None):
+def answer(form, text, mode="voice", heard=None, intent=None):
     dispatcher = CollectingDispatcher()
-    result = form.validate_patient_name(text, dispatcher, tracker(text, mode, heard), {})
+    result = form.validate_patient_name(text, dispatcher, tracker(text, mode, heard, intent=intent), {})
     return result, [m.get("text") for m in dispatcher.messages]
 
 
@@ -59,6 +61,31 @@ def test_no_asks_for_the_name_again(form):
     result, messages = answer(form, "no", heard="Here are Shaw")
     assert result == {"patient_name": None, "heard_name": None, "name_readback": None}
     assert messages == ["No problem - please type your name, or say it again."]
+
+
+# Answers from the first final simulation run that were stored as the name.
+@pytest.mark.parametrize("form", FORMS)
+@pytest.mark.parametrize("yes", ["Why, yes, obviously.", "Confirmed, please proceed.",
+                                 "Yes please, that would be very kind of you."])
+def test_a_yes_the_nlu_calls_confirm_keeps_the_heard_name(form, yes):
+    result, _ = answer(form, yes, heard="Imren Koreshi", intent="confirm")
+    assert result == {"patient_name": "Imren Koreshi", "patient_name_input_mode": "voice",
+                      "heard_name": None, "name_readback": None}
+
+
+@pytest.mark.parametrize("form", FORMS)
+def test_a_no_the_nlu_calls_deny_asks_again(form):
+    result, _ = answer(form, "Absolutely not, that's someone else.", heard="Raisier be gone", intent="deny")
+    assert result == {"patient_name": None, "heard_name": None, "name_readback": None}
+
+
+@pytest.mark.parametrize("form", FORMS)
+@pytest.mark.parametrize("intent", ["thank_you", "goodbye", "greet"])
+def test_thanks_is_not_taken_as_a_new_name(form, intent):
+    # The read-back stays, so the form asks the same question again.
+    result, _ = answer(form, "Thank you so much, dear, you have been very helpful.",
+                       heard="Raisier be gone", intent=intent)
+    assert result == {"patient_name": None}
 
 
 def test_the_same_name_spoken_again_is_kept():
