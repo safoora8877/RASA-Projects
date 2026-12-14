@@ -659,6 +659,62 @@ def resolve_doctor_name(raw_name: str, specialty: str) -> Optional[str]:
     return None
 
 
+def _doctor_key(name: Any) -> str:
+    """'Dr. Nida', 'dr nida', 'Doctor NIDA.', 'Nida' -> 'nida'."""
+    key = re.sub(r"[^a-z\s]", " ", str(name or "").lower())
+    key = " ".join(key.split())
+    return re.sub(r"^(?:dr|doctor)\s+", "", key).strip()
+
+
+def all_doctors() -> List[str]:
+    return [doctor for info in DOCTORS.values() for doctor in info["doctors"]]
+
+
+def find_doctor(raw_name: Any) -> Optional[str]:
+    """The canonical 'Dr. <Name>' of a doctor in DOCTORS (any specialty), or
+    None when no doctor has that name. Only these names are ever booked
+    (KI-1)."""
+    key = _doctor_key(raw_name)
+    if not key:
+        return None
+    return next((d for d in all_doctors() if _doctor_key(d) == key), None)
+
+
+def doctor_name_in_text(value: Any, text: Any) -> Any:
+    """The entity extractor often tags only "Dr" of "Dr. Karen". When the
+    slot value is just a title, take the name after "Dr"/"Doctor" from the
+    message text instead; otherwise return the value unchanged."""
+    if _doctor_key(value) not in ("", "dr", "doctor"):
+        return value
+    match = re.search(r"\b(?:dr|doctor)\b\.?\s+([A-Za-z]+)", str(text or ""), re.I)
+    return f"Dr. {match.group(1).capitalize()}" if match else value
+
+
+def doctor_specialty(doctor: str) -> Optional[str]:
+    return next((spec for spec, info in DOCTORS.items() if doctor in info["doctors"]), None)
+
+
+def unknown_doctor_reply(dispatcher: CollectingDispatcher, tracker: Tracker, raw_name: Any,
+                         specialty: Optional[str] = None, ask: bool = True) -> list:
+    """Says there is no doctor with that name and shows the real ones as
+    buttons (the specialty's doctors when one is known, else all). Clears
+    doctor_name so it can never be booked (KI-1). ask=False inside
+    appointment_form, which asks its own question next."""
+    shown = DOCTORS[specialty]["doctors"] if specialty in DOCTORS else all_doctors()
+    name = re.sub(r"^(?:dr\.?|doctor)\s+", "", str(raw_name or "").strip(), flags=re.I).strip(" .,!?")
+    lines = (f"The {specialty} doctors are: {', '.join(shown)}." if specialty in DOCTORS
+             else "Our doctors are:\n" + format_doctor_directory(indent="" if is_telegram(tracker) else "  "))
+    text = f"I don't have a doctor named \"{name}\". {lines}"
+    if ask:
+        text += "\nWhich doctor would you prefer? Tap one below or type a name."
+    dispatcher.utter_message(text=text, buttons=option_buttons(shown),
+                             **({"button_type": "vertical"} if is_telegram(tracker) else {}))
+    events = [SlotSet("doctor_name", None)]
+    if ask:
+        events += [SlotSet("doctor_options", shown), SlotSet("awaiting_selection", "doctor")]
+    return events
+
+
 def resolve_from_list(raw_text: str, options: List[str]) -> Optional[str]:
     """
     Match free text against a list of options already shown to the user
@@ -775,7 +831,9 @@ class ActionShowSlots(Action):
                 dispatcher.utter_message(text=_which_one_text(ambiguous, doctor_options))
                 return [SlotSet("doctor_name", None), SlotSet("awaiting_selection", "doctor")]
 
-        if not doctor_name or not specialty:
+        if not user_text.startswith("/"):
+            doctor_name = doctor_name_in_text(doctor_name, user_text)
+        if not doctor_name:
             dispatcher.utter_message(
                 text="I couldn't quite catch which doctor you meant. Could you say the "
                      "doctor's name, or pick a number from the list I showed you?"
@@ -787,22 +845,18 @@ class ActionShowSlots(Action):
         # than doing a raw dict lookup, which used to throw KeyError for any
         # case/punctuation difference and then claim (misleadingly) that the
         # doctor had no slots, when really the doctor just wasn't found at
-        # all. action_recommend_doctor already showed the user a
-        # real list a moment earlier, so an exact match is the fast path.
-        specialty_doctors = DOCTORS.get(specialty, {})
+        # all. A real doctor of another specialty (or with no specialty
+        # chosen yet: "book with Dr. Ahmed") is used as named.
         canonical_name = (
-            doctor_name if doctor_name in specialty_doctors.get("slots", {})
-            else resolve_doctor_name(doctor_name, specialty)
-        )
+            resolve_doctor_name(doctor_name, specialty) if specialty in DOCTORS else None
+        ) or find_doctor(doctor_name)
 
         if canonical_name is None:
-            available = ", ".join(specialty_doctors.get("doctors", []))
-            dispatcher.utter_message(
-                text=f"I don't have a doctor named \"{doctor_name}\" under {specialty}. "
-                     f"The doctors I have are: {available}."
-            )
-            return []
+            # Not a doctor of this hospital: never keep the name (KI-1).
+            return unknown_doctor_reply(dispatcher, tracker, doctor_name, specialty)
 
+        specialty = doctor_specialty(canonical_name)
+        specialty_doctors = DOCTORS[specialty]
         time_slots = specialty_doctors["slots"][canonical_name]
         slots_list = "\n".join(
             [f"  {i+1}. {slot}" for i, slot in enumerate(time_slots)]
@@ -823,6 +877,7 @@ class ActionShowSlots(Action):
             )
         return [
             SlotSet("doctor_name", canonical_name),
+            SlotSet("recommended_specialty", specialty),
             SlotSet("time_options", time_slots),
             SlotSet("awaiting_selection", "time"),
         ]
@@ -890,14 +945,15 @@ class ActionHandleSelection(Action):
                 )
                 return []
 
-            doctor_name = selected
-            specialty = tracker.get_slot("recommended_specialty")
+            doctor_name = find_doctor(selected) or selected
+            specialty = doctor_specialty(doctor_name) or tracker.get_slot("recommended_specialty")
             time_slots = DOCTORS.get(specialty, {}).get("slots", {}).get(doctor_name, [])
 
             dispatcher.utter_message(text=f"Great choice! You've selected {doctor_name}.")
 
             events = [
                 SlotSet("doctor_name", doctor_name),
+                SlotSet("recommended_specialty", specialty),
                 SlotSet("awaiting_selection", None),
             ]
 
@@ -1157,6 +1213,16 @@ def _book_real_appointment(
     which drops non-Telegram custom payloads; the booking ID is shown in
     the confirmation text there instead).
     """
+    # Last guard before the API: never book a doctor who is not in DOCTORS
+    # (KI-1). The callers check first and explain; this only refuses.
+    if find_doctor(doctor_name) is None:
+        logger.error("refused to book unknown doctor %r", doctor_name)
+        dispatcher.utter_message(
+            text=f"Sorry, I can't book with \"{doctor_name}\": that is not one of our doctors."
+        )
+        return None
+    doctor_name = find_doctor(doctor_name)
+
     # Weekday names resolve to their next future date (see
     # resolve_appointment_date); anything unreadable is passed on as before.
     resolved = resolve_appointment_date(appointment_date, appointment_time)
@@ -1222,6 +1288,16 @@ class ActionConfirmBooking(Action):
                      "doctor and time you'd like?"
             )
             return []
+
+        # Only a doctor of this hospital is ever booked (KI-1: a misheard
+        # "Dr. Karen" used to stay in doctor_name and get booked). The time
+        # was picked for that name, so it is cleared too.
+        canonical = find_doctor(doctor)
+        if canonical is None:
+            return unknown_doctor_reply(
+                dispatcher, tracker, doctor, tracker.get_slot("recommended_specialty")
+            ) + [SlotSet("appointment_date", None), SlotSet("appointment_time", None)]
+        doctor = canonical
 
         # Turn the slot date into the real date (a weekday name becomes its
         # next future occurrence) and refuse anything already in the past,
@@ -1294,6 +1370,7 @@ class ActionConfirmBooking(Action):
             SlotSet("returning_patient", True),
             SlotSet("appointment_id", appointment_id),
             SlotSet("patient_name_input_mode", input_mode(tracker)),
+            SlotSet("doctor_name", doctor),
             SlotSet("appointment_date", appointment_date),
             SlotSet("doctor_options", None),
             SlotSet("time_options", None),
@@ -1566,6 +1643,13 @@ class ActionBookAppointment(Action):
             )
             return []
 
+        # validate_appointment_form already rejects unknown doctors; checked
+        # again here because a booking must never name one (KI-1).
+        canonical = find_doctor(doctor_name)
+        if canonical is None:
+            return unknown_doctor_reply(dispatcher, tracker, doctor_name)
+        doctor_name = canonical
+
         # _book_real_appointment (shared with the legacy flow's
         # ActionConfirmBooking) does the POST, the utter_api_error fallback
         # on failure, and sends the "appointment_confirmed" custom payload
@@ -1585,12 +1669,14 @@ class ActionBookAppointment(Action):
         dispatcher.utter_message(
             response="utter_appointment_confirmed",
             appointment_id=appointment_id,
+            doctor_name=doctor_name,
             buttons=feedback_buttons(tracker),
         )
 
         return [
             SlotSet("returning_patient", True),
             SlotSet("appointment_id", appointment_id),
+            SlotSet("doctor_name", doctor_name),
         ]
 
 
@@ -1962,7 +2048,14 @@ class ValidateAppointmentForm(UrgentFormMixin, FormValidationAction):
         if not slot_value or not str(slot_value).strip():
             dispatcher.utter_message(text="Which doctor would you like to see?")
             return {"doctor_name": None}
-        return {"doctor_name": str(slot_value).strip()}
+        slot_value = doctor_name_in_text(slot_value, tracker.latest_message.get("text"))
+        doctor = find_doctor(slot_value)
+        if doctor is None:
+            # Not a doctor of this hospital (KI-1): say so, show the real
+            # ones; the form then asks "Which doctor would you like to see?".
+            unknown_doctor_reply(dispatcher, tracker, slot_value, ask=False)
+            return {"doctor_name": None}
+        return {"doctor_name": doctor}
 
     def validate_appointment_date(
         self, slot_value: Any,

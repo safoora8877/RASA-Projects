@@ -16,7 +16,7 @@ spoken). Simulated users only; no real users took part.
 
 | ID | Issue | Category | Severity | Times seen in round_0_model (text / voice) | Scenarios | Status |
 |---|---|---|---|---:|---:|---|
-| KI-1 | Booking confirmed with a doctor who does not exist | action logic (triggered by speech recognition) | **high** | 0 (0 / 0) | 0 | open |
+| KI-1 | Booking confirmed with a doctor who does not exist | action logic (triggered by speech recognition) | **high** | 0 (0 / 0) | 0 | **fixed** (bot fix) |
 | KI-2 | Urgent symptom answered with "Your symptoms sound mild" | NLU (symptom entity) + action logic (triage) | **high** | 2 (2 / 0) | 1 | **fixed** (bot fix) |
 | KI-3 | Yes-answer to "Shall I confirm?" not understood as confirm | NLU | medium | 2 (2 / 0) | 1 | open |
 | KI-4 | Symptom sent to the wrong specialty | NLU (symptom entity) + action logic (symptom map) | medium | 9 (8 / 1) | 7 | open |
@@ -34,7 +34,30 @@ model.
 
 ---
 
-## KI-1 Booking confirmed with a doctor who does not exist (high)
+## KI-1 Booking confirmed with a doctor who does not exist (high, fixed)
+
+**Fixed** in the commit "Fix KI-1: never book a doctor who does not exist".
+Only a doctor in `DOCTORS` (`actions/actions.py`) can be booked now:
+
+- `find_doctor` turns a typed or spoken name ("dr nida", "Nida", "doctor NIDA.")
+  into the directory name ("Dr. Nida"), or returns nothing for an unknown name.
+- An unknown name ("Dr. Karen") gets "I don't have a doctor named "Karen"."
+  with the real doctors as buttons (the doctors of the recommended specialty,
+  or all of them), and `doctor_name` is cleared. This happens in
+  `action_show_slots`, in `appointment_form` (`validate_doctor_name`), and in
+  both booking actions; `action_confirm_booking` also clears the date and time
+  chosen for that name. `_book_real_appointment` refuses an unknown name as a
+  last guard before the booking API is called.
+- The entity extractor often tags only "Dr" of "Dr. Karen"; the name after
+  "Dr"/"Doctor" is then taken from the message text.
+- A real doctor named outside the recommended specialty (or before any
+  specialty was chosen, "book with Dr. Ahmed") is now used as named, with that
+  doctor's specialty and slots, instead of "I couldn't quite catch which doctor
+  you meant".
+
+Tests: `tests/test_doctors.py`.
+
+The rest of this section describes the bot before the fix.
 
 **What happens.** A misheard doctor name passes straight through to the
 booking. The bot says it has no such doctor, but the name stays in the
