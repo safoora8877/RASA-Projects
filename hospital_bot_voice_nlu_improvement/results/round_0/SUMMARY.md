@@ -193,7 +193,7 @@ and are used below.
 
 `doctor_name` (0.987) is close to perfect.
 
-## Predictions from README section 5 vs. the numbers
+## Predictions from README section 5 (now `docs/BASELINE.md`) vs. the numbers
 
 | README 5 prediction | Shown in round 0? | Evidence |
 |---|---|---|

@@ -22,7 +22,7 @@ in PowerShell.
 Open one PowerShell window per step and `cd` into this folder in each:
 
 ```powershell
-cd "E:\RASA internship\RASA-Projects\hospital_bot_voice_nlu_improvement"
+cd <path-to-the-repo>\hospital_bot_voice_nlu_improvement
 ```
 
 **0. Check both venvs (once).** No `activate`; each command names its venv's python.
@@ -113,7 +113,7 @@ rasa_env\Scripts\python.exe -m http.server 8080 --directory web
 
 **Alexa** needs no extra window: it uses ngrok (step 4) and Rasa (step 5) via
 `https://<your-ngrok-domain>/webhooks/alexa/webhook`. Alexa gets no feedback
-buttons (see README section 8).
+buttons (see the README, "Feedback collection in the bot").
 
 ## User simulation (SIMULATED users, separate ports)
 
