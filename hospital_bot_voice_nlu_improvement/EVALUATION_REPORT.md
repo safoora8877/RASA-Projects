@@ -1,5 +1,7 @@
 # Evaluation report: continuous NLU improvement of the hospital chatbot
 
+Safoora Ishtiaq — RASA internship, final task — December 2026
+
 This report describes how the language understanding (NLU) of the hospital
 chatbot was measured and improved in repeated rounds, what helped, what did not,
 and what is still open.
@@ -13,8 +15,27 @@ to 3 sentences is not meaningful.
 users*: invented personas played by a script. Nothing in this report is a user
 study.
 
+## Summary
+
+- **NLU, cross-validation macro F1: 0.648 → 0.770** from round 0 to round 3 (0.783 at
+  round 2; the round 3 intent scores are identical with the round 2 config, so the
+  small drop comes from the data, see section 6).
+- **Spoken input, readable transcripts: macro F1 0.731 → 0.956.**
+- **Whole bot with simulated users, goal reached:** typed **0.377 → 0.868**
+  (held-out conversations only: 0.727 → 0.818); spoken **0.071 → 0.500** (held-out
+  only: 0.077 → 0.308). The held-out numbers are the fairer ones (section 8).
+- **Key finding:** with this amount of data, better training data mattered far more
+  than pipeline tuning. No pipeline change improved intent recognition (section 6).
+- **Safety:** messages with a serious symptom from a fixed phrase list (chest pain,
+  shortness of breath, fainting, severe bleeding, stroke signs; English and Roman
+  Urdu) now always get the urgent reply, and it replaces the normal reply (KI-2,
+  KI-11; section 10).
+- **Main limitations:** all users are simulated, not real; and the speech model
+  Whisper `base.en` cannot transcribe spoken Roman Urdu (section 11).
+
 ## Contents
 
+- [Summary](#summary)
 1. [Objective](#1-objective)
 2. [Method](#2-method)
 3. [Data sources](#3-data-sources)
