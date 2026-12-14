@@ -191,6 +191,16 @@ slots:
     mappings:
       - type: custom  # set by action_check_symptoms
 
+  # True only in a turn whose message names a serious symptom
+  # (is_urgent_symptom). Set and cleared by action_validate_slot_mappings on
+  # every message. The "Urgent symptom ..." rules use it so the urgent reply
+  # REPLACES the normal reply for that message (KI-11).
+  urgent_symptom:
+    type: bool
+    influence_conversation: true
+    mappings:
+      - type: custom
+
   returning_patient:
     type: bool
     initial_value: false
@@ -461,6 +471,8 @@ actions:
   - action_check_symptoms
   - validate_appointment_form
   - validate_confirm_booking_form
+  - validate_check_appointment_form
+  - validate_feedback_form
   - action_fallback_reply
   - action_validate_slot_mappings
   - action_feedback_negative

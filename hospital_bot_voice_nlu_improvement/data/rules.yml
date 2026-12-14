@@ -229,3 +229,154 @@ rules:
       - slot_was_set:
           - requested_slot: null
       - action: utter_feedback_comment_thanks
+
+  # ── Urgent symptoms (KI-11) ──
+  # action_validate_slot_mappings sets urgent_symptom when a message names a
+  # serious symptom (is_urgent_symptom), whatever intent the model predicts.
+  # These rules then run ONLY action_check_symptoms, which sends the urgent
+  # reply: no doctor list, no "Take care", no form question next to it. They
+  # win over the one-intent rules above because they are longer (intent +
+  # slot). During a form, the form's validation action rejects the turn
+  # (ActionExecutionRejected), so the loop does not run and the form rules
+  # below apply: action_check_symptoms, then action_deactivate_loop stops
+  # the form.
+  - rule: Urgent symptom replaces the normal reply
+    # active_loop: null makes this rule longer than the one-intent rules
+    # that also have that condition (confirm, select_time, ...).
+    condition:
+      - active_loop: null
+    steps:
+      - or:
+          - intent: greet
+          - intent: goodbye
+          - intent: book_appointment
+          - intent: describe_symptoms
+          - intent: select_doctor
+          - intent: select_time
+          - intent: select_option
+          - intent: confirm
+          - intent: deny
+          - intent: ask_available_slots
+          - intent: thank_you
+          - intent: ask_bot_capabilities
+          - intent: bot_challenge
+          - intent: out_of_scope
+          - intent: cancel_appointment
+          - intent: check_appointment
+          - intent: find_doctor
+          - intent: nlu_fallback
+      - slot_was_set:
+          - urgent_symptom: true
+      - action: action_check_symptoms
+  - rule: Urgent symptom stops appointment_form
+    condition:
+      - active_loop: appointment_form
+    steps:
+      - or:
+          - intent: greet
+          - intent: goodbye
+          - intent: book_appointment
+          - intent: describe_symptoms
+          - intent: select_doctor
+          - intent: select_time
+          - intent: select_option
+          - intent: confirm
+          - intent: deny
+          - intent: ask_available_slots
+          - intent: thank_you
+          - intent: ask_bot_capabilities
+          - intent: bot_challenge
+          - intent: out_of_scope
+          - intent: cancel_appointment
+          - intent: check_appointment
+          - intent: find_doctor
+          - intent: nlu_fallback
+      - slot_was_set:
+          - urgent_symptom: true
+      - action: action_check_symptoms
+      - action: action_deactivate_loop
+      - active_loop: null
+  - rule: Urgent symptom stops confirm_booking_form
+    condition:
+      - active_loop: confirm_booking_form
+    steps:
+      - or:
+          - intent: greet
+          - intent: goodbye
+          - intent: book_appointment
+          - intent: describe_symptoms
+          - intent: select_doctor
+          - intent: select_time
+          - intent: select_option
+          - intent: confirm
+          - intent: deny
+          - intent: ask_available_slots
+          - intent: thank_you
+          - intent: ask_bot_capabilities
+          - intent: bot_challenge
+          - intent: out_of_scope
+          - intent: cancel_appointment
+          - intent: check_appointment
+          - intent: find_doctor
+          - intent: nlu_fallback
+      - slot_was_set:
+          - urgent_symptom: true
+      - action: action_check_symptoms
+      - action: action_deactivate_loop
+      - active_loop: null
+  - rule: Urgent symptom stops check_appointment_form
+    condition:
+      - active_loop: check_appointment_form
+    steps:
+      - or:
+          - intent: greet
+          - intent: goodbye
+          - intent: book_appointment
+          - intent: describe_symptoms
+          - intent: select_doctor
+          - intent: select_time
+          - intent: select_option
+          - intent: confirm
+          - intent: deny
+          - intent: ask_available_slots
+          - intent: thank_you
+          - intent: ask_bot_capabilities
+          - intent: bot_challenge
+          - intent: out_of_scope
+          - intent: cancel_appointment
+          - intent: check_appointment
+          - intent: find_doctor
+          - intent: nlu_fallback
+      - slot_was_set:
+          - urgent_symptom: true
+      - action: action_check_symptoms
+      - action: action_deactivate_loop
+      - active_loop: null
+  - rule: Urgent symptom stops feedback_form
+    condition:
+      - active_loop: feedback_form
+    steps:
+      - or:
+          - intent: greet
+          - intent: goodbye
+          - intent: book_appointment
+          - intent: describe_symptoms
+          - intent: select_doctor
+          - intent: select_time
+          - intent: select_option
+          - intent: confirm
+          - intent: deny
+          - intent: ask_available_slots
+          - intent: thank_you
+          - intent: ask_bot_capabilities
+          - intent: bot_challenge
+          - intent: out_of_scope
+          - intent: cancel_appointment
+          - intent: check_appointment
+          - intent: find_doctor
+          - intent: nlu_fallback
+      - slot_was_set:
+          - urgent_symptom: true
+      - action: action_check_symptoms
+      - action: action_deactivate_loop
+      - active_loop: null

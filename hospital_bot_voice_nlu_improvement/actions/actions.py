@@ -56,7 +56,7 @@ from dateutil import parser as dateutil_parser
 
 from rasa_sdk import Action, Tracker
 from rasa_sdk.executor import CollectingDispatcher
-from rasa_sdk.events import SlotSet, FollowupAction
+from rasa_sdk.events import ActionExecutionRejected, SlotSet, FollowupAction
 from rasa_sdk.forms import FormValidationAction, ValidationAction
 
 logger = logging.getLogger(__name__)
@@ -687,13 +687,26 @@ class ActionRecommendDoctor(Action):
 
         symptom = tracker.get_slot("symptom")
 
+        # Triage first: when it says "high" (the /triage API can call a
+        # symptom serious that is_urgent_symptom does not know), the urgent
+        # reply that action_check_symptoms sends next must be the only reply,
+        # without a doctor list or a question before it (KI-11). The
+        # severity is stored, so action_check_symptoms does not ask again.
+        triage_text = symptoms_text_for_triage(tracker)
+        severity_events = []
+        if triage_text.strip():
+            severity = triage_severity(triage_text)
+            severity_events = [SlotSet("symptom_severity", severity)]
+            if severity == "high":
+                return severity_events
+
         if not symptom:
             dispatcher.utter_message(
                 text="I'm sorry to hear you're not feeling well. Could you tell me "
                      "a bit more - for example, do you have a fever, chest pain, "
                      "a headache, or something else?"
             )
-            return []
+            return severity_events
 
         # Match symptom to specialty
         specialty = None
@@ -731,7 +744,7 @@ class ActionRecommendDoctor(Action):
                 buttons=option_buttons(available_doctors),
             )
 
-        return [
+        return severity_events + [
             SlotSet("recommended_specialty", specialty),
             SlotSet("doctor_options", available_doctors),
             SlotSet("awaiting_selection", "doctor"),
@@ -1006,31 +1019,30 @@ def _previous_slot_value(tracker: Tracker, slot_name: str) -> Any:
     return None
 
 
-def _urgent_reply_sent_this_turn(tracker: Tracker) -> bool:
-    for event in reversed(tracker.events):
-        if event.get("event") == "user":
-            return False
-        if event.get("event") == "bot" and (event.get("metadata") or {}).get("utter_action") == "utter_triage_urgent":
-            return True
-    return False
+def urgent_message(tracker: Tracker) -> bool:
+    """True if the latest user message names a serious symptom. Button
+    payloads ("/confirm", "/feedback_negative") never do."""
+    text = str((tracker.latest_message or {}).get("text") or "")
+    return not text.startswith("/") and is_urgent_symptom(text)
 
 
 class ValidateSlotMappings(ValidationAction):
     """Runs after slot extraction on every turn; only doctor_name is checked.
 
-    Also sends the urgent reply when a message names a serious symptom but
-    action_check_symptoms will not run for it (KI-2).
+    Also sets urgent_symptom for a message that names a serious symptom, and
+    clears it on the next message. It sends nothing itself: the "Urgent
+    symptom ..." rules then run action_check_symptoms INSTEAD of the normal
+    reply (KI-11; before that fix this action sent the urgent reply and the
+    normal reply still followed).
     """
 
     async def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: Dict) -> List[Dict[str, Any]]:
-        message = tracker.latest_message
-        intent = (message.get("intent") or {}).get("name")
-        triage_runs = intent == "describe_symptoms" and not (tracker.active_loop or {}).get("name")
-        # This action runs a second time in the turn that opens a form.
-        if (not triage_runs and is_urgent_symptom(message.get("text"))
-                and not _urgent_reply_sent_this_turn(tracker)):
-            dispatcher.utter_message(response="utter_triage_urgent")
-        return await super().run(dispatcher, tracker, domain)
+        events = await super().run(dispatcher, tracker, domain)
+        if urgent_message(tracker):
+            events.append(SlotSet("urgent_symptom", True))
+        elif tracker.get_slot("urgent_symptom") is not None:
+            events.append(SlotSet("urgent_symptom", None))
+        return events
 
     async def required_slots(self, domain_slots: List[Text], dispatcher: CollectingDispatcher,
                              tracker: Tracker, domain: Dict) -> List[Text]:
@@ -1746,39 +1758,25 @@ class ActionCheckSymptoms(Action):
             tracker: Tracker,
             domain: dict) -> List[Dict[str, Any]]:
 
-        symptoms_value = (
-            tracker.get_slot("symptoms")
-            or tracker.get_slot("symptom")
-            or tracker.latest_message.get("text", "")
-        )
-
-        if isinstance(symptoms_value, list):
-            symptoms_text = ", ".join(str(s) for s in symptoms_value)
+        urgent_turn = bool(tracker.get_slot("urgent_symptom"))
+        if urgent_turn:
+            # Run by an "Urgent symptom ..." rule in place of the normal reply.
+            severity = "high"
         else:
-            symptoms_text = str(symptoms_value or "")
+            # action_recommend_doctor runs first in the describe_symptoms rule
+            # and has already asked /triage in this turn.
+            severity = _slot_set_this_turn(tracker, "symptom_severity")
+        if severity is None:
+            symptoms_text = symptoms_text_for_triage(tracker)
+            if not symptoms_text.strip():
+                # Nothing to triage yet - action_recommend_doctor (which runs
+                # right before this in the same rule) already asked for details.
+                return []
+            severity = triage_severity(symptoms_text)
 
-        if not symptoms_text.strip():
-            # Nothing to triage yet - action_recommend_doctor (which runs
-            # right before this in the same rule) already asked for details.
-            return []
-
-        severity = None
-        if is_urgent_symptom(symptoms_text):
-            severity = "high"  # never left to the API (KI-2)
-        else:
-            result = api_post("/triage", {"symptoms": symptoms_text})
-            if result is not None and isinstance(result, dict):
-                candidate = str(result.get("severity", "")).lower()
-                if candidate in ("low", "medium", "high"):
-                    severity = candidate
-
-            if severity is None:
-                if result is None:
-                    logger.warning(
-                        "action_check_symptoms: /triage API unavailable, "
-                        "using local keyword heuristic"
-                    )
-                severity = self._local_triage(symptoms_text)
+        # During a form, the rule "Urgent symptom stops <form>" runs
+        # action_deactivate_loop right after this action.
+        events = [SlotSet("symptom_severity", severity)]
 
         if severity == "high":
             dispatcher.utter_message(response="utter_triage_urgent")
@@ -1793,16 +1791,60 @@ class ActionCheckSymptoms(Action):
         else:
             dispatcher.utter_message(response="utter_triage_homecare")
 
-        return [SlotSet("symptom_severity", severity)]
+        return events
 
     @staticmethod
     def _local_triage(symptoms_text: str) -> str:
-        text = symptoms_text.lower()
-        if is_urgent_symptom(text):
-            return "high"
-        if any(keyword in text for keyword in SCHEDULE_SYMPTOM_KEYWORDS):
-            return "medium"
-        return "low"
+        return local_triage(symptoms_text)
+
+
+def local_triage(symptoms_text: str) -> str:
+    """Keyword triage used when the /triage API is unreachable."""
+    text = symptoms_text.lower()
+    if is_urgent_symptom(text):
+        return "high"
+    if any(keyword in text for keyword in SCHEDULE_SYMPTOM_KEYWORDS):
+        return "medium"
+    return "low"
+
+
+def symptoms_text_for_triage(tracker: Tracker) -> str:
+    """The text triage looks at: the symptoms slot (the whole describe_symptoms
+    message), else the symptom entity, else the latest message."""
+    value = (
+        tracker.get_slot("symptoms")
+        or tracker.get_slot("symptom")
+        or tracker.latest_message.get("text", "")
+    )
+    if isinstance(value, list):
+        return ", ".join(str(s) for s in value)
+    return str(value or "")
+
+
+def triage_severity(symptoms_text: str) -> str:
+    """"low", "medium" or "high". Serious symptoms are always "high" and never
+    left to the API (KI-2); otherwise POST /triage, or the local keywords
+    when the API is down or answers something unusable."""
+    if is_urgent_symptom(symptoms_text):
+        return "high"
+    result = api_post("/triage", {"symptoms": symptoms_text})
+    if isinstance(result, dict):
+        candidate = str(result.get("severity", "")).lower()
+        if candidate in ("low", "medium", "high"):
+            return candidate
+    if result is None:
+        logger.warning("/triage API unavailable, using local keyword heuristic")
+    return local_triage(symptoms_text)
+
+
+def _slot_set_this_turn(tracker: Tracker, slot_name: str) -> Any:
+    """Value an action gave the slot since the latest user message, or None."""
+    for event in reversed(tracker.events or []):
+        if event.get("event") == "user":
+            return None
+        if event.get("event") == "slot" and event.get("name") == slot_name:
+            return event.get("value")
+    return None
 
 
 # Words that make up a yes/no/confirm answer. A reply made only of these is
@@ -1847,7 +1889,43 @@ def validate_name_answer(slot_value: Any, dispatcher: CollectingDispatcher,
     }
 
 
-class ValidateConfirmBookingForm(FormValidationAction):
+class UrgentFormMixin:
+    """Mixed into the four form validation actions (not an Action itself, so
+    the action server does not register it).
+
+    In a turn with a serious symptom (urgent_symptom, set by
+    action_validate_slot_mappings) the form must not take the message as
+    its answer and must not ask its question again: the urgent reply alone
+    is sent (KI-11). The form is rejected (ActionExecutionRejected), so the
+    "Urgent symptom stops <form>" rule runs action_check_symptoms, which
+    sends the urgent reply and stops the form. Slots this message filled are
+    put back to their earlier values ("I have chest pain" is not a name).
+    """
+
+    async def run(self, dispatcher: CollectingDispatcher, tracker: Tracker,
+                  domain: Dict) -> List[Dict[str, Any]]:
+        if not tracker.get_slot("urgent_symptom"):
+            return await super().run(dispatcher, tracker, domain)
+        events = [ActionExecutionRejected(self.form_name())]
+        form = (domain.get("forms") or {}).get(self.form_name()) or {}
+        for slot in form.get("required_slots") or []:
+            previous = _previous_slot_value(tracker, slot)
+            if tracker.get_slot(slot) != previous:
+                events.append(SlotSet(slot, previous))
+        return events
+
+
+class ValidateCheckAppointmentForm(UrgentFormMixin, FormValidationAction):
+    def name(self) -> Text:
+        return "validate_check_appointment_form"
+
+
+class ValidateFeedbackForm(UrgentFormMixin, FormValidationAction):
+    def name(self) -> Text:
+        return "validate_feedback_form"
+
+
+class ValidateConfirmBookingForm(UrgentFormMixin, FormValidationAction):
     """confirm_booking_form (symptom-first flow) asks only for the name."""
 
     def name(self) -> Text:
@@ -1862,7 +1940,7 @@ class ValidateConfirmBookingForm(FormValidationAction):
         return validate_name_answer(slot_value, dispatcher, tracker)
 
 
-class ValidateAppointmentForm(FormValidationAction):
+class ValidateAppointmentForm(UrgentFormMixin, FormValidationAction):
 
     def name(self) -> Text:
         return "validate_appointment_form"

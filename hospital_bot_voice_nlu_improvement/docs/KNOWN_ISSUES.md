@@ -1,9 +1,9 @@
 # Known bot issues
 
 Found while building and running the **simulated-user** test
-(`scripts/simulate_users.py`, `sim/`). **KI-2 is fixed**; the others are **not
-fixed on purpose**: round 0 records the bot as it is, so later rounds can show
-the effect of each fix. KI-1 to KI-7 have a detector in `scripts/simulate_users.py`
+(`scripts/simulate_users.py`, `sim/`). Round 0 recorded the bot unfixed on
+purpose, so later rounds could show the effect of each fix. The **Status**
+column says which issues are fixed now and by what. KI-1 to KI-7 have a detector in `scripts/simulate_users.py`
 (`detect_issues`), so each simulation run counts them again; the counts are in
 that run's `stats.json` (`known_issues`) and `SUMMARY.md`, the individual
 cases in `known_issues.json`. KI-8 to KI-10 were found while reviewing the
@@ -14,19 +14,19 @@ Counts below: `results/simulation/round_0_model/` (model
 `20261203-164258-atomic-bandwidth`, 81 simulated scenarios, 28 of them
 spoken). Simulated users only; no real users took part.
 
-| ID | Issue | Category | Severity | Times seen in round_0_model (text / voice) | Scenarios |
-|---|---|---|---|---:|---:|
-| KI-1 | Booking confirmed with a doctor who does not exist | action logic (triggered by speech recognition) | **high** | 0 (0 / 0) | 0 |
-| KI-2 | **Fixed:** urgent symptom answered with "Your symptoms sound mild" | NLU (symptom entity) + action logic (triage) | **high** | 2 (2 / 0) | 1 |
-| KI-3 | Yes-answer to "Shall I confirm?" not understood as confirm | NLU | medium | 2 (2 / 0) | 1 |
-| KI-4 | Symptom sent to the wrong specialty | NLU (symptom entity) + action logic (symptom map) | medium | 9 (8 / 1) | 7 |
-| KI-5 | Spoken name transcribed wrongly | speech recognition | medium | 10 (0 / 10) | 10 |
-| KI-6 | Whole sentence stored as the patient name | action logic (form slot filling) | medium | 1 (1 / 0) | 1 |
-| KI-7 | Choice by position ("the frist one", "the earliest one") not understood | action logic (option parsing) | low | 2 (1 / 1) | 2 |
-| KI-8 | Spoken Roman Urdu is not transcribed | speech recognition | medium | at least 24 (0 / 24) | 8 |
-| KI-9 | Misheard name matches a different real doctor (Zara -> Sara) | speech recognition + action logic | **high** | 6 (0 / 6) | 2 |
-| KI-10 | Spoken dates and times not normalised in forms | action logic (form validation) | medium | 6 (0 / 6) | 2 |
-| KI-11 | Urgent reply appears next to the normal reply instead of replacing it | action logic (triage) | **high** | not counted | – |
+| ID | Issue | Category | Severity | Times seen in round_0_model (text / voice) | Scenarios | Status |
+|---|---|---|---|---:|---:|---|
+| KI-1 | Booking confirmed with a doctor who does not exist | action logic (triggered by speech recognition) | **high** | 0 (0 / 0) | 0 | open |
+| KI-2 | Urgent symptom answered with "Your symptoms sound mild" | NLU (symptom entity) + action logic (triage) | **high** | 2 (2 / 0) | 1 | **fixed** (bot fix) |
+| KI-3 | Yes-answer to "Shall I confirm?" not understood as confirm | NLU | medium | 2 (2 / 0) | 1 | open |
+| KI-4 | Symptom sent to the wrong specialty | NLU (symptom entity) + action logic (symptom map) | medium | 9 (8 / 1) | 7 | open |
+| KI-5 | Spoken name transcribed wrongly | speech recognition | medium | 10 (0 / 10) | 10 | open |
+| KI-6 | Whole sentence stored as the patient name | action logic (form slot filling) | medium | 1 (1 / 0) | 1 | open |
+| KI-7 | Choice by position ("the frist one", "the earliest one") not understood | action logic (option parsing) | low | 2 (1 / 1) | 2 | open |
+| KI-8 | Spoken Roman Urdu is not transcribed | speech recognition | medium | at least 24 (0 / 24) | 8 | open |
+| KI-9 | Misheard name matches a different real doctor (Zara -> Sara) | speech recognition + action logic | **high** | 6 (0 / 6) | 2 | open |
+| KI-10 | Spoken dates and times not normalised in forms | action logic (form validation) | medium | 6 (0 / 6) | 2 | open |
+| KI-11 | Urgent reply appears next to the normal reply instead of replacing it | action logic (triage) | **high** | not counted | – | **fixed** (bot fix) |
 
 Spoken results vary between runs (speech synthesis and recognition differ
 slightly each time), so the voice counts can change on a rerun of the same
@@ -64,9 +64,9 @@ pain, shortness of breath, fainting, severe bleeding and stroke signs, in
 English or Roman Urdu, now always get the urgent reply (emergency room or
 1122). `is_urgent_symptom` in `actions/actions.py` checks the whole message
 before the `/triage` API is asked, so the API can no longer call them mild.
-`ValidateSlotMappings` sends the same reply when the model misreads the message
-as something else (for example "falij ka attack" as `goodbye`) or a form is open.
-Tests: `tests/test_triage.py`. Still open: KI-11.
+The same reply is sent when the model misreads the message as something else
+(for example "falij ka attack" as `goodbye`) or a form is open; since the KI-11
+fix it is the only reply in that turn. Tests: `tests/test_triage.py`.
 
 Limits of the fix:
 
@@ -200,7 +200,38 @@ right".
 
 **Category.** Action logic (form validation).
 
-## KI-11 Urgent reply does not replace the normal reply (high)
+## KI-11 Urgent reply does not replace the normal reply (high, fixed)
+
+**Fixed** in the commit "Fix KI-11: the urgent reply replaces the normal
+reply". A message that names a serious symptom now gets the urgent reply and
+nothing else, whatever intent the model predicts and whether or not a form is
+open:
+
+- `action_validate_slot_mappings` sets the new slot `urgent_symptom` for such a
+  message (`is_urgent_symptom`) and clears it on the next message. It no longer
+  sends the reply itself.
+- New rules "Urgent symptom replaces the normal reply" (no form) and "Urgent
+  symptom stops <form>" (one per form) run only `action_check_symptoms`, which
+  sends `utter_triage_urgent`. They win over the one-intent rules because
+  they are more specific.
+- During a form, the form's validation action rejects the turn
+  (`ActionExecutionRejected`), so the form neither stores the message as its
+  answer nor asks its question again; the rule then stops the form
+  (`action_deactivate_loop`) and puts back any slot the message filled.
+- When the `/triage` API calls a symptom serious that the phrase list does
+  not know, `action_recommend_doctor` now triages first and sends no doctor
+  list, so the urgent reply is again the only reply.
+
+Only the dialogue part of the model was retrained (domain + rules); the NLU
+components were reused unchanged from round 3 (same training data and
+`config.yml`; all 150 sentences of `eval/` get identical predictions).
+Tests: `tests/test_triage.py`, two stories in `tests/test_stories.yml`.
+
+Limit: the user can no longer book from the same message ("I have chest pain,
+book me a cardiologist" gets only the urgent reply). They can still book in a
+following message.
+
+The rest of this section describes the bot before the fix.
 
 **What happens.** When the urgent triage reply is sent, the normal reply for
 that message still appears next to it. The urgent reply should be the only one.

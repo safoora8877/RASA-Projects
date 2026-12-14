@@ -179,3 +179,36 @@ stories:
           bye
         intent: goodbye
       - action: utter_goodbye
+
+  # KI-11: a serious symptom gets ONLY the urgent reply, whatever intent the
+  # model predicts, and stops a form that was waiting for an answer.
+  - story: urgent symptom replaces the normal reply (KI-11)
+    steps:
+      - user: |
+          saans nahi aa rahi
+        intent: bot_challenge
+      - slot_was_set:
+          - urgent_symptom: true
+      - action: action_check_symptoms
+      - user: |
+          I have [chest pain](symptom)
+        intent: describe_symptoms
+      - slot_was_set:
+          - urgent_symptom: true
+      - action: action_check_symptoms
+
+  - story: urgent symptom during a form stops the form (KI-11)
+    steps:
+      - user: |
+          I want to book an appointment with [Dr. Ahmed](doctor_name)
+        intent: book_appointment
+      - action: appointment_form
+      - active_loop: appointment_form
+      - user: |
+          I have [chest pain](symptom)
+        intent: describe_symptoms
+      - slot_was_set:
+          - urgent_symptom: true
+      - action: action_check_symptoms
+      - action: action_deactivate_loop
+      - active_loop: null

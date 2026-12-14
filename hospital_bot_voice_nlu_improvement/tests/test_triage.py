@@ -62,30 +62,142 @@ def test_serious_symptoms_are_always_urgent(monkeypatch, text, api_reply):
     assert run_triage(monkeypatch, text, api_reply) == (["utter_triage_urgent"], "high")
 
 
-def replies_before_the_policies(text, intent, form=None):
-    """What ValidateSlotMappings (runs on every message) sends."""
-    tracker = Tracker("u1", {}, {"text": text, "intent": {"name": intent}}, [], False, None,
+def run_slot_validation(text, intent, form=None, slots=None):
+    """What ValidateSlotMappings (runs on every message) sends and sets."""
+    tracker = Tracker("u1", dict(slots or {}), {"text": text, "intent": {"name": intent}}, [], False, None,
                       {"name": form} if form else {}, "")
     dispatcher = CollectingDispatcher()
     domain = {"slots": {}, "forms": {}, "entities": [], "intents": []}
-    asyncio.run(ValidateSlotMappings().run(dispatcher, tracker, domain))
-    return [m["response"] for m in dispatcher.messages]
+    events = asyncio.run(ValidateSlotMappings().run(dispatcher, tracker, domain))
+    return [m.get("response") or m.get("text") for m in dispatcher.messages], events
 
 
-# The model may not see a symptom in the message at all.
+# The model may not see a symptom in the message at all; the slot is set
+# whatever the intent, and nothing is sent yet (KI-11: the "Urgent symptom"
+# rules then run action_check_symptoms instead of the normal reply).
 @pytest.mark.parametrize("text, intent, form", [
     ("saans lene mein mushkil", "nlu_fallback", None),
     ("saans nahi aa rahi", "bot_challenge", None),
     ("falij ka attack", "goodbye", None),
+    ("I have chest pain", "describe_symptoms", None),
     ("I have chest pain", "describe_symptoms", "appointment_form"),
 ])
-def test_urgent_when_triage_does_not_run(text, intent, form):
-    assert replies_before_the_policies(text, intent, form) == ["utter_triage_urgent"]
+def test_serious_symptom_sets_urgent_slot_and_sends_nothing(text, intent, form):
+    replies, events = run_slot_validation(text, intent, form)
+    assert replies == []
+    assert {"event": "slot", "timestamp": None, "name": "urgent_symptom", "value": True} in events
 
 
-def test_urgent_reply_is_not_sent_twice_or_without_reason():
-    assert replies_before_the_policies("I have chest pain", "describe_symptoms") == []
-    assert replies_before_the_policies("bye", "goodbye") == []
+def test_urgent_slot_is_cleared_on_the_next_message():
+    _, events = run_slot_validation("bye", "goodbye", slots={"urgent_symptom": True})
+    assert [e["value"] for e in events if e.get("name") == "urgent_symptom"] == [None]
+    _, events = run_slot_validation("bye", "goodbye")
+    assert not [e for e in events if e.get("name") == "urgent_symptom"]
+
+
+def test_button_payload_is_never_urgent():
+    _, events = run_slot_validation('/find_doctor{"specialty":"chest pain"}', "find_doctor")
+    assert not [e for e in events if e.get("name") == "urgent_symptom"]
+
+
+def check_symptoms(text, slots, form=None, events=None):
+    tracker = Tracker("u1", dict(slots), {"text": text}, list(events or []), False, None,
+                      {"name": form} if form else {}, "")
+    dispatcher = CollectingDispatcher()
+    out = ActionCheckSymptoms().run(dispatcher, tracker, {})
+    return [m.get("response") or m.get("text") for m in dispatcher.messages], out
+
+
+def test_urgent_rule_sends_only_the_urgent_reply(monkeypatch):
+    monkeypatch.setattr(actions, "api_post", lambda *a, **k: {"severity": "low"})
+    # "falij ka attack" read as goodbye: symptoms slot holds an older, mild text.
+    replies, events = check_symptoms("falij ka attack", {"urgent_symptom": True, "symptoms": "runny nose"})
+    assert replies == ["utter_triage_urgent"]
+    assert events == [actions.SlotSet("symptom_severity", "high")]
+
+
+def test_urgent_rule_during_a_form_sends_only_the_urgent_reply():
+    # The rule stops the form with action_deactivate_loop afterwards.
+    replies, events = check_symptoms("I have chest pain", {"urgent_symptom": True}, form="appointment_form")
+    assert replies == ["utter_triage_urgent"]
+    assert events == [actions.SlotSet("symptom_severity", "high")]
+
+
+def test_check_symptoms_reuses_severity_from_recommend_doctor(monkeypatch):
+    calls = []
+    monkeypatch.setattr(actions, "api_post", lambda *a, **k: calls.append(a) or {"severity": "low"})
+    turn = [{"event": "user", "text": "I have a cold"},
+            {"event": "slot", "name": "symptom_severity", "value": "medium"}]
+    replies, events = check_symptoms("I have a cold", {"symptoms": "I have a cold"}, events=turn)
+    assert calls == [] and events == [actions.SlotSet("symptom_severity", "medium")]
+
+
+def recommend(text, symptom, api_reply, monkeypatch):
+    monkeypatch.setattr(actions, "api_post", lambda *a, **k: api_reply)
+    tracker = Tracker("u1", {"symptoms": text, "symptom": symptom}, {"text": text}, [], False, None, {}, "")
+    dispatcher = CollectingDispatcher()
+    events = actions.ActionRecommendDoctor().run(dispatcher, tracker, {})
+    return dispatcher.messages, events
+
+
+def test_no_doctor_list_when_triage_says_high(monkeypatch):
+    # Not in the urgent phrase list, but the /triage API calls it serious.
+    messages, events = recommend("my headache is the worst of my life", "headache", {"severity": "high"}, monkeypatch)
+    assert messages == []
+    assert events == [actions.SlotSet("symptom_severity", "high")]
+
+
+def test_doctor_list_still_shown_for_other_symptoms(monkeypatch):
+    messages, events = recommend("I have a fever", "fever", {"severity": "medium"}, monkeypatch)
+    assert "General Physician" in messages[0]["text"]
+    assert actions.SlotSet("symptom_severity", "medium") in events
+
+
+@pytest.mark.parametrize("validator, form, slot", [
+    (actions.ValidateAppointmentForm, "appointment_form", "appointment_date"),
+    (actions.ValidateConfirmBookingForm, "confirm_booking_form", "patient_name"),
+    (actions.ValidateCheckAppointmentForm, "check_appointment_form", "patient_name"),
+    (actions.ValidateFeedbackForm, "feedback_form", "feedback_comment"),
+])
+def test_form_rejects_an_urgent_turn_and_keeps_its_slots(validator, form, slot):
+    text = "I have chest pain"
+    events = [{"event": "slot", "name": slot, "value": None},
+              {"event": "user", "text": text},
+              {"event": "slot", "name": slot, "value": text}]
+    tracker = Tracker("u1", {slot: text, "urgent_symptom": True, "requested_slot": slot}, {"text": text},
+                      events, False, None, {"name": form}, "")
+    domain = {"forms": {form: {"required_slots": [slot]}}, "slots": {}}
+    dispatcher = CollectingDispatcher()
+    out = asyncio.run(validator().run(dispatcher, tracker, domain))
+    assert dispatcher.messages == []
+    assert out[0]["event"] == "action_execution_rejected" and out[0]["name"] == form
+    assert actions.SlotSet(slot, None) in out
+
+
+def test_form_works_as_before_without_urgent_symptom():
+    tracker = Tracker("u1", {"patient_name": "Ayesha Khan", "requested_slot": "patient_name"},
+                      {"text": "Ayesha Khan"}, [], False, None, {"name": "confirm_booking_form"}, "")
+    domain = {"forms": {"confirm_booking_form": {"required_slots": ["patient_name"]}},
+              "slots": {"patient_name": {"type": "text", "mappings": [{"type": "from_text"}]}}}
+    out = asyncio.run(actions.ValidateConfirmBookingForm().run(CollectingDispatcher(), tracker, domain))
+    assert not [e for e in out if e["event"] == "action_execution_rejected"]
+
+
+def test_rules_cover_every_intent_and_form():
+    """Each "Urgent symptom" rule lists every intent a typed or spoken message
+    can get (button-only intents excluded), and each form has its own rule."""
+    with open(os.path.join(ROOT, "domain.yml"), encoding="utf-8") as f:
+        domain = yaml.safe_load(f)
+    with open(os.path.join(ROOT, "data", "rules.yml"), encoding="utf-8") as f:
+        rules = [r for r in yaml.safe_load(f)["rules"] if r["rule"].startswith("Urgent symptom")]
+    spoken = set(domain["intents"]) - {"start", "feedback_positive", "feedback_negative"} | {"nlu_fallback"}
+    forms = {r["condition"][0]["active_loop"] for r in rules}
+    assert forms == {None} | set(domain["forms"])
+    for rule in rules:
+        assert {step["intent"] for step in rule["steps"][0]["or"]} == spoken, rule["rule"]
+        actions_run = [step["action"] for step in rule["steps"] if "action" in step]
+        stop = ["action_deactivate_loop"] if rule["condition"][0]["active_loop"] else []
+        assert actions_run == ["action_check_symptoms"] + stop, rule["rule"]
 
 
 @pytest.mark.parametrize("text", NOT_URGENT)
