@@ -27,6 +27,7 @@ spoken). Simulated users only; no real users took part.
 | KI-9 | Misheard name matches a different real doctor (Zara -> Sara) | speech recognition + action logic | **high** | 6 (0 / 6) | 2 | **fixed** (bot fix) |
 | KI-10 | Spoken dates and times not normalised in forms | action logic (form validation) | medium | 6 (0 / 6) | 2 | **fixed** (bot fix) |
 | KI-11 | Urgent reply appears next to the normal reply instead of replacing it | action logic (triage) | **high** | not counted | – | **fixed** (bot fix) |
+| KI-12 | Booking request with a doctor and a time ignores the doctor | action logic (rules) | medium | not counted (found in the final run) | – | open |
 
 Spoken results vary between runs (speech synthesis and recognition differ
 slightly each time), so the voice counts can change on a rerun of the same
@@ -362,3 +363,21 @@ advice or makes it look less serious.
 **Category.** Action logic. `action_recommend_doctor` runs before
 `action_check_symptoms` in the same rule, and `ValidateSlotMappings` can add a
 message but does not stop the reply that the policies choose.
+
+## KI-12 Booking request with a doctor and a time ignores the doctor (medium, open)
+
+**What happens.** A booking request that names a doctor and also has a time
+entity does not start the booking-with-doctor path: the bot asks for symptoms
+instead and the named doctor is forgotten.
+
+**Example.** `nadia_formal_3` in `results/simulation/final_model/`: "Good afternoon,
+kindly book me in with Dr. Sara." -> `book_appointment` with `doctor_name` "Dr. Sara"
+and `appointment_time` "afternoon" (from the greeting) -> "Sure, I can help with
+that. What symptoms are you experiencing?". Because of this, the KI-9 question
+(Sara or Zara?) never came.
+
+**Category.** Action logic (the rule that starts `appointment_form` for a
+`book_appointment` with a doctor does not match when another entity is present)
+and NLU ("afternoon" in a greeting tagged as a time).
+
+Found in the final simulation run; not fixed in this task.
