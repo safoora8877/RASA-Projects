@@ -49,6 +49,7 @@ import logging
 import os
 import re
 from datetime import date, datetime, time, timedelta
+from difflib import SequenceMatcher
 from typing import Any, Dict, List, Optional, Text
 
 import requests
@@ -686,7 +687,7 @@ def doctor_name_in_text(value: Any, text: Any) -> Any:
     message text instead; otherwise return the value unchanged."""
     if _doctor_key(value) not in ("", "dr", "doctor"):
         return value
-    match = re.search(r"\b(?:dr|doctor)\b\.?\s+([A-Za-z]+)", str(text or ""), re.I)
+    match = re.search(r"\b(?:dr|doctor)\b[.,]?\s+([A-Za-z]+)", str(text or ""), re.I)
     return f"Dr. {match.group(1).capitalize()}" if match else value
 
 
@@ -705,6 +706,11 @@ def unknown_doctor_reply(dispatcher: CollectingDispatcher, tracker: Tracker, raw
     lines = (f"The {specialty} doctors are: {', '.join(shown)}." if specialty in DOCTORS
              else "Our doctors are:\n" + format_doctor_directory(indent="" if is_telegram(tracker) else "  "))
     text = f"I don't have a doctor named \"{name}\". {lines}"
+    # Voice: a misheard name ("Karen") often sounds like one of ours (KI-9).
+    alikes = sound_alike_doctors(name) if voice_conversation(tracker) else []
+    if alikes:
+        text += " Did you mean " + " or ".join(f"{d} ({doctor_specialty(d)})" for d in alikes) + "?"
+        shown = alikes + [d for d in shown if d not in alikes]
     if ask:
         text += "\nWhich doctor would you prefer? Tap one below or type a name."
     dispatcher.utter_message(text=text, buttons=option_buttons(shown),
@@ -713,6 +719,112 @@ def unknown_doctor_reply(dispatcher: CollectingDispatcher, tracker: Tracker, raw
     if ask:
         events += [SlotSet("doctor_options", shown), SlotSet("awaiting_selection", "doctor")]
     return events
+
+
+# ── Spoken doctor names (KI-9) ───────────────────────────────────────────
+# Speech recognition turns "Dr. Zara" into "Dr. Sara" (also a real doctor)
+# and "Dr. Kamran" into "Dr. Karen". In voice conversations the bot therefore
+# asks which doctor was meant when a heard name sounds like more than one of
+# ours, and reads the doctor back before any booking.
+SOUND_ALIKE_MIN = 0.7
+
+
+def _sound_key(word: str) -> str:
+    """Rough sound of a name: z=s, c=k, y=i, double letters and a final h
+    ignored ("Zarah" and "Sara" -> "sara")."""
+    word = word.replace("z", "s").replace("c", "k").replace("y", "i")
+    word = re.sub(r"(.)\1+", r"\1", word)
+    return re.sub(r"h\b", "", word)
+
+
+def sound_alike_doctors(raw_name: Any) -> List[str]:
+    """Doctors whose name sounds like (or is) the heard name, in directory
+    order. "Sara" -> [Dr. Sara, Dr. Zara]; "Karen" -> [Dr. Kamran];
+    "Nida" -> [Dr. Nida]."""
+    words = _doctor_key(raw_name).split()
+    found = []
+    for doctor in all_doctors():
+        key = _doctor_key(doctor)
+        # Close spelling, or the same rough sound ("Zara" = "Sara").
+        if any(SequenceMatcher(None, w, key).ratio() >= SOUND_ALIKE_MIN or _sound_key(w) == _sound_key(key)
+               for w in words):
+            found.append(doctor)
+    return found
+
+
+def _event_input_mode(event: Dict[str, Any]) -> Optional[str]:
+    for meta in (event.get("metadata"), (event.get("parse_data") or {}).get("metadata")):
+        if isinstance(meta, dict) and meta.get("input_mode"):
+            return meta["input_mode"]
+    return None
+
+
+def voice_conversation(tracker: Tracker) -> bool:
+    """True if any user message of this conversation was spoken."""
+    if is_voice(tracker):
+        return True
+    return any(e.get("event") == "user" and _event_input_mode(e) == "voice" for e in tracker.events or [])
+
+
+def heard_doctor(tracker: Tracker) -> Optional[str]:
+    """The doctor name in the latest message: the last doctor_name entity
+    (a bare "Dr" completed from the text), else "Dr./Doctor <name>"."""
+    message = tracker.latest_message or {}
+    text = str(message.get("text") or "")
+    if text.startswith("/"):
+        return None
+    values = [e.get("value") for e in message.get("entities") or [] if e.get("entity") == "doctor_name"]
+    value = doctor_name_in_text(values[-1] if values else None, text)
+    return value if _doctor_key(value) not in ("", "dr", "doctor") else None
+
+
+def ask_which_doctor(dispatcher: CollectingDispatcher, tracker: Tracker, heard: Any,
+                     candidates: List[str], ask: bool = True) -> list:
+    """Asks which of the sound-alike doctors was meant, with one button each.
+    A number answers it too (doctor_options + awaiting_selection), because
+    saying the name again is likely to be misheard again."""
+    heard_text = re.sub(r"^(?:dr\.?|doctor)\s+", "", str(heard or "").strip(), flags=re.I).strip(" .,!?")
+    names = " or ".join(f"{d} ({doctor_specialty(d)})" for d in candidates)
+    numbers = ", ".join(f"{i + 1} for {d}" for i, d in enumerate(candidates))
+    text = (f"I heard \"{heard_text}\". " if heard_text else "") + f"Did you mean {names}?"
+    text += ("\nWhich doctor would you prefer? Tap one below, or say the number: " if ask
+             else "\nTap one below, or say the number: ") + numbers + "."
+    dispatcher.utter_message(text=text, buttons=option_buttons(candidates),
+                             **({"button_type": "vertical"} if is_telegram(tracker) else {}))
+    return [SlotSet("doctor_name", None), SlotSet("doctor_options", candidates),
+            SlotSet("awaiting_selection", "doctor")]
+
+
+READBACK_QUESTION = "Shall I go ahead and confirm this appointment with {doctor}?"
+
+
+def doctor_read_back_confirmed(tracker: Tracker, doctor: str) -> bool:
+    """True if the bot asked READBACK_QUESTION for this doctor and the next
+    user message was a yes (confirm), and the doctor has not changed since."""
+    asked = confirmed = False
+    question = READBACK_QUESTION.format(doctor=doctor)
+    for event in tracker.events or []:
+        kind = event.get("event")
+        if kind == "bot" and question in str(event.get("text") or ""):
+            asked, confirmed = True, False
+        elif kind == "user" and asked:
+            confirmed = ((event.get("parse_data") or {}).get("intent") or {}).get("name") == "confirm"
+            asked = False
+        elif kind == "slot" and event.get("name") == "doctor_name" and find_doctor(event.get("value")) != doctor:
+            asked = confirmed = False
+    return confirmed
+
+
+def read_back_booking(dispatcher: CollectingDispatcher, tracker: Tracker, doctor: str,
+                      when: str, patient_name: Optional[str] = None) -> None:
+    """Voice only: names the doctor (with specialty) before booking and asks
+    for a yes. The next "yes" runs action_confirm_booking, which books."""
+    who = f" for {patient_name}" if patient_name else ""
+    dispatcher.utter_message(
+        text=f"Just to check: your appointment would be with {doctor} ({doctor_specialty(doctor)}) "
+             f"on {when}{who}.\n" + READBACK_QUESTION.format(doctor=doctor),
+        buttons=YES_NO_BUTTONS,
+    )
 
 
 def resolve_from_list(raw_text: str, options: List[str]) -> Optional[str]:
@@ -833,6 +945,12 @@ class ActionShowSlots(Action):
 
         if not user_text.startswith("/"):
             doctor_name = doctor_name_in_text(doctor_name, user_text)
+        if doctor_name and is_voice(tracker) and not user_text.startswith("/"):
+            # A spoken name that sounds like two of our doctors (Sara/Zara)
+            # is never guessed (KI-9).
+            alikes = sound_alike_doctors(doctor_name)
+            if len(alikes) > 1:
+                return ask_which_doctor(dispatcher, tracker, doctor_name, alikes)
         if not doctor_name:
             dispatcher.utter_message(
                 text="I couldn't quite catch which doctor you meant. Could you say the "
@@ -934,7 +1052,16 @@ class ActionHandleSelection(Action):
             # typing the option's text directly ("friday, 9:00 am") was
             # rejected with "please pick a number" even though the bot's
             # own prompt invited exactly that.
-            selected, ambiguous = choose_option(user_text, options)
+            heard = heard_doctor(tracker) if is_voice(tracker) else None
+            if heard:
+                # A spoken doctor name (KI-9): ask when it sounds like two of
+                # ours, take the one it sounds like otherwise ("Nada" -> Nida).
+                alikes = sound_alike_doctors(heard)
+                if len(alikes) > 1:
+                    return ask_which_doctor(dispatcher, tracker, heard, alikes)
+                selected, ambiguous = (alikes[0], []) if alikes else choose_option(user_text, options)
+            else:
+                selected, ambiguous = choose_option(user_text, options)
             if ambiguous:
                 dispatcher.utter_message(text=_which_one_text(ambiguous, options))
                 return []
@@ -1000,15 +1127,21 @@ class ActionHandleSelection(Action):
             date_value = resolved.strftime("%d/%m/%Y") if resolved else day_part
             shown = f"{describe_date(resolved)} at {time_part}" if resolved else chosen_slot
 
+            doctor = find_doctor(tracker.get_slot("doctor_name"))
+            if doctor and voice_conversation(tracker):
+                # Voice: read the doctor back before the yes that books (KI-9).
+                shown = f"{shown} with {doctor} ({doctor_specialty(doctor)})"
+                question = READBACK_QUESTION.format(doctor=doctor)
+            else:
+                question = "Shall I go ahead and confirm this appointment?"
             if is_telegram(tracker):
                 dispatcher.utter_message(
-                    text=f"Perfect - {shown} it is!\n"
-                         f"Shall I go ahead and confirm this appointment?",
+                    text=f"Perfect - {shown} it is!\n{question}",
                     buttons=YES_NO_BUTTONS,
                 )
             else:
                 dispatcher.utter_message(text=f"Perfect - {shown} it is!")
-                dispatcher.utter_message(text="Shall I go ahead and confirm this appointment?")
+                dispatcher.utter_message(text=question)
 
             return [
                 SlotSet("appointment_date", date_value),
@@ -1316,6 +1449,17 @@ class ActionConfirmBooking(Action):
         if resolved_date is not None:
             appointment_date = resolved_date.strftime("%d/%m/%Y")
         shown_date = describe_date(resolved_date) if resolved_date else appointment_date
+
+        # Voice: never book a doctor that was not read back and confirmed
+        # (KI-9). A doctor that sounds like another one of ours is asked
+        # about first (the time was picked for the name as heard).
+        if voice_conversation(tracker) and not doctor_read_back_confirmed(tracker, doctor):
+            alikes = sound_alike_doctors(doctor)
+            if len(alikes) > 1:
+                return ask_which_doctor(dispatcher, tracker, None, alikes) + [
+                    SlotSet("appointment_date", None), SlotSet("appointment_time", None)]
+            read_back_booking(dispatcher, tracker, doctor, f"{shown_date} at {appointment_time}")
+            return [SlotSet("doctor_name", doctor), SlotSet("appointment_date", appointment_date)]
 
         # Need a name before actually booking - can't just ask in plain
         # text and hope the reply gets captured (patient_name's from_text
@@ -1649,6 +1793,15 @@ class ActionBookAppointment(Action):
         if canonical is None:
             return unknown_doctor_reply(dispatcher, tracker, doctor_name)
         doctor_name = canonical
+
+        if voice_conversation(tracker) and not doctor_read_back_confirmed(tracker, doctor_name):
+            # Voice: read everything back first (KI-9). The "yes" goes to
+            # action_confirm_booking (rule "Finalize booking on confirm"),
+            # which books with these slots.
+            resolved = resolve_appointment_date(appointment_date, appointment_time)
+            shown = describe_date(resolved) if resolved else appointment_date
+            read_back_booking(dispatcher, tracker, doctor_name, f"{shown} at {appointment_time}", patient_name)
+            return [SlotSet("doctor_name", doctor_name)]
 
         # _book_real_appointment (shared with the legacy flow's
         # ActionConfirmBooking) does the POST, the utter_api_error fallback
@@ -2048,13 +2201,29 @@ class ValidateAppointmentForm(UrgentFormMixin, FormValidationAction):
         if not slot_value or not str(slot_value).strip():
             dispatcher.utter_message(text="Which doctor would you like to see?")
             return {"doctor_name": None}
-        slot_value = doctor_name_in_text(slot_value, tracker.latest_message.get("text"))
+        text = str(tracker.latest_message.get("text") or "")
+        slot_value = doctor_name_in_text(slot_value, text)
+        options = tracker.get_slot("doctor_options") or []
+        if tracker.get_slot("awaiting_selection") == "doctor" and options and find_doctor(slot_value) is None:
+            # The answer to "Did you mean Dr. Sara or Dr. Zara?" by number.
+            number = parse_choice_number(text, count=len(options))
+            if number and 1 <= number <= len(options):
+                return {"doctor_name": options[number - 1], "awaiting_selection": None}
+        if is_voice(tracker) and not text.startswith("/"):
+            alikes = sound_alike_doctors(slot_value)
+            if len(alikes) > 1:
+                # Spoken name that sounds like two of our doctors (KI-9);
+                # the form then asks "Which doctor would you like to see?".
+                events = ask_which_doctor(dispatcher, tracker, slot_value, alikes, ask=False)
+                return {e["name"]: e["value"] for e in events}
         doctor = find_doctor(slot_value)
         if doctor is None:
             # Not a doctor of this hospital (KI-1): say so, show the real
             # ones; the form then asks "Which doctor would you like to see?".
             unknown_doctor_reply(dispatcher, tracker, slot_value, ask=False)
             return {"doctor_name": None}
+        if tracker.get_slot("awaiting_selection") == "doctor":
+            return {"doctor_name": doctor, "awaiting_selection": None}
         return {"doctor_name": doctor}
 
     def validate_appointment_date(

@@ -24,7 +24,7 @@ spoken). Simulated users only; no real users took part.
 | KI-6 | Whole sentence stored as the patient name | action logic (form slot filling) | medium | 1 (1 / 0) | 1 | open |
 | KI-7 | Choice by position ("the frist one", "the earliest one") not understood | action logic (option parsing) | low | 2 (1 / 1) | 2 | open |
 | KI-8 | Spoken Roman Urdu is not transcribed | speech recognition | medium | at least 24 (0 / 24) | 8 | open |
-| KI-9 | Misheard name matches a different real doctor (Zara -> Sara) | speech recognition + action logic | **high** | 6 (0 / 6) | 2 | open |
+| KI-9 | Misheard name matches a different real doctor (Zara -> Sara) | speech recognition + action logic | **high** | 6 (0 / 6) | 2 | **fixed** (bot fix) |
 | KI-10 | Spoken dates and times not normalised in forms | action logic (form validation) | medium | 6 (0 / 6) | 2 | open |
 | KI-11 | Urgent reply appears next to the normal reply instead of replacing it | action logic (triage) | **high** | not counted | – | **fixed** (bot fix) |
 
@@ -196,7 +196,36 @@ Partly readable transcripts are not counted.
 
 **Category.** Speech recognition.
 
-## KI-9 Misheard name matches a different real doctor (high)
+## KI-9 Misheard name matches a different real doctor (high, fixed)
+
+**Fixed** in the commit "Fix KI-9: misheard doctor names in voice". In a
+conversation with at least one spoken message:
+
+- **Sound-alike names are asked about.** `sound_alike_doctors` finds our
+  doctors whose name is spelt close to the heard name or sounds the same (z = s,
+  c = k, y = i, double letters and a final "h" ignored): "Sara" and "Zara" ->
+  Dr. Sara and Dr. Zara; "Karen" -> Dr. Kamran; "Nada" -> Dr. Nida. When a
+  spoken name fits more than one doctor, the bot asks "Did you mean Dr. Sara
+  (Dermatologist) or Dr. Zara (Psychiatrist)?" with one button per doctor and
+  "say the number: 1 for Dr. Sara, 2 for Dr. Zara", because saying the name
+  again is likely to be misheard again. This happens in `action_show_slots`,
+  `action_handle_selection` and `appointment_form`. An unknown name that sounds
+  like one of ours ("Karen") gets "Did you mean Dr. Kamran (Orthopedic)?" and
+  that doctor first in the buttons.
+- **The doctor is read back before every booking.** The question before the
+  booking names the doctor and specialty: "Perfect - Wednesday ... with Dr. Zara
+  (Psychiatrist) it is! Shall I go ahead and confirm this appointment with Dr.
+  Zara?". `action_confirm_booking` books only after that question was answered
+  with yes (`doctor_read_back_confirmed`); otherwise it asks it first, or asks
+  which doctor when the name has a sound-alike. In `appointment_form`,
+  `action_book_appointment` reads the doctor, date, time and patient name back
+  instead of booking; the "yes" then books through `action_confirm_booking`.
+
+Typed conversations are unchanged. Limit: a correctly heard "Zara" is also
+asked about, because it sounds like "Sara".
+Tests: `tests/test_voice_doctors.py`.
+
+The rest of this section describes the bot before the fix.
 
 **What happens.** "Dr. Zara" (Psychiatrist) is transcribed as "Dr. Sara", who
 is also a real doctor (Dermatologist). Checking the name against the doctor
